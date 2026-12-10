@@ -2,9 +2,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="RestAssuredFramework Suite" parallel="tests" thread-count="5" guice-stage="DEVELOPMENT">
   <test name="All Tests" preserve-order="true">
-    <packages>
-      <!-- include all tests in Org.Testing and subpackages -->
-      <package name="Org.Testing"/>
-    </packages>
+    <classes>
+      <!-- Keep the original ordered TestNG CRUD flow. -->
+      <class name="Org.Testing.TestTrigger.Trigger"/>
+    </classes>
   </test>
 </suite>

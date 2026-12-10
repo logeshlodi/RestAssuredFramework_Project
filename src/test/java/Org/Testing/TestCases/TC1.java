@@ -16,7 +16,7 @@ public class TC1 {
 		System.out.println("\nExecuting Test Case 1");
 		// STEP 1: Loading the property file in Pr object and we will pass it in calling
 		// method
-		Properties Pr = PropertiesFileLoad.PropFileLoad("../RestAssuredFrameWork_Project/Env.properties");
+		Properties Pr = PropertiesFileLoad.PropFileLoad();
 		// STEP 12Intitalizing the HttpMethods class with latest value of Properties
 		// Object
 		HttpMethods http = new HttpMethods(Pr);

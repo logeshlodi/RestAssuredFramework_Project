@@ -12,11 +12,11 @@ import Org.Testing.Payloads.PojoBodyData;
 
 public class HttpMethods {
 
-	static Properties Pr;
+	private final Properties properties;
 	
 	public HttpMethods(Properties Pr)
 	{
-		HttpMethods.Pr=Pr;
+		this.properties=Pr;
 	}
 	
 	public Response GetRequest(String id, String URI)
@@ -25,7 +25,7 @@ public class HttpMethods {
 				given()
 				.contentType(ContentType.JSON)
 				.when()
-				.get(Pr.getProperty(URI));
+		.get(properties.getProperty(URI));
 		
 		return Res;
 	}
@@ -37,14 +37,14 @@ public class HttpMethods {
 				.contentType(ContentType.JSON)
 				.body(Body)
 				.when()
-				.post(Pr.getProperty(URI));
+		.post(properties.getProperty(URI));
 		
 		return Res;
 	}
 	
 	public Response DeleteData(String id, String URI)
 	{
-		String FinalUri = (String) Pr.getProperty(URI)+"/"+id;
+		String FinalUri = properties.getProperty(URI)+"/"+id;
 		
 		Response Res=
 				given()
@@ -58,7 +58,7 @@ public class HttpMethods {
 	public Response PutRequest(PojoBodyData Body, String URI, String id)
 	{
 		
-		String FinalUri = (String) Pr.getProperty(URI)+"/"+id;
+		String FinalUri = properties.getProperty(URI)+"/"+id;
 		
 		Response Res=
 				given()
