@@ -1,1 +1,8 @@
 /target/
+/test-output/
+*.log
+.idea/
+*.iml
+.env
+.env.*
+!.env.example

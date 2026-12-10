@@ -20,7 +20,7 @@ public class TC2 {
 		
 		System.out.println("Executing Test Case 2");
 		// Step 1: Load the Property file in the Object of Property class Pr
-		Properties Pr = PropertiesFileLoad.PropFileLoad("../RestAssuredFrameWork_Project/Env.properties");
+		Properties Pr = PropertiesFileLoad.PropFileLoad();
 		// Step 2: Initialize the Properties object of HttpMethods Class with Pr of Step
 		// 1.
 		HttpMethods http = new HttpMethods(Pr);

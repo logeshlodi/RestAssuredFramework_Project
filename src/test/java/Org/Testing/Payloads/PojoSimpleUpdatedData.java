@@ -6,7 +6,7 @@ public class PojoSimpleUpdatedData {
 		
 		PojoBodyData data = new PojoBodyData();
 		data.setFirstName("Logesh");
-		data.setLastName("Lodi");
+		data.setLastName("Singh Bhatti");
 		data.setAge(9);
 		data.setProfession("IT");
 		data.setId(2011);

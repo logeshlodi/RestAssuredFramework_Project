@@ -3,13 +3,30 @@ package Org.Testing.TestTrigger;
 import java.io.IOException;
 
 import org.testng.annotations.Test;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
 
 import Org.Testing.TestCases.TC1;
 import Org.Testing.TestCases.TC2;
 import Org.Testing.TestCases.TC3;
 import Org.Testing.TestCases.TC4;
+import Org.Testing.Support.LegacyApiFixture;
 
 public class Trigger {
+
+		private static final LegacyApiFixture API_FIXTURE = new LegacyApiFixture();
+
+		@BeforeSuite(alwaysRun = true)
+		public void startLocalApi() throws IOException {
+			API_FIXTURE.start();
+			System.setProperty("api.base.url", API_FIXTURE.baseUrl());
+		}
+
+		@AfterSuite(alwaysRun = true)
+		public void stopLocalApi() {
+			API_FIXTURE.close();
+			System.clearProperty("api.base.url");
+		}
 	
 		@Test(priority=1)
 		public void second() throws IOException

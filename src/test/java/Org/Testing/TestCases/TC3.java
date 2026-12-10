@@ -14,7 +14,7 @@ public class TC3
 	public void testcase3() throws IOException
 	{
 		//Step 1: Load the Property file in the Object of Property class Pr
-		Properties Pr=PropertiesFileLoad.PropFileLoad("../RestAssuredFrameWork_Project/Env.properties");
+		Properties Pr=PropertiesFileLoad.PropFileLoad();
 		//Step 2: Initialize the Properties object of HttpMethods Class with Pr of Step 1.
 		HttpMethods http=new HttpMethods(Pr);
 		/*Step 3: Called DeleteData method of class HttpMethods which will delete the data
