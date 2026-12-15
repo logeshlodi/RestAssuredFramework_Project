@@ -2,11 +2,14 @@
 
 A modern, CI-ready Java API-testing project that preserves the original Rest Assured + TestNG request flow and adds current Cucumber BDD coverage.
 
+For the complete topic-by-topic learning path and interview checklist, read [the Rest Assured learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md).
+
 ## What is included
 
 - **Rest Assured 7** for readable HTTP request and response testing.
 - **TestNG 7.12** for the original ordered create, read, update and delete flow.
 - **Cucumber 8** with native CLI execution and Gherkin feature files.
+- **Advanced Rest Assured examples** for JSON, XML, auth, schemas, cookies, multipart uploads, specifications, filters and data-driven tests.
 - A deterministic, in-process HTTP fixture; no external API or `localhost:3000` application is required.
 - GitHub Actions CI, uploaded test reports, Dependabot and dependency-review automation.
 - Java 25 LTS build baseline with Maven prerequisite checks.
@@ -71,6 +74,10 @@ The `friends.feature` suite covers:
 - HTML and JSON report generation
 
 To add a scenario, add a `.feature` file under `src/test/resources/features` and implement its steps in `src/test/java/Org/Testing/Cucumber`. Keep the scenario deterministic: use the local fixture for framework examples, and use a dedicated non-production environment for real service tests.
+
+## Rest Assured learning topics
+
+The runnable `AdvancedApiTest` class covers JSON and XML assertions, Basic/Bearer/API-key authentication, headers, cookies, query/path parameters, reusable specifications, logging filters, negative responses, response time, multipart upload, nested POJO/record mapping, TestNG data providers and JSON Schema validation. See the [learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md) for explanation, code patterns and interview prompts.
 
 ## Continuous integration
 
