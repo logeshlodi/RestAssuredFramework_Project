@@ -11,6 +11,9 @@ import Org.Testing.TestCases.TC2;
 import Org.Testing.TestCases.TC3;
 import Org.Testing.TestCases.TC4;
 import Org.Testing.Support.LegacyApiFixture;
+import io.restassured.RestAssured;
+import io.restassured.config.ObjectMapperConfig;
+import io.restassured.mapper.ObjectMapperType;
 
 public class Trigger {
 
@@ -20,12 +23,17 @@ public class Trigger {
 		public void startLocalApi() throws IOException {
 			API_FIXTURE.start();
 			System.setProperty("api.base.url", API_FIXTURE.baseUrl());
+			// Cucumber's report formatter uses Jackson 2 while Rest Assured 7 also supports Jackson 3.
+			// Gson keeps request/response object mapping independent from that report dependency.
+			RestAssured.config = RestAssured.config().objectMapperConfig(
+					ObjectMapperConfig.objectMapperConfig().defaultObjectMapperType(ObjectMapperType.GSON));
 		}
 
 		@AfterSuite(alwaysRun = true)
 		public void stopLocalApi() {
 			API_FIXTURE.close();
 			System.clearProperty("api.base.url");
+			RestAssured.reset();
 		}
 	
 		@Test(priority=1)

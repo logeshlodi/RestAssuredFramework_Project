@@ -5,6 +5,8 @@
     <classes>
       <!-- Keep the original ordered TestNG CRUD flow. -->
       <class name="Org.Testing.TestTrigger.Trigger"/>
+      <!-- Runnable Rest Assured learning and interview examples. -->
+      <class name="Org.Testing.Advanced.AdvancedApiTest"/>
     </classes>
   </test>
 </suite>
