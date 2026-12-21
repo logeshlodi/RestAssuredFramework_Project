@@ -2,7 +2,18 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
-## [2.2.0] - unreleased
+## [2.3.0] - unreleased
+
+### Added
+- Phase C, testing a real service: a Spring Boot 4.2.1 card payments service (`src/main/java/com/logesh/payments`) with idempotency keys, Luhn checks, ISO-style response codes, masked card numbers and `payments.created` Kafka events.
+- Service tests: RestAssuredMockMvc, a random-port server with database checks, `@EmbeddedKafka`, PostgreSQL 17 in Testcontainers (group `containers`, `-Pcontainers`, own Linux CI job), Pact consumer and provider contracts.
+- `docs/TESTING-A-REAL-SERVICE.md`, roadmap module 12, interview section.
+
+### Changed
+- Logging moved from slf4j-simple to Logback (Spring Boot's default), with `logback-test.xml`; log4j-to-slf4j is no longer needed.
+- Surefire also runs `*IT` classes; Pact usage data is switched off.
+
+## [2.2.0] - 2026-12-21
 
 ### Added
 - Phase B, Rest Assured in depth: token-refresh filter and header masking; pagination, async polling with Awaitility, ETag/304, idempotency keys and 429 back-off (WireMock); connect/read timeouts and HTTPS; JWT claims and signatures; file downloads with checksums and multipart uploads; GraphQL; SOAP, XML namespaces, faults and XSD; OpenAPI schema checks.
