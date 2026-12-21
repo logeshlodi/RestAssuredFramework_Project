@@ -1,7 +1,8 @@
 @api @regression
 Feature: Friends API lifecycle
-  The example API remains fully deterministic so that it can run in CI and locally.
+  The example API is a local fixture, so every scenario is deterministic in CI and locally.
 
+  @smoke
   Scenario: Create a friend
     When I create a friend through the API
     Then the response status is 201

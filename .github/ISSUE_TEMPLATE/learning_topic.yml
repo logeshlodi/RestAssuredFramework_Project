@@ -1,0 +1,21 @@
+name: New learning topic
+description: Suggest a Rest Assured or API-testing topic to add
+labels: [enhancement, learning]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "GraphQL queries with Rest Assured"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it worth learning?
+      description: Where it shows up in real projects or interviews.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example idea
+      description: An endpoint, scenario or interview question the example could cover.

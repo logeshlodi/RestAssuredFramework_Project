@@ -1,116 +1,188 @@
-# Rest Assured API Test Framework
+# Rest Assured API Testing: Learning Framework
 
-A modern, CI-ready Java API-testing project that preserves the original Rest Assured + TestNG request flow and adds current Cucumber BDD coverage.
+[![API test suite](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml)
+[![Live API smoke](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
+![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 
-For the complete topic-by-topic learning path and interview checklist, read [the Rest Assured learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md).
+A runnable, beginner-to-advanced reference for REST API test automation in Java with **Rest Assured, TestNG and Cucumber**. It started in 2022 as a course project and has been modernized step by step without losing the original learning flow.
 
-## What is included
+Every example runs offline against an in-process API or WireMock, so `./mvnw verify` is green on any machine and in CI. A separate, opt-in group calls real public APIs.
 
-- **Rest Assured 7** for readable HTTP request and response testing.
-- **TestNG 7.12** for the original ordered create, read, update and delete flow.
-- **Cucumber 8** with native CLI execution and Gherkin feature files.
-- **Advanced Rest Assured examples** for JSON, XML, auth, schemas, cookies, multipart uploads, specifications, filters and data-driven tests.
-- A deterministic, in-process HTTP fixture; no external API or `localhost:3000` application is required.
-- GitHub Actions CI, uploaded test reports, Dependabot and dependency-review automation.
-- Java 25 LTS build baseline with Maven prerequisite checks.
+## Learning objectives
 
-## Prerequisites
+By working through the modules you will be able to:
 
-- Java 25 or newer
-- Maven 3.9 or newer
+- Send every HTTP method and validate status, headers, cookies and JSON/XML bodies.
+- Build request bodies seven different ways and choose the right one.
+- Query JSON with GPath (`findAll`, `find`, `sum`, `max`) and Hamcrest matchers.
+- Test Basic, Bearer, API-key and OAuth 2.0 client-credentials authentication.
+- Drive one test from JSON, CSV and Excel data.
+- Mock APIs with WireMock, including errors, latency, dropped connections and retries.
+- Validate contracts with JSON Schema and write BDD scenarios in Gherkin.
+- Explain the trade-offs behind each technique in an interview.
 
-Verify the toolchain:
+## Technology stack
 
-```bash
-java -version
-mvn -version
+| Area | Tool | Version |
+| --- | --- | --- |
+| Language | Java (Temurin) | 25 LTS |
+| Build | Maven via wrapper (`./mvnw`) | 3.9.16 |
+| HTTP testing | Rest Assured (+ JSON Schema validator) | 7.0.1 |
+| Test runner | TestNG on the JUnit Platform (`testng-engine`) | 7.12.0 / 1.1.0 |
+| BDD | Cucumber (`cucumber-junit-platform-engine`) | 8.1.0 |
+| Platform | JUnit Platform / Maven Surefire | 6.1.3 / 3.7.0 |
+| Mocking | WireMock (standalone) | 3.13.3 |
+| JSON | Jackson, Gson, org.json | 2.23.1 / 2.15.0 / 20261213 |
+| Excel | Apache POI | 6.0.1 |
+| Logging | SLF4J simple | 2.0.20 |
+| CI | GitHub Actions, Dependabot, dependency review | |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Tests
+        T[TestNG classes<br/>*Test + Trigger]
+        C[Cucumber features<br/>RunCucumberTest]
+    end
+    T -->|Rest Assured| F[LearningApiFixture<br/>in-process HTTP API]
+    C -->|Rest Assured| F
+    T -->|Rest Assured| W[WireMock]
+    T -.->|-Plive only| P[(Public APIs:<br/>JSONPlaceholder,<br/>Restful-Booker)]
+    S[Maven Surefire on the JUnit Platform] --> T
+    S --> C
+    S --> R[Reports:<br/>surefire-reports,<br/>cucumber-report.html]
 ```
 
-## Run the suite
-
-Run every TestNG and Cucumber scenario:
-
-```bash
-mvn clean verify
-```
-
-Reports are generated locally under:
-
-- `target/surefire-reports/` — TestNG and Maven reports
-- `target/cucumber-report.html` — browser-ready Cucumber report
-- `target/cucumber-report.json` — machine-readable Cucumber report
-
-The test fixture chooses an unused local port and is stopped automatically at the end of the suite. For a real test environment, supply its base URL:
-
-```bash
-mvn test -Dapi.base.url=https://api.example.test
-```
-
-## Project structure
+## Folder structure
 
 ```text
 src/test/java/Org/Testing/
-  TestCases/       Original TestNG CRUD flow
-  TestSteps/       Rest Assured request helpers
-  TestUtilities/   Configuration and response helpers
-  TestTrigger/     Existing ordered TestNG entry point
-  Support/         Deterministic local API fixture
-  Cucumber/        Cucumber step definitions and lifecycle hooks
-src/test/resources/features/
-  friends.feature  Executable BDD CRUD scenarios
-.github/workflows/
-  ci.yml           Build, test and report publishing
+  TestTrigger/          Module 1  Original ordered CRUD flow (TC2 -> TC1 -> TC4 -> TC3)
+  TestCases/            Module 1  TC1-TC4 step-by-step test cases
+  TestSteps/            Module 1  HttpMethods: one method per HTTP verb
+  TestResponseValidation/, TestUtilities/   Assertions, JSON parsing, Env.properties loading
+  Basics/               Module 2  GET, PATCH, HEAD, OPTIONS, extracting a Response
+  Payloads/             Module 3  POJOs, Builder, seven payload styles, form params
+  Assertions/           Module 4  Hamcrest, GPath queries, JsonPath on files, SoftAssert
+  Advanced/             Module 5  Specs, filters, XML, auth, cookies, upload, schema, records
+  Auth/                 Module 5  OAuth 2.0 client credentials
+  DataDriven/           Module 6  JSON / CSV / Excel data providers
+  Mocking/              Module 7  WireMock stubs, faults, latency, retry
+  Live/                 Module 8  Real public APIs (group "live")
+  Cucumber/             Module 9  Step definitions + JUnit Platform suite
+  Models/               Java records used across modules
+  Support/              LearningApiFixture, RetryAnalyzer
+src/test/resources/
+  features/             friends.feature, users.feature
+  schemas/              JSON Schema for contract tests
+  testdata/             users.json, users.csv, users.xlsx, lotto.json
+  payloads/             External JSON request body
+Reference/              Original course data files (json-server databases) and notes
+docs/                   Learning roadmap, guide, interview prep, setup, modernization report
 ```
 
-## Cucumber topics demonstrated
+## Prerequisites
 
-The `friends.feature` suite covers:
+- **JDK 25** (Temurin recommended). Check with `java -version`.
+- Nothing else: the Maven wrapper downloads Maven 3.9.16 on first use. A local Maven 3.9+ also works.
+- Optional: Node.js, only to run the CRUD flow against json-server.
 
-- Feature and scenario organization
-- Tags (`@api`, `@regression`)
-- Step definitions with parameter expressions
-- REST create, retrieve, update and delete operations
-- HTTP status and JSON-field assertions
-- HTML and JSON report generation
-
-To add a scenario, add a `.feature` file under `src/test/resources/features` and implement its steps in `src/test/java/Org/Testing/Cucumber`. Keep the scenario deterministic: use the local fixture for framework examples, and use a dedicated non-production environment for real service tests.
-
-## Rest Assured learning topics
-
-The runnable `AdvancedApiTest` class covers JSON and XML assertions, Basic/Bearer/API-key authentication, headers, cookies, query/path parameters, reusable specifications, logging filters, negative responses, response time, multipart upload, nested POJO/record mapping, TestNG data providers and JSON Schema validation. See the [learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md) for explanation, code patterns and interview prompts.
-
-## Continuous integration
-
-GitHub Actions runs `mvn verify` for pushes, pull requests and manual dispatches. It uses Temurin Java 25 and uploads TestNG and Cucumber reports whether the build passes or fails.
-
-Dependabot checks Maven and GitHub Actions dependencies weekly. Review each update in a pull request; the CI run is the required compatibility check.
-
-## AI-assisted testing, safely
-
-AI can be useful for drafting edge cases, translating an API contract into Gherkin and suggesting negative tests. Treat generated cases as a review input—not as an authority—and keep credentials, production data and private API payloads out of prompts.
-
-Suggested review prompt:
-
-```text
-Given this public API contract and these existing Cucumber scenarios, propose missing
-negative, boundary and authorization cases. Return only Gherkin scenarios and state
-the assumption behind each scenario. Do not include credentials or real customer data.
-```
-
-An API-backed AI test utility is intentionally not enabled by default: it would require an explicit provider choice and secure credentials. This keeps the default test run reproducible and safe in local development and CI.
-
-## Branching workflow
-
-Use a short-lived branch for each change and merge only after CI passes:
+## Quick start
 
 ```bash
-git switch master
-git pull --ff-only
-git switch -c feature/describe-the-change
-# make and test the change
-git add .
-git commit -m "Describe the change"
-git push -u origin feature/describe-the-change
+git clone https://github.com/logeshlodi/RestAssuredFramework_Project.git
+cd RestAssuredFramework_Project
+./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Open a pull request into `master`, let GitHub Actions finish, review the dependency report when applicable, then merge. Avoid committing `target/`, `test-output/`, local IDE metadata or environment files.
+Expected result: `Tests run: 60, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+
+## Running tests
+
+| Goal | Command |
+| --- | --- |
+| Everything except live tests | `./mvnw verify` |
+| One class | `./mvnw test -Dtest=DataDrivenTest` |
+| One method | `./mvnw test -Dtest=HttpVerbsTest#patchIsAPartialUpdate` |
+| The original CRUD flow | `./mvnw test -Dtest=Trigger` |
+| Cucumber only | `./mvnw test -Dtest=RunCucumberTest` |
+| Cucumber by tag | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"` |
+| Live public APIs only | `./mvnw verify -Plive` |
+| From the IDE | Run any `*Test` class or `TestNG.xml` directly |
+
+### Run the CRUD flow against json-server
+
+The original course ran TC1-TC4 against [json-server](https://github.com/typicode/json-server) on port 3000. That still works:
+
+```bash
+cp Reference/data_Base.json db.json
+npx json-server@0.17.4 --port 3000 db.json
+# in a second terminal
+./mvnw test -Dtest=Trigger -Dapi.base.url=http://localhost:3000
+```
+
+The flow creates friend 999, reads, updates and deletes it, so `db.json` ends as it started.
+
+## Configuration
+
+The base URL for the CRUD flow is resolved in this order: `-Dapi.base.url`, then the `API_BASE_URL` environment variable, then `Env.properties`. Without either override the tests start their own local API. Secrets are never read from files in Git: the OAuth and Restful-Booker examples read `LEARNING_CLIENT_SECRET`, `RESTFUL_BOOKER_USERNAME` and `RESTFUL_BOOKER_PASSWORD` from the environment and fall back to the public demo values.
+
+## Reports
+
+| Report | Location |
+| --- | --- |
+| Per-class TestNG/JUnit results | `target/surefire-reports/` |
+| Cucumber HTML | `target/cucumber-report.html` |
+| Cucumber JSON (for other tools) | `target/cucumber-report.json` |
+
+CI uploads them as artifacts on every run, for both Linux and Windows.
+
+## Learning roadmap
+
+| # | Module | Start here |
+| --- | --- | --- |
+| 1 | CRUD flow, POJOs, properties | `TestTrigger/Trigger.java` |
+| 2 | HTTP methods and responses | `Basics/HttpVerbsTest.java` |
+| 3 | Request bodies | `Payloads/PayloadStylesTest.java` |
+| 4 | Assertions and JSON path | `Assertions/AssertionStylesTest.java` |
+| 5 | Specs, auth, cookies, upload, XML, schema | `Advanced/AdvancedApiTest.java`, `Auth/` |
+| 6 | Data-driven testing | `DataDriven/DataDrivenTest.java` |
+| 7 | Mocking and retries | `Mocking/WireMockStubbingTest.java` |
+| 8 | Real public APIs | `Live/PublicApiLiveTest.java` |
+| 9 | BDD with Cucumber | `src/test/resources/features/` |
+| 10 | CI/CD and reporting | `.github/workflows/` |
+
+Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
+
+## Interview preparation
+
+[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions with short answers for every module, plus enterprise scenarios, common mistakes and links to official documentation.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `Rule 0: RequireJavaVersion failed` | Install JDK 25 and point `JAVA_HOME` at it. |
+| `mvnw: Permission denied` | `chmod +x mvnw` or run `sh mvnw verify`. |
+| Live tests fail | Public demo APIs can be down or rate-limited; the default build never depends on them. |
+| Corporate proxy blocks Maven Central | Configure `~/.m2/settings.xml` with your proxy or internal mirror. |
+
+More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+
+## Best practices this project follows
+
+- Tests are independent and deterministic by default; network-dependent tests are opt-in.
+- Shared configuration lives in request/response specifications, not copied into each test.
+- Logging only on failure (`log().ifValidationFails()`), so tokens are not printed on green runs.
+- Contracts are checked with JSON Schema; business rules with explicit assertions.
+- Dependencies are kept current by Dependabot, grouped by library family, and gated by CI.
+
+## Future enhancements
+
+See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): Allure reporting, consumer-driven contract tests with Pact, GraphQL, and a Kafka/async module tied to the payments domain.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release history is in [CHANGELOG.md](CHANGELOG.md).

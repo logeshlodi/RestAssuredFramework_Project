@@ -1,0 +1,83 @@
+# Setup, execution and troubleshooting
+
+## 1. Install
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| JDK | 25 (Temurin recommended) | Download from [adoptium.net](https://adoptium.net/). Set `JAVA_HOME`. |
+| Maven | not needed | `./mvnw` (Linux/macOS/Git Bash) or `mvnw.cmd` (Windows) downloads Maven 3.9.16. |
+| Git | any recent | |
+| Node.js | optional | Only for running the CRUD flow against json-server. |
+
+Check:
+
+```bash
+java -version      # should say 25
+./mvnw -version    # should say Apache Maven 3.9.16
+```
+
+## 2. Build and run
+
+```bash
+./mvnw clean verify                        # compile + all default tests + reports
+./mvnw test -Dtest=AssertionStylesTest     # one class
+./mvnw test -Dtest=WireMockStubbingTest#stubAndVerify   # one method
+./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@negative"
+./mvnw verify -Plive                       # only tests that call real public APIs
+```
+
+`TestNG.xml` is kept for running the original suite from the IDE ("Run as TestNG Suite"). Maven does not use it: since Surefire 3.6 the build runs TestNG through the JUnit Platform and picks classes by name (`*Test` plus `Trigger`).
+
+## 3. IDE configuration
+
+**IntelliJ IDEA**
+1. File > Open > select `pom.xml` > Open as Project.
+2. File > Project Structure > SDK: 25. Language level: 25.
+3. Install the *Cucumber for Java* plugin to run `.feature` files and jump to step definitions.
+4. Run a class with the gutter icon; right-click `TestNG.xml` to run the original suite.
+
+**Eclipse**
+1. Install the TestNG plugin from the Eclipse Marketplace.
+2. File > Import > Maven > Existing Maven Projects. Eclipse (m2e) creates `.classpath`, `.project` and `.settings` from `pom.xml`; they are no longer committed.
+3. Window > Preferences > Java > Installed JREs: add JDK 25.
+4. Right-click a class > Run As > TestNG Test.
+
+**VS Code**
+1. Accept the recommended extensions (Java Extension Pack, Cucumber, EditorConfig) from `.vscode/extensions.json`.
+2. Open the folder; the Java extension imports `pom.xml`.
+3. Use the Testing view to run classes or methods.
+
+## 4. Docker (no local JDK needed)
+
+```bash
+docker run --rm -v "$PWD":/workspace -w /workspace maven:3.9-eclipse-temurin-25 mvn -B verify
+```
+
+On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official Maven image; no Dockerfile is needed for a test-only project. (This command was not run during the December 2026 modernization: Docker was not available in that environment.)
+
+## 5. CI/CD
+
+| Workflow | When | What |
+| --- | --- | --- |
+| API test suite (`ci.yml`) | push to master/main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, uploads reports |
+| Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `Live/` | `./mvnw verify -Plive` against public APIs |
+| Dependency review | pull requests | Flags vulnerable or risky new dependencies |
+| Dependabot | weekly | Grouped Maven and GitHub Actions updates |
+
+Jenkins or Azure DevOps: the same single command works: install JDK 25 on the agent, run `./mvnw -B verify`, and publish `target/surefire-reports/*.xml` with the JUnit report step.
+
+## 6. Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `RequireJavaVersion ... failed` | JDK older than 25 | Install JDK 25; check `JAVA_HOME` and `java -version`. |
+| `release version 25 not supported` | IDE or Maven running on an older JDK | Point the IDE/Maven runner at JDK 25. |
+| `./mvnw: Permission denied` | Execute bit lost (e.g. ZIP download) | `chmod +x mvnw` or `sh mvnw verify`. |
+| `Tests run: 0` | Class name does not end in `Test` | Rename it, or add it to the Surefire `<includes>` in `pom.xml`. |
+| Cucumber "Undefined step" | No matching step definition | Check the glue package `Org.Testing.Cucumber` and the exact step text. |
+| `Connection refused` to localhost:3000 | `-Dapi.base.url` set but json-server not running | Start json-server or drop the property to use the local fixture. |
+| Live tests fail / time out | Public API down, rate-limited or blocked by a proxy | Expected occasionally; the default build never depends on them. |
+| `PKIX path building failed` | Corporate TLS inspection | Import the corporate CA into the JDK truststore or set `-Djavax.net.ssl.trustStore`. |
+| Maven cannot download | Proxy/firewall | Add your proxy or internal mirror to `~/.m2/settings.xml`. |
+| One retry test shows as skipped | By design | The first failed attempt of `retryRecoversFromTransientFailure` is reported as skipped; the retry passes. |
+| Git shows every line changed on Windows | Line-ending conversion | `.gitattributes` normalizes to LF; run `git add --renormalize .` once. |

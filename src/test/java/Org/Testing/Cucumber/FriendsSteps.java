@@ -7,6 +7,7 @@ import java.io.IOException;
 import Org.Testing.Support.LearningApiFixture;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.BeforeAll;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
@@ -15,7 +16,7 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 /**
- * Step definitions: Gherkin sentences in friends.feature map to these methods.
+ * Step definitions: Gherkin sentences in friends.feature and users.feature map to these methods.
  *
  * <p>Cucumber creates a new instance of this class for every scenario, so the
  * {@code response} field never leaks between scenarios (test isolation). The API
@@ -66,6 +67,21 @@ public class FriendsSteps {
     @When("I delete friend {string} through the API")
     public void deleteFriend(String id) {
         response = request().when().delete("/friends/{id}", id);
+    }
+
+    @Given("the users API is available")
+    public void usersApiIsAvailable() {
+        request().when().get("/users").then().statusCode(200);
+    }
+
+    @When("I request user {string}")
+    public void requestUser(String id) {
+        response = request().when().get("/users/{id}", id);
+    }
+
+    @When("I request the path {string}")
+    public void requestPath(String path) {
+        response = request().when().get(path);
     }
 
     @Then("the response status is {int}")
