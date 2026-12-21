@@ -11,6 +11,7 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 - OWASP Dependency-Check 13.1.0 (`security` profile) and a weekly `dependency-scan.yml` workflow.
 - `payments-api.yaml`, `NegativeCaseGenerator` and `GeneratedNegativeTest` (17 cases from the OpenAPI schema).
 - `docs/QUALITY-AND-REPORTING.md`, roadmap module 13, interview section.
+- Beginner docs: `docs/START-HERE.md` (from zero), `docs/CHEATSHEET.md`, `docs/MIND-MAP.md` (mind map and flow diagrams); README "start here" and documentation map.
 
 ### Fixed
 - Payments service: a missing or null `currency` or `cardNumber` returned 500; now 400.
