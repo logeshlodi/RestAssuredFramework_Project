@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Module 13c: every exclusion says why. An exclusion without a reason is a bug you chose
+  not to look at.
+-->
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0">
+    <!-- Spring injects shared, thread-safe beans (KafkaTemplate, JsonMapper) through the
+         constructor; keeping a reference to them is the point of dependency injection. -->
+    <Match>
+        <Package name="~com\.logesh\.payments(\..*)?"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- Module 1 keeps the original 2022 course flow on purpose: TC2 stores the created id in
+         a static field for TC1, TC3 and TC4, and HttpMethods holds the loaded properties.
+         The newer modules show the safer ways (ScenarioContext, ThreadLocal TestContext). -->
+    <Match>
+        <Class name="Org.Testing.TestCases.TC2"/>
+        <Bug pattern="ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"/>
+    </Match>
+    <Match>
+        <Class name="Org.Testing.TestSteps.HttpMethods"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

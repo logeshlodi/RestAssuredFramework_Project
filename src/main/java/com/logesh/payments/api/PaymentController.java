@@ -37,7 +37,7 @@ public class PaymentController {
     @PostMapping
     public ResponseEntity<PaymentResponse> create(@RequestHeader("Idempotency-Key") String idempotencyKey,
             @Valid @RequestBody CreatePaymentRequest request) {
-        PaymentResult result = service.create(idempotencyKey, request);
+        PaymentResult result = service.create(idempotencyKey, request.toCommand());
         PaymentResponse body = PaymentResponse.from(result.payment());
         if (result.replayed()) {
             return ResponseEntity.ok().header("Idempotent-Replayed", "true").body(body);

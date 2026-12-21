@@ -47,6 +47,11 @@
       <class name="Org.Testing.Service.PaymentsApiIT"/>
       <class name="Org.Testing.Service.PaymentEventsKafkaIT"/>
       <class name="Org.Testing.Service.PaymentsPostgresIT"/>
+      <!-- Module 13: reporting, parallel safety, quality rules, generated tests -->
+      <class name="Org.Testing.Reporting.AllureReportingTest"/>
+      <class name="Org.Testing.Parallel.ParallelSafetyTest"/>
+      <class name="Org.Testing.Quality.ArchitectureRulesTest"/>
+      <class name="Org.Testing.Generated.GeneratedNegativeTest"/>
     </classes>
   </test>
 </suite>

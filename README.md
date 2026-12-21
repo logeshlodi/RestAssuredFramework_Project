@@ -23,6 +23,7 @@ By working through the modules you will be able to:
 - Handle real-world API behaviour: token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
 - Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
 - Test a real Spring Boot payments service: RestAssuredMockMvc, a running server with database checks, Kafka events, PostgreSQL in Testcontainers and Pact consumer-driven contracts.
+- Run a suite like a team: Allure reports, safe parallel runs, Checkstyle, SpotBugs and ArchUnit gates, OWASP dependency scanning, and negative tests generated from OpenAPI.
 - Validate contracts with JSON Schema and write BDD scenarios in Gherkin.
 - Explain the trade-offs behind each technique in an interview.
 
@@ -42,6 +43,9 @@ By working through the modules you will be able to:
 | Excel | Apache POI | 6.0.1 |
 | Service under test | Spring Boot (Web MVC, Data JPA, Validation, Kafka), H2, PostgreSQL | 4.2.1 |
 | Service testing | RestAssuredMockMvc, Spring Kafka test, Testcontainers, Pact JVM | 7.0.1 / 2.0.5 / 4.7.7 |
+| Reporting | Allure Java / Allure report | 3.2.0 / 2.46.2 |
+| Code quality | Checkstyle, SpotBugs, ArchUnit | 14.5.0 / 4.10.5 / 1.5.1 |
+| Dependency scan | OWASP Dependency-Check | 13.1.0 |
 | Logging | SLF4J with Logback (from Spring Boot) | |
 | CI | GitHub Actions, Dependabot, dependency review | |
 
@@ -60,7 +64,8 @@ flowchart LR
     T -.->|-Plive only| P[(Public APIs:<br/>JSONPlaceholder,<br/>Restful-Booker)]
     S[Maven Surefire on the JUnit Platform] --> T
     S --> C
-    S --> R[Reports:<br/>surefire-reports,<br/>cucumber-report.html]
+    S --> R[Reports:<br/>Allure, surefire-reports,<br/>cucumber-report.html]
+    Q[Checkstyle, SpotBugs,<br/>ArchUnit] -.->|every verify| S
 ```
 
 ## Folder structure
@@ -88,16 +93,21 @@ src/test/java/Org/Testing/
                         Module 11 Rest Assured in depth (see docs/REST-ASSURED-IN-DEPTH.md)
   Service/              Module 12 MockMvc, real server + DB, Kafka, Testcontainers Postgres
   Service/contract/     Module 12 Pact consumer and provider contracts
+  Reporting/            Module 13 Allure labels, steps and attachments
+  Parallel/             Module 13 ThreadLocal state, parallel invocations and data rows
+  Quality/              Module 13 ArchUnit architecture rules
+  Generated/            Module 13 Negative tests generated from the OpenAPI spec
   Models/               Java records used across modules
   Support/              LearningApiFixture, RetryAnalyzer
 src/test/resources/
   config/               local, dev, qa, stage settings (no secrets)
   features/             friends.feature, users.feature
-  openapi/, xsd/        OpenAPI spec and XML schema for contract checks
+  openapi/, xsd/        OpenAPI specs (learning API, payments) and XML schema and XML schema for contract checks
   schemas/              JSON Schema for contract tests
   pacts/                Pact contract shared by the consumer and provider tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
   payloads/             External JSON request body
+config/                 Checkstyle, SpotBugs and Dependency-Check settings
 Reference/              Original course data files (json-server databases)
 docs/                   Learning roadmap, guide, interview prep, setup, modernization report
 ```
@@ -117,7 +127,7 @@ cd RestAssuredFramework_Project
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 124, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 169, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 
@@ -132,6 +142,9 @@ Expected result: `Tests run: 124, Failures: 0, Errors: 0, Skipped: 1` (the skip 
 | Live public APIs only | `./mvnw verify -Plive` |
 | Payments service tests | `./mvnw test -Dtest='Org/Testing/Service/**/*'` |
 | PostgreSQL in Docker (Testcontainers) | `./mvnw verify -Pcontainers` |
+| Whole suite in parallel (4 threads) | `./mvnw verify -Pparallel` |
+| Allure HTML report | `./mvnw verify allure:report` (or `allure:serve`) |
+| OWASP dependency scan | `./mvnw verify -Psecurity -DskipTests` (set `NVD_API_KEY`) |
 | Framework tests against another environment | `./mvnw test -Dtest='Org/Testing/DesignPatterns/*' -Denv=qa` (needs real URLs and secrets) |
 | From the IDE | Run any `*Test` class or `TestNG.xml` directly |
 
@@ -159,6 +172,8 @@ The base URL for the CRUD flow is resolved in this order: `-Dapi.base.url`, then
 | Per-class TestNG/JUnit results | `target/surefire-reports/` |
 | Cucumber HTML | `target/cucumber-report.html` |
 | Cucumber JSON (for other tools) | `target/cucumber-report.json` |
+| Allure (all engines, with HTTP calls) | `target/site/allure-maven-plugin/index.html` after `allure:report` |
+| Checkstyle and SpotBugs | `target/checkstyle-result.xml`, `target/spotbugsXml.xml` |
 
 CI uploads them as artifacts on every run, for both Linux and Windows.
 
@@ -178,7 +193,8 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
 | 11 | Rest Assured in depth | [docs/REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) |
 | 12 | Testing a real service | `Service/PaymentsMockMvcTest.java`, [docs/TESTING-A-REAL-SERVICE.md](docs/TESTING-A-REAL-SERVICE.md) |
-| 13 | CI/CD and reporting | `.github/workflows/` |
+| 13 | Quality, reporting and parallel runs | `Generated/GeneratedNegativeTest.java`, [docs/QUALITY-AND-REPORTING.md](docs/QUALITY-AND-REPORTING.md) |
+| 14 | CI/CD and reporting | `.github/workflows/` |
 
 Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
 
@@ -207,7 +223,7 @@ More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-
 
 ## Future enhancements
 
-See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): Allure reporting, thread-safe parallel runs, static analysis and architecture rules, and AI-assisted test generation from the OpenAPI spec.
+See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): publishing the Allure report to GitHub Pages, a Pact Broker with `can-i-deploy`, performance tests with Gatling, and mutation testing with PIT.
 
 ## Contributing, security and licence
 

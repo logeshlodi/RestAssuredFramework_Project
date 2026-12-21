@@ -37,9 +37,22 @@ jobs:
           java-version: "25"
           cache: maven
 
-      - name: Verify API tests (live internet tests excluded)
+      - name: Verify (Checkstyle, tests, SpotBugs; live internet tests excluded)
         shell: bash
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Build the Allure HTML report
+        if: always() && matrix.os == 'ubuntu-latest'
+        run: ./mvnw --batch-mode --no-transfer-progress allure:report
+
+      - name: Publish the Allure report
+        if: always() && matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: target/site/allure-maven-plugin/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Publish test reports
         if: always()
@@ -50,6 +63,8 @@ jobs:
             target/surefire-reports/
             target/cucumber-report.html
             target/cucumber-report.json
+            target/checkstyle-result.xml
+            target/spotbugsXml.xml
           if-no-files-found: warn
           retention-days: 14
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Module 13d: known false positives from OWASP Dependency-Check go here, one <suppress>
+  per finding, each with a <notes> line saying why and until when. Never suppress a real
+  vulnerability to get a green build: upgrade, or record the risk and a date to revisit.
+  Example:
+  <suppress until="2027-06-30Z">
+      <notes>CVE-XXXX-YYYY is in a module we do not load (reason and link).</notes>
+      <packageUrl regex="true">^pkg:maven/org\.example/example-lib@.*$</packageUrl>
+      <cve>CVE-XXXX-YYYY</cve>
+  </suppress>
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+</suppressions>

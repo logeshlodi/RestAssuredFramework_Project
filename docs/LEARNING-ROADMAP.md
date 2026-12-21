@@ -9,7 +9,7 @@ A good habit for every module: run it, then break one expectation on purpose and
 ### 0. Setup
 - Install JDK 25, clone the repo, run `./mvnw verify`.
 - Open the project in your IDE as a Maven project (see [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md)).
-- **Done when:** the build prints `Tests run: 124, Failures: 0`.
+- **Done when:** the build prints `Tests run: 169, Failures: 0`.
 
 ### 1. CRUD flow, POJOs and configuration (`TestTrigger/Trigger`, `TestCases/TC1-TC4`)
 - Learn: GET/POST/PUT/DELETE, status codes 200/201, POJO request bodies, reading `Env.properties`, TestNG `priority` and `dependsOnMethods`.
@@ -75,10 +75,15 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Exercise: add a refunds endpoint and a declined-payment Pact interaction, then break the contract on purpose and read the provider failure.
 - **Done when:** you can explain what each of the six service tests catches that the faster one cannot.
 
-### 13. CI/CD and reporting (`.github/workflows/`, `target/` reports)
+### 13. Quality, reporting and parallel runs (`Reporting/`, `Parallel/`, `Quality/`, `Generated/`)
+- Learn: Allure reports with every HTTP call attached, `ThreadLocal` test state and `-Pparallel`, Checkstyle, SpotBugs and ArchUnit in every build, the weekly OWASP dependency scan, negative tests generated from OpenAPI and where AI helps. Guide: [QUALITY-AND-REPORTING.md](QUALITY-AND-REPORTING.md).
+- Exercise: add `maximum` to `amountMinor` in `payments-api.yaml` and make the new generated test pass; then break an ArchUnit rule on purpose and read the failure.
+- **Done when:** you can say what each quality tool catches that the others cannot.
+
+### 14. CI/CD and reporting (`.github/workflows/`, `target/` reports)
 - Learn: GitHub Actions matrix (Linux + Windows), artifacts, scheduled live smoke, Dependabot groups, dependency review.
 - Exercise: open a pull request with a deliberately failing assertion and download the report artifact.
 - **Done when:** you can walk through what happens from `git push` to a green check.
 
-### 14. Interview revision
+### 15. Interview revision
 - Go through [INTERVIEW-PREP.md](INTERVIEW-PREP.md) module by module and answer out loud before reading the answer.

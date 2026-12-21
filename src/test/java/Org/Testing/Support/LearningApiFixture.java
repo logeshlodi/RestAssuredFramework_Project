@@ -49,7 +49,7 @@ public final class LearningApiFixture implements AutoCloseable {
         server.start();
     }
 
-    public String baseUrl() {
+    public synchronized String baseUrl() {
         if (server == null) {
             throw new IllegalStateException("The local API fixture has not been started.");
         }

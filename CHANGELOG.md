@@ -2,7 +2,24 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
-## [2.3.0] - unreleased
+## [2.4.0] - unreleased
+
+### Added
+- Phase D, quality and reporting: Allure 3 reports for TestNG, Jupiter and Cucumber with every Rest Assured call attached; `allure:report` in CI.
+- `ThreadLocal` `TestContext`, `ParallelSafetyTest` and a `parallel` profile (TestNG classes on four threads).
+- Checkstyle 14.5.0 and SpotBugs 4.10.5 in every `verify`; ArchUnit architecture rules.
+- OWASP Dependency-Check 13.1.0 (`security` profile) and a weekly `dependency-scan.yml` workflow.
+- `payments-api.yaml`, `NegativeCaseGenerator` and `GeneratedNegativeTest` (17 cases from the OpenAPI schema).
+- `docs/QUALITY-AND-REPORTING.md`, roadmap module 13, interview section.
+
+### Fixed
+- Payments service: a missing or null `currency` or `cardNumber` returned 500; now 400.
+- Payments service: unreadable JSON returned 400 with no body; now a problem document.
+- Payments service: JSON numbers in text fields and unknown fields were accepted; JSON is now read strictly.
+- Payments service: the service layer no longer depends on the web layer's request type (`PaymentCommand`).
+- Records copy their lists; `LearningApiFixture.baseUrl()` is synchronized (SpotBugs findings).
+
+## [2.3.0] - 2026-12-21
 
 ### Added
 - Phase C, testing a real service: a Spring Boot 4.2.1 card payments service (`src/main/java/com/logesh/payments`) with idempotency keys, Luhn checks, ISO-style response codes, masked card numbers and `payments.created` Kafka events.

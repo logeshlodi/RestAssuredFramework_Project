@@ -5,6 +5,7 @@ import java.util.TreeMap;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +24,18 @@ public class ApiExceptionHandler {
         Map<String, String> errors = new TreeMap<>();
         e.getBindingResult().getFieldErrors().forEach(f -> errors.put(f.getField(), f.getDefaultMessage()));
         problem.setProperty("errors", errors);
+        return problem;
+    }
+
+    /**
+     * Body is not valid JSON, has the wrong types or unknown fields. The parser's own message is
+     * not echoed back: it can contain internal class names.
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail unreadable(HttpMessageNotReadableException e) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                "Request body is not valid JSON for this API: check field names and types");
+        problem.setTitle("Malformed request");
         return problem;
     }
 
