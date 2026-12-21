@@ -33,6 +33,13 @@ public class PublicApiLiveTest {
     private static final String JSON_PLACEHOLDER = "https://jsonplaceholder.typicode.com";
     private static final String RESTFUL_BOOKER = "https://restful-booker.herokuapp.com";
 
+    /**
+     * Restful-Booker answers 418 unless Accept is exactly "application/json".
+     * {@code accept(ContentType.JSON)} is not enough: Rest Assured expands it to
+     * "application/json, application/javascript, text/javascript, text/json".
+     */
+    private static final String ACCEPT_JSON_ONLY = "application/json";
+
     @Test(groups = "live", description = "JSONPlaceholder: GET one post")
     public void getPost() {
         given().baseUri(JSON_PLACEHOLDER).accept(ContentType.JSON)
@@ -62,7 +69,7 @@ public class PublicApiLiveTest {
         String username = System.getenv().getOrDefault("RESTFUL_BOOKER_USERNAME", "admin");
         String password = System.getenv().getOrDefault("RESTFUL_BOOKER_PASSWORD", "password123");
 
-        String token = given().baseUri(RESTFUL_BOOKER).contentType(ContentType.JSON).accept(ContentType.JSON)
+        String token = given().baseUri(RESTFUL_BOOKER).contentType(ContentType.JSON).accept(ACCEPT_JSON_ONLY)
                 .body("{\"username\":\"" + username + "\",\"password\":\"" + password + "\"}")
         .when()
                 .post("/auth")
@@ -74,7 +81,7 @@ public class PublicApiLiveTest {
         Booking booking = new Booking("Logesh", "V", 150, true,
                 new BookingDates("2027-01-10", "2027-01-12"), "Breakfast");
 
-        int bookingId = given().baseUri(RESTFUL_BOOKER).contentType(ContentType.JSON).accept(ContentType.JSON)
+        int bookingId = given().baseUri(RESTFUL_BOOKER).contentType(ContentType.JSON).accept(ACCEPT_JSON_ONLY)
                 .body(booking)
         .when()
                 .post("/booking")
@@ -83,7 +90,7 @@ public class PublicApiLiveTest {
                 .body("booking.firstname", equalTo("Logesh"))
                 .extract().path("bookingid");
 
-        Booking saved = given().baseUri(RESTFUL_BOOKER).accept(ContentType.JSON)
+        Booking saved = given().baseUri(RESTFUL_BOOKER).accept(ACCEPT_JSON_ONLY)
         .when()
                 .get("/booking/{id}", bookingId)
         .then()
