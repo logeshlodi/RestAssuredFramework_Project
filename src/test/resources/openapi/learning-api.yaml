@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Learning API (local fixture)
+  version: 1.0.0
+  description: Contract for part of LearningApiFixture, used by OpenApiContractTest.
+servers:
+  - url: /
+paths:
+  /users/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: One user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /friends:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewFriend"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Friend"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error: { type: string }
+components:
+  schemas:
+    User:
+      type: object
+      required: [id, name, roles]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        roles:
+          type: array
+          items: { type: string }
+        query: { type: string }
+    NewFriend:
+      type: object
+      required: [firstName]
+      properties:
+        firstName: { type: string, minLength: 1 }
+        lastName: { type: string }
+        age: { type: integer, minimum: 0 }
+        profession: { type: string }
+        id: { type: integer }
+    Friend:
+      type: object
+      required: [id, firstName]
+      properties:
+        id: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }

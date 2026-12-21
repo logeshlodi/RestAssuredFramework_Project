@@ -31,6 +31,15 @@
       <class name="Org.Testing.DesignPatterns.AuthStrategyTest"/>
       <class name="Org.Testing.DesignPatterns.ApiClientPatternTest"/>
       <class name="Org.Testing.DesignPatterns.FluentRequestTest"/>
+      <!-- Module 11: Rest Assured in depth -->
+      <class name="Org.Testing.Filters.CustomFiltersTest"/>
+      <class name="Org.Testing.Resilience.ResiliencePatternsTest"/>
+      <class name="Org.Testing.HttpConfig.TimeoutsAndHttpsTest"/>
+      <class name="Org.Testing.Security.JwtTokenTest"/>
+      <class name="Org.Testing.Files.FileTransferTest"/>
+      <class name="Org.Testing.Protocols.GraphQlTest"/>
+      <class name="Org.Testing.Protocols.SoapAndXmlTest"/>
+      <class name="Org.Testing.Contract.OpenApiContractTest"/>
     </classes>
   </test>
 </suite>
