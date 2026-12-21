@@ -36,9 +36,9 @@
         <gson.version>2.15.0</gson.version>
         <json.version>20261213</json.version>
         <poi.version>6.0.1</poi.version>
-        <slf4j.version>2.0.20</slf4j.version>
-        <log4j.version>2.26.1</log4j.version>
         <awaitility.version>4.4.1</awaitility.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <pact.version>4.7.7</pact.version>
 
         <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -47,7 +47,7 @@
         <maven.jar.plugin.version>3.5.1</maven.jar.plugin.version>
 
         <!-- TestNG groups and Cucumber tags left out of the default run (see the "live" profile). -->
-        <excluded.groups>live</excluded.groups>
+        <excluded.groups>live,containers</excluded.groups>
     </properties>
 
     <dependencyManagement>
@@ -83,10 +83,100 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- Imported last: the BOMs above win for JUnit, Jackson and Cucumber (Maven uses the first match). -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
     <dependencies>
+        <!-- ===== Phase C: the payments service under test (src/main) ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ===== Phase C: testing the service ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <!-- A copy of org.json's package with different exceptions; it would shadow the real org.json. -->
+                <exclusion>
+                    <groupId>com.vaadin.external.google</groupId>
+                    <artifactId>android-json</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-testcontainers</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Rest Assured against Spring MockMvc: no HTTP server needed. -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>spring-mock-mvc</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Consumer-driven contracts (JUnit 5 based). -->
+        <dependency>
+            <groupId>au.com.dius.pact.consumer</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>au.com.dius.pact.provider</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Rest Assured: HTTP DSL, JSON/XML GPath (optional modules in v7) and JSON Schema validation. -->
         <dependency>
             <groupId>io.rest-assured</groupId>
@@ -205,21 +295,6 @@
             <version>${poi.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Plain console logging through SLF4J (also used by WireMock). -->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>${slf4j.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <!-- Apache POI logs through the Log4j API; this bridge sends those logs to SLF4J too. -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-to-slf4j</artifactId>
-            <version>${log4j.version}</version>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -251,10 +326,12 @@
                 <version>${maven.compiler.plugin.version}</version>
                 <configuration>
                     <release>${maven.compiler.release}</release>
+                    <!-- Keeps method parameter names in the bytecode; Spring needs them for @PathVariable/@RequestParam. -->
+                    <parameters>true</parameters>
                 </configuration>
             </plugin>
             <plugin>
-                <!-- This project holds only tests, so there is no jar to build. -->
+                <!-- Skip the jar when there is nothing to package. -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>${maven.jar.plugin.version}</version>
@@ -270,16 +347,39 @@
                 <configuration>
                     <includes>
                         <include>**/*Test.java</include>
+                        <include>**/*IT.java</include>
                         <!-- The original ordered CRUD flow keeps its historical class name. -->
                         <include>**/Trigger.java</include>
                     </includes>
                     <excludedGroups>${excluded.groups}</excludedGroups>
+                    <systemPropertyVariables>
+                        <!-- Pact JVM sends anonymous usage data by default; switch it off. -->
+                        <pact_do_not_track>true</pact_do_not_track>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
     </build>
 
     <profiles>
+        <!-- mvn verify -Pcontainers : runs only the Docker/Testcontainers tests (needs a running Docker). -->
+        <profile>
+            <id>containers</id>
+            <properties>
+                <excluded.groups>none</excluded.groups>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>containers</groups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <!-- mvn verify -Plive : runs only the tests that call real public demo APIs over the internet. -->
         <profile>
             <id>live</id>
