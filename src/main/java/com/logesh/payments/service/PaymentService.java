@@ -11,7 +11,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.logesh.payments.api.CreatePaymentRequest;
 import com.logesh.payments.domain.Payment;
 import com.logesh.payments.domain.PaymentRepository;
 import com.logesh.payments.domain.PaymentStatus;
@@ -43,7 +42,7 @@ public class PaymentService {
     }
 
     @Transactional
-    public PaymentResult create(String idempotencyKey, CreatePaymentRequest request) {
+    public PaymentResult create(String idempotencyKey, PaymentCommand request) {
         Optional<Payment> existing = repository.findByIdempotencyKey(idempotencyKey);
         if (existing.isPresent()) {
             return new PaymentResult(existing.get(), true);

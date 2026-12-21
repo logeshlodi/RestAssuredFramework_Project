@@ -60,10 +60,10 @@ public class PaymentsPostgresIT extends AbstractTestNGSpringContextTests {
                 .post("/api/payments").then().statusCode(201).extract().path("id");
 
         String database = jdbc.queryForObject("select version()", String.class);
-        long amount = jdbc.queryForObject("select amount_minor from payments where id = ?", Long.class, id);
+        Long amount = jdbc.queryForObject("select amount_minor from payments where id = ?", Long.class, id);
 
         org.testng.Assert.assertTrue(database.startsWith("PostgreSQL 17"), database);
-        assertEquals(amount, 99_900L);
+        assertEquals(amount, Long.valueOf(99_900L));
     }
 
     @Test(groups = "containers", description = "The unique constraint on idempotency_key is enforced by Postgres itself")
