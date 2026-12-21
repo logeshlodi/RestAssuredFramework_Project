@@ -19,7 +19,7 @@ jobs:
   test:
     name: Build and test (Java 25, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -41,16 +41,22 @@ jobs:
         shell: bash
         run: ./mvnw --batch-mode --no-transfer-progress verify
 
+      # The report is built with the Allure 3 command-line tool from npm, not the Maven
+      # plugin: a second Maven run has to download the plugin and the Allure 2 zip from
+      # Maven Central, which rate-limits busy CI runners (HTTP 429). The report is a
+      # reading aid, not a gate, so a problem here never turns a green test run red.
       - name: Build the Allure HTML report
         if: always() && matrix.os == 'ubuntu-latest'
-        run: ./mvnw --batch-mode --no-transfer-progress allure:report
+        continue-on-error: true
+        run: npx --yes allure@3.34.1 generate target/allure-results -o target/allure-report
 
       - name: Publish the Allure report
         if: always() && matrix.os == 'ubuntu-latest'
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: allure-report
-          path: target/site/allure-maven-plugin/
+          path: target/allure-report/
           if-no-files-found: warn
           retention-days: 14
 
