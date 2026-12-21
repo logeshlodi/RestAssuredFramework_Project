@@ -62,6 +62,8 @@ External sites (checked 2026-12-21): `dummy.restapiexample.com` shows a hosting 
 | `.github/workflows/live-api-smoke.yml` | New | | Weekly + manual + PRs touching `Live/` | No |
 | `.github/dependabot.yml` | Updates | Surefire ignore rule; one PR per library | Ignore removed; grouped updates | No |
 | `.github/` templates, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` | New | Missing | Standard community files | No |
+| `LICENSE` | New | No licence, so others could not legally reuse the code | MIT licence, chosen by the owner | No |
+| `Reference/API Testing.pdf` | Course book | 146-page third-party book in a public repository | Removed at the owner's request; it remains in older Git history | No |
 | `README.md`, `docs/*` | Docs | README had no roadmap, troubleshooting or interview section | Rewritten README; new roadmap, interview prep, setup guide, this report; guide updated | No |
 
 ## Dependency report
@@ -103,18 +105,15 @@ Not adopted on purpose: Jackson 3 (Cucumber's formatters use Jackson 2), JUnit 6
 
 | Level | Item | Mitigation |
 | --- | --- | --- |
-| High | `Reference/API Testing.pdf` is a 146-page third-party book in a **public** repository | Owner decision: consider removing it from the repo (history keeps it unless rewritten) and linking to where it can be obtained |
 | Medium | Live tests depend on free public services | Kept out of PR CI; weekly scheduled run |
 | Medium | Renamed helper methods (`GetRequest` → `getRequest` etc.) | Only used inside this repo; all call sites updated |
-| Medium | No licence file: others cannot legally reuse the code | Owner to choose a licence (MIT is common for learning repos) |
 | Low | Surefire reports the retried attempt as skipped | Documented in README and troubleshooting |
+| Low | The removed PDF is still in older commits | Only a history rewrite removes it completely; not done, as it would break every existing clone |
 | Low | Five stale `dependabot/*` branches and `main`/`feature/modernize-api-framework` branches remain | Delete them in GitHub once this PR is merged |
 
 ## Future improvements
 
 **High priority**
-- Add a `LICENSE` (owner's choice).
-- Decide on the third-party PDF in `Reference/`.
 - Set the repository description and topics on GitHub (for example `rest-assured`, `api-testing`, `testng`, `cucumber`, `java`), so the repo is found as a portfolio piece.
 
 **Medium priority**

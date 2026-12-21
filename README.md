@@ -4,6 +4,7 @@
 [![Live API smoke](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A runnable, beginner-to-advanced reference for REST API test automation in Java with **Rest Assured, TestNG and Cucumber**. It started in 2022 as a course project and has been modernized step by step without losing the original learning flow.
 
@@ -79,7 +80,7 @@ src/test/resources/
   schemas/              JSON Schema for contract tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
   payloads/             External JSON request body
-Reference/              Original course data files (json-server databases) and notes
+Reference/              Original course data files (json-server databases)
 docs/                   Learning roadmap, guide, interview prep, setup, modernization report
 ```
 
@@ -183,6 +184,6 @@ More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-
 
 See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): Allure reporting, consumer-driven contract tests with Pact, GraphQL, and a Kafka/async module tied to the payments domain.
 
-## Contributing and security
+## Contributing, security and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release history is in [CHANGELOG.md](CHANGELOG.md). The code is released under the [MIT License](LICENSE).

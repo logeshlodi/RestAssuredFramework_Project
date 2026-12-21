@@ -12,6 +12,13 @@
     <description>A learning and interview-preparation project for REST API testing with Rest Assured, TestNG and Cucumber.</description>
     <url>https://github.com/logeshlodi/RestAssuredFramework_Project</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>

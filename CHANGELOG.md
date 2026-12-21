@@ -8,6 +8,7 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 - Learning modules: HTTP verbs (PATCH/HEAD/OPTIONS), seven payload styles and the Builder pattern, Hamcrest/GPath/soft assertions, OAuth 2.0 client credentials, JSON/CSV/Excel data-driven tests, WireMock mocking with faults, latency and retries, live tests against JSONPlaceholder and Restful-Booker.
 - Cucumber `users.feature` with Background, Scenario Outline and tags.
 - Maven wrapper (Maven 3.9.16), CI on Ubuntu and Windows, scheduled live API workflow.
+- MIT `LICENSE`.
 - Docs: learning roadmap, interview prep, setup and troubleshooting, modernization report; contributing, security, PR and issue templates, CODEOWNERS.
 
 ### Changed
@@ -19,6 +20,7 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 ### Removed
 - Eclipse metadata (`.classpath` referenced a local `D:/` jar); IDEs regenerate it from `pom.xml`.
 - Offline `dummy.restapiexample.com` URL from `Env.properties`.
+- `Reference/API Testing.pdf`, a third-party book that should not be redistributed from a public repository.
 
 ### Fixed
 - POJO fields serialized as `FirstName` by Gson; invalid JSON in `Reference/data_BK.json`.
