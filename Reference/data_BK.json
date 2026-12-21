@@ -14,9 +14,9 @@
     },
     {
       "id": 1,
-	  "firstName": "Logesh",
+      "firstName": "Logesh",
       "lastName": "V",
-      "mentorName": "Velu",    
+      "mentorName": "Velu",
       "designation": "IT Analyst",
       "courseName": "API Testing"
     },
@@ -29,10 +29,9 @@
       },
       "firstName": "Murali",
       "lastName": "D",
-	  "mentorName": "Hari"
+      "mentorName": "Hari",
       "designation": "System Analyst",
-      "courseName": "Selenium Testing",
-
+      "courseName": "Selenium Testing"
     },
     {
       "id": 3,
@@ -50,9 +49,9 @@
       ],
       "firstName": "Hari",
       "lastName": "Sankar",
-	  "mentorName": "Velan"
+      "mentorName": "Velan",
       "designation": "Game Analyst",
-      "courseName": "Java",
+      "courseName": "Java"
     },
     {
       "First Name": "Preethi",

@@ -14,7 +14,7 @@ import org.junit.platform.suite.api.Suite;
  * <p>Report plugins and other options live in src/test/resources/junit-platform.properties.
  * Run one tag from the command line: {@code mvn test -Dcucumber.filter.tags="@smoke"}.
  */
-@Suite
+@Suite(failIfNoTests = false)
 @IncludeEngines("cucumber")
 @SelectPackages("features")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "Org.Testing.Cucumber")

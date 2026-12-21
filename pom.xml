@@ -29,6 +29,7 @@
         <json.version>20261213</json.version>
         <poi.version>6.0.1</poi.version>
         <slf4j.version>2.0.20</slf4j.version>
+        <log4j.version>2.26.1</log4j.version>
 
         <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -170,6 +171,13 @@
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Apache POI logs through the Log4j API; this bridge sends those logs to SLF4J too. -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-to-slf4j</artifactId>
+            <version>${log4j.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

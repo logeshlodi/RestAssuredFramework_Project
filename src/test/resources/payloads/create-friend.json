@@ -1,0 +1,9 @@
+{
+  "firstName": "Yuvasree",
+  "lastName": "N",
+  "age": 22,
+  "address": {
+    "street": "Edward Road",
+    "houseNumber": "3726"
+  }
+}
