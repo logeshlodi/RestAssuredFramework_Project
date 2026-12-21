@@ -6,27 +6,45 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-public class PropertiesFileLoad {
+/**
+ * Loads {@code Env.properties} and resolves the API base URL.
+ *
+ * <p>Precedence (highest first), a common enterprise configuration pattern:
+ * <ol>
+ *   <li>JVM system property {@code -Dapi.base.url=...} (set by the test fixture or on the command line)</li>
+ *   <li>Environment variable {@code API_BASE_URL} (CI pipelines, Docker)</li>
+ *   <li>{@code API_BASE_URL} in {@code Env.properties} (local default)</li>
+ * </ol>
+ * Secrets must never live in this file; read them from environment variables or a CI secret store.
+ */
+public final class PropertiesFileLoad {
 
-	public static Properties PropFileLoad() throws IOException {
-		return PropFileLoad("Env.properties");
-	}
+    private static final String DEFAULT_FILE = "Env.properties";
 
-	public static Properties PropFileLoad(String path) throws IOException
-	{
-		Properties pr = new Properties();
-		Path requestedPath = Path.of(path);
-		Path configPath = Files.isRegularFile(requestedPath) ? requestedPath : Path.of("Env.properties");
+    private PropertiesFileLoad() {
+    }
 
-		try (InputStream inputStream = Files.newInputStream(configPath)) {
-			pr.load(inputStream);
-		}
+    public static Properties load() throws IOException {
+        return load(DEFAULT_FILE);
+    }
 
-		String configuredBaseUrl = System.getProperty("api.base.url", pr.getProperty("API_BASE_URL", "http://localhost:3000"));
-		String baseUrl = configuredBaseUrl.replaceAll("/+$", "");
-		pr.setProperty("QA_URI1", baseUrl + "/friends");
+    public static Properties load(String path) throws IOException {
+        Properties properties = new Properties();
+        Path requestedPath = Path.of(path);
+        Path configPath = Files.isRegularFile(requestedPath) ? requestedPath : Path.of(DEFAULT_FILE);
 
-		return pr;
-	}
+        try (InputStream inputStream = Files.newInputStream(configPath)) {
+            properties.load(inputStream);
+        }
 
+        String fromEnvironment = System.getenv("API_BASE_URL");
+        String fallback = fromEnvironment != null && !fromEnvironment.isBlank()
+                ? fromEnvironment
+                : properties.getProperty("API_BASE_URL", "http://localhost:3000");
+        String baseUrl = System.getProperty("api.base.url", fallback).replaceAll("/+$", "");
+
+        properties.setProperty("API_BASE_URL", baseUrl);
+        properties.setProperty("QA_URI1", baseUrl + "/friends");
+        return properties;
+    }
 }

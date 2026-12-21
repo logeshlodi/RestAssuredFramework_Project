@@ -1,0 +1,188 @@
+# Interview preparation
+
+Questions are grouped by module and by level. Answers are short on purpose: say them in your own words and point to the class in this repo where you have done it.
+
+---
+
+## 1. HTTP and REST fundamentals
+
+**Beginner**
+- *What is the difference between PUT and PATCH?* PUT replaces the whole resource with the body you send; PATCH changes only the fields you send. (`HttpVerbsTest.patchIsAPartialUpdate`)
+- *Which status code should a successful POST return?* Usually 201 Created, often with a `Location` header or the new id in the body. (`TC2`)
+- *Path parameter vs query parameter?* Path identifies the resource (`/users/42`); query filters, sorts or pages it (`?status=active&page=2`).
+
+**Intermediate**
+- *Which methods are idempotent?* GET, HEAD, OPTIONS, PUT and DELETE; POST is not, PATCH is not guaranteed. It matters because only idempotent calls are safe to retry automatically.
+- *What is HEAD used for?* Checking existence, size or freshness without downloading the body. (`headReturnsHeadersOnly`)
+- *401 vs 403?* 401: you are not authenticated (missing/invalid credentials). 403: you are authenticated but not allowed.
+
+**Advanced**
+- *How would you test an idempotent PUT?* Send the same PUT twice; both return the same status and the resource is identical afterwards; no duplicates are created.
+- *How do you test a 429 rate limit?* Mock it (WireMock) with `Retry-After`; assert the client waits or backs off; on a real system, use a dedicated environment, never production.
+
+**Common mistakes:** asserting only the status code; treating 200 as the only success; ignoring response headers.
+**Docs:** [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
+
+---
+
+## 2. Rest Assured basics
+
+**Beginner**
+- *What does given/when/then mean?* `given()` builds the request (headers, params, body), `when()` sends it, `then()` validates the response.
+- *How do you extract a value?* `.then().extract().path("id")` or `response.jsonPath().getString("id")`.
+
+**Intermediate**
+- *Why use RequestSpecification / ResponseSpecification?* To keep base URI, auth, headers and common expectations in one place (DRY). (`AdvancedApiTest` setup)
+- *How do you log only failing requests?* `.log().ifValidationFails()`; it keeps green runs quiet and avoids printing tokens. (`HttpMethods`)
+- *What is a filter?* A hook around every request/response, used for logging, auth or reporting (for example Allure's filter).
+
+**Advanced**
+- *How does Rest Assured choose a JSON mapper?* It picks the first supported library it finds on the classpath, Jackson before Gson; you can force one with `ObjectMapperConfig`. This project sets Gson per request in `HttpMethods` so it cannot leak into other classes.
+- *Static `RestAssured.baseURI` vs per-request spec?* Static config is global mutable state and breaks parallel runs; prefer specs.
+
+**Common mistakes:** setting `RestAssured.*` statics in one test class and relying on them in another; `log().all()` in CI printing secrets.
+**Docs:** [Rest Assured usage guide](https://github.com/rest-assured/rest-assured/wiki/Usage)
+
+---
+
+## 3. Payloads and serialization
+
+**Beginner**
+- *How many ways can you send a request body?* String, Map, org.json `JSONObject`, POJO, Builder, Java record, external file. (`PayloadStylesTest`)
+- *What is serialization?* Converting a Java object to JSON; deserialization is the reverse (`extract().as(UserProfile.class)`).
+
+**Intermediate**
+- *Why did the original POJO send `FirstName` instead of `firstName`?* Gson serializes field names as written; Jackson uses getter names. Using lowerCamelCase fields makes both agree.
+- *POJO vs record?* Records are immutable and need no boilerplate; POJOs suit frameworks that need setters.
+
+**Advanced**
+- *When is a raw string body the right choice?* For negative tests that send malformed JSON a mapper would never produce.
+- *How do you keep test data readable when there are many variations?* The Builder pattern with sensible defaults (`FriendBuilder`), or a test-data factory.
+
+**Common mistakes:** hand-concatenated JSON with escaping bugs; one huge shared payload file edited by every test.
+
+---
+
+## 4. Assertions and JSON path
+
+**Beginner**
+- *How do you check a list contains a value?* `body("data.name", hasItems("Ada Lovelace"))`.
+- *Hard vs soft assertion?* Hard stops at the first failure; soft (`SoftAssert`) collects all failures and reports them at `assertAll()`.
+
+**Intermediate**
+- *Filter a JSON array without a loop?* GPath: `data.findAll { it.age > 30 }.name`. (`AssertionStylesTest.gpathQueries`)
+- *Does Rest Assured stop at the first failing `body()`?* No: failed `body()` checks in one `then()` are reported together.
+
+**Advanced**
+- *When would you use JSON Schema instead of field assertions?* For the shape of a stable contract (types, required fields); field assertions for business values. Use both.
+- *What does `additionalProperties: false` cost you?* Strictness: any new field breaks the test, even a harmless one.
+
+**Common mistakes:** forgetting `softly.assertAll()`; TestNG `assertEquals(expected, actual)` (TestNG is actual first, JUnit expected first).
+**Docs:** [Hamcrest](https://hamcrest.org/JavaHamcrest/), [JSON Schema](https://json-schema.org/)
+
+---
+
+## 5. Authentication and security
+
+**Beginner**
+- *Name common API auth schemes.* Basic, Bearer token, API key, OAuth 2.0. (`AdvancedApiTest.validatesAuthenticationSchemes`)
+- *Preemptive vs challenged Basic auth?* Preemptive sends the header on the first request; challenged waits for a 401 first.
+
+**Intermediate**
+- *Describe the OAuth 2.0 client-credentials flow.* POST client id and secret to the token endpoint, read `access_token`, send `Authorization: Bearer <token>`. (`OAuth2ClientCredentialsTest`)
+- *Where do secrets live in CI?* In the CI secret store, exposed as environment variables; never in Git or test data.
+
+**Advanced**
+- *How do you avoid fetching a token for every test?* Fetch once per class or run, cache with its expiry, refresh when `expires_in` is near.
+- *What security tests belong in a functional API suite?* Missing/invalid/expired token, wrong role (403), other users' data (IDOR), input validation. Full penetration testing is a separate activity.
+
+**Common mistakes:** committing real credentials; logging the `Authorization` header.
+**Docs:** [RFC 6749 OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749)
+
+---
+
+## 6. Data-driven testing
+
+**Beginner**
+- *What is a DataProvider?* A TestNG method returning `Object[][]`; the test runs once per row. (`DataDrivenTest`)
+
+**Intermediate**
+- *JSON vs CSV vs Excel?* JSON for nested data, CSV for big flat lists and clean Git diffs, Excel when non-developers own the data.
+- *How do you read Excel safely?* Apache POI with `DataFormatter`, so numbers and dates come back as the text the sheet shows.
+
+**Advanced**
+- *How do you make data-driven tests parallel-safe?* Rows must not share mutable state; each row creates its own data or only reads. Then `@DataProvider(parallel = true)`.
+
+**Common mistakes:** one data file shared and edited by many suites; huge matrices that test the same equivalence class.
+
+---
+
+## 7. Mocking and resilience
+
+**Beginner**
+- *Why mock an API?* To test without depending on another team's service, and to simulate errors you cannot trigger on demand. (`WireMockStubbingTest`)
+
+**Intermediate**
+- *How do you verify a call was made?* `wireMock.verify(1, getRequestedFor(urlPathEqualTo("/accounts/123")))`.
+- *How do you simulate a slow or broken dependency?* `withFixedDelay(ms)`, `withFault(Fault.CONNECTION_RESET_BY_PEER)`.
+
+**Advanced**
+- *How do you simulate "fails once, then works"?* A WireMock scenario: first state returns 503 and moves to "recovered", which returns 200.
+- *What is the risk of mocks?* They encode your assumptions; if the real API changes, mocks stay green. Pair them with contract tests (Pact) or a few live tests.
+- *When is a retry acceptable?* Only for transient infrastructure failures on idempotent calls, with a small limit and logging. (`RetryAnalyzer`)
+
+**Docs:** [WireMock](https://wiremock.org/docs/)
+
+---
+
+## 8. BDD with Cucumber
+
+**Beginner**
+- *Feature, Scenario, Step?* A feature groups scenarios; a scenario is one example of behaviour; steps are Given/When/Then lines mapped to Java methods.
+- *Scenario Outline?* A scenario template run once per row of its Examples table. (`users.feature`)
+
+**Intermediate**
+- *How do you run a subset?* Tags: `-Dcucumber.filter.tags="@smoke and not @wip"`.
+- *How do steps share state within a scenario?* Instance fields (Cucumber creates a new step class per scenario) or dependency injection with PicoContainer.
+
+**Advanced**
+- *When is BDD overhead?* When no non-technical reader uses the features; then plain TestNG tests are cheaper to maintain.
+- *How does Cucumber run in this project?* Through `cucumber-junit-platform-engine` and a JUnit `@Suite`, so Surefire runs it with everything else.
+
+**Docs:** [Cucumber](https://cucumber.io/docs/cucumber/)
+
+---
+
+## 9. Framework design, CI/CD and reporting
+
+**Intermediate**
+- *Why a Maven wrapper?* Everyone and every CI agent uses the same Maven version without installing it.
+- *Why run CI on Linux and Windows?* Path separators, line endings and file locking differ; developers here use Windows.
+- *Why keep live API tests out of pull-request CI?* An outage on a free public service should not block merges; a scheduled job still watches them.
+
+**Advanced**
+- *How do you run tests in parallel safely?* No static mutable state, each test creates its own data, local servers on random ports (`LearningApiFixture` uses port 0).
+- *How do you handle test order dependencies?* Avoid them; if a journey needs order, use `dependsOnMethods` so one failure skips dependants instead of cascading failures. (`Trigger`)
+- *How do you keep dependencies current without breaking the build?* Dependabot with grouped updates, gated by CI and dependency review.
+
+**Docs:** [Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/), [JUnit Platform](https://docs.junit.org/), [TestNG](https://testng.org/)
+
+---
+
+## Real enterprise scenarios to practise explaining
+
+1. **Payments API returns 200 with an error inside the body.** Assert the business status field, not just the HTTP code; add a schema check for the error shape.
+2. **A downstream card-network simulator is down every morning.** Mock it with WireMock for functional tests; keep a small scheduled live suite for the real integration.
+3. **Tests pass locally, fail in CI.** Check hard-coded URLs/ports, test order, time zones, line endings and secrets missing in CI.
+4. **A token expires halfway through a long suite.** Cache the token with its expiry and refresh it in a request filter.
+5. **The suite takes 40 minutes.** Remove ordering, make tests independent, run classes in parallel, replace slow shared environments with mocks where the contract allows.
+
+## Trade-offs and performance at a glance
+
+| Choice | Faster / simpler | Costs |
+| --- | --- | --- |
+| Mocks over live services | Speed, determinism | May drift from reality |
+| Schema validation | Broad contract coverage | Strict schemas break on harmless changes |
+| Soft assertions | All failures in one run | Later checks can run on bad data |
+| Retries | Fewer red builds from blips | Slower, can hide real bugs |
+| BDD layer | Shared language with business | Extra layer to maintain |

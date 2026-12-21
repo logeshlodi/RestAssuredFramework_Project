@@ -10,11 +10,21 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch cancels the older, now-pointless run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    name: Build and test (Java 25)
-    runs-on: ubuntu-latest
+    name: Build and test (Java 25, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux is the CI default; Windows matches the main development machine.
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Check out source
@@ -27,14 +37,15 @@ jobs:
           java-version: "25"
           cache: maven
 
-      - name: Verify API tests
-        run: mvn --batch-mode --update-snapshots verify
+      - name: Verify API tests (live internet tests excluded)
+        shell: bash
+        run: ./mvnw --batch-mode --no-transfer-progress verify
 
       - name: Publish test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: api-test-reports
+          name: api-test-reports-${{ matrix.os }}
           path: |
             target/surefire-reports/
             target/cucumber-report.html

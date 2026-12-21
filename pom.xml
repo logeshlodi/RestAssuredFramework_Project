@@ -7,30 +7,69 @@
 
     <groupId>com.logesh.api</groupId>
     <artifactId>rest-assured-framework</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>2.0.0-SNAPSHOT</version>
     <name>Rest Assured Framework</name>
-    <description>A modern API-test framework using Rest Assured, TestNG and Cucumber.</description>
+    <description>A learning and interview-preparation project for REST API testing with Rest Assured, TestNG and Cucumber.</description>
+    <url>https://github.com/logeshlodi/RestAssuredFramework_Project</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>25</maven.compiler.release>
 
-        <rest-assured.version>7.0.0</rest-assured.version>
+        <!-- Test libraries -->
+        <rest-assured.version>7.0.1</rest-assured.version>
         <testng.version>7.12.0</testng.version>
+        <testng-engine.version>1.1.0</testng-engine.version>
         <cucumber.version>8.1.0</cucumber.version>
+        <junit.version>6.1.3</junit.version>
+        <wiremock.version>3.13.3</wiremock.version>
+        <jackson.version>2.23.1</jackson.version>
         <gson.version>2.15.0</gson.version>
         <json.version>20261213</json.version>
         <poi.version>6.0.1</poi.version>
-        <jackson.version>2.23.1</jackson.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <log4j.version>2.26.1</log4j.version>
 
+        <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
-        <!-- Stay on 3.5.x: Surefire 3.6.0 dropped suiteXmlFiles, which runs TestNG.xml. -->
-        <maven.surefire.plugin.version>3.5.6</maven.surefire.plugin.version>
+        <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
         <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
-        <exec.maven.plugin.version>3.8.0</exec.maven.plugin.version>
+        <maven.jar.plugin.version>3.5.1</maven.jar.plugin.version>
+
+        <!-- TestNG groups and Cucumber tags left out of the default run (see the "live" profile). -->
+        <excluded.groups>live</excluded.groups>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <!-- BOMs keep every JUnit Platform and Cucumber module on one matching version. -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.cucumber</groupId>
+                <artifactId>cucumber-bom</artifactId>
+                <version>${cucumber.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
+        <!-- Rest Assured: HTTP DSL, JSON/XML GPath (optional modules in v7) and JSON Schema validation. -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -55,26 +94,52 @@
             <version>${rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- TestNG tests run on the JUnit Platform through the official TestNG engine. -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.support</groupId>
+            <artifactId>testng-engine</artifactId>
+            <version>${testng-engine.version}</version>
+            <scope>test</scope>
+        </dependency>
 
+        <!-- Cucumber runs through its JUnit Platform engine, so one Surefire run reports everything. -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
-            <version>${cucumber.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-picocontainer</artifactId>
-            <version>${cucumber.version}</version>
             <scope>test</scope>
         </dependency>
-        <!-- Cucumber's HTML and JSON formatters require an explicit JSON serializer. -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- API mocking. The standalone jar shades Jetty, so it cannot clash with other libraries. -->
+        <dependency>
+            <groupId>org.wiremock</groupId>
+            <artifactId>wiremock-standalone</artifactId>
+            <version>${wiremock.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JSON mappers: Jackson (records, Cucumber reports) and Gson (mapper comparison). -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -87,14 +152,14 @@
             <version>${jackson.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Kept available for the framework's JSON and spreadsheet examples. -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>${gson.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- org.json for the payload-building example, Apache POI for the Excel data-driven example. -->
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
@@ -105,6 +170,21 @@
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
             <version>${poi.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Plain console logging through SLF4J (also used by WireMock). -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Apache POI logs through the Log4j API; this bridge sends those logs to SLF4J too. -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-to-slf4j</artifactId>
+            <version>${log4j.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -141,42 +221,49 @@
                 </configuration>
             </plugin>
             <plugin>
+                <!-- This project holds only tests, so there is no jar to build. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>${maven.jar.plugin.version}</version>
+                <configuration>
+                    <skipIfEmpty>true</skipIfEmpty>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Surefire 3.6+ runs everything on the JUnit Platform (TestNG engine + Cucumber engine). -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>TestNG.xml</suiteXmlFile>
-                    </suiteXmlFiles>
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <!-- The original ordered CRUD flow keeps its historical class name. -->
+                        <include>**/Trigger.java</include>
+                    </includes>
+                    <excludedGroups>${excluded.groups}</excludedGroups>
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>${exec.maven.plugin.version}</version>
-                <executions>
-                    <execution>
-                        <id>run-cucumber-features</id>
-                        <phase>integration-test</phase>
-                        <goals><goal>java</goal></goals>
-                        <configuration>
-                            <classpathScope>test</classpathScope>
-                            <mainClass>io.cucumber.core.cli.Main</mainClass>
-                            <arguments>
-                                <argument>--glue</argument>
-                                <argument>Org.Testing.Cucumber</argument>
-                                <argument>--plugin</argument>
-                                <argument>pretty</argument>
-                                <argument>--plugin</argument>
-                                <argument>html:${project.build.directory}/cucumber-report.html</argument>
-                                <argument>--plugin</argument>
-                                <argument>json:${project.build.directory}/cucumber-report.json</argument>
-                                <argument>${project.basedir}/src/test/resources/features</argument>
-                            </arguments>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- mvn verify -Plive : runs only the tests that call real public demo APIs over the internet. -->
+        <profile>
+            <id>live</id>
+            <properties>
+                <excluded.groups>none</excluded.groups>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>live</groups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

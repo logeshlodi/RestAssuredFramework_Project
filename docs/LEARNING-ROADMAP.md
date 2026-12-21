@@ -1,0 +1,69 @@
+# Learning roadmap
+
+Work through the modules in order. Each one builds on the previous, has a runnable class, a small exercise, and a "done when" check. Run a single module with `./mvnw test -Dtest=<ClassName>`.
+
+A good habit for every module: run it, then break one expectation on purpose and read the failure message. Knowing what a failure looks like is half of debugging API tests.
+
+## Stage 1: Foundations
+
+### 0. Setup
+- Install JDK 25, clone the repo, run `./mvnw verify`.
+- Open the project in your IDE as a Maven project (see [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md)).
+- **Done when:** the build prints `Tests run: 60, Failures: 0`.
+
+### 1. CRUD flow, POJOs and configuration (`TestTrigger/Trigger`, `TestCases/TC1-TC4`)
+- Learn: GET/POST/PUT/DELETE, status codes 200/201, POJO request bodies, reading `Env.properties`, TestNG `priority` and `dependsOnMethods`.
+- Exercise: run the flow against json-server (README) and watch `db.json` change.
+- **Done when:** you can explain why `createFriend` failing makes the other three tests skip instead of fail.
+
+### 2. HTTP methods and responses (`Basics/HttpVerbsTest`)
+- Learn: PATCH vs PUT, HEAD, OPTIONS, `given/when/then` vs extracting a `Response`, status line and headers.
+- Exercise: add a test that checks the `X-Correlation-Id` header on `/users`.
+- **Done when:** you can say which methods are idempotent and why that matters for retries.
+
+### 3. Request bodies (`Payloads/PayloadStylesTest`, `Payloads/FriendBuilder`)
+- Learn: String, Map, org.json, POJO, Builder, record and file payloads; form parameters.
+- Exercise: add a `withAddress` method to the builder and a test that sends it.
+- **Done when:** you can pick a payload style for a given situation and justify it.
+
+### 4. Assertions and JSON path (`Assertions/AssertionStylesTest`)
+- Learn: Hamcrest (`hasItems`, `hasSize`, `everyItem`), GPath (`findAll`, `find`, `sum`, `max`), `SoftAssert`.
+- Exercise: write a GPath expression that returns the names of users with the role `reader`.
+- **Done when:** you can filter a JSON array without writing a Java loop.
+
+## Stage 2: Real-project techniques
+
+### 5. Specifications, authentication and contracts (`Advanced/AdvancedApiTest`, `Auth/OAuth2ClientCredentialsTest`)
+- Learn: `RequestSpecBuilder`/`ResponseSpecBuilder`, logging filters, XML, Basic/Bearer/API-key/OAuth 2.0, cookies, multipart upload, records, JSON Schema.
+- Exercise: add a `"minLength": 1` rule for `name` in `schemas/user.json` and see it pass; then break it.
+- **Done when:** you can explain how a token is obtained, reused and kept out of logs.
+
+### 6. Data-driven testing (`DataDriven/DataDrivenTest`)
+- Learn: `@DataProvider`, reading JSON (Jackson), CSV and Excel (Apache POI), parallel providers.
+- Exercise: add a fourth user to all three files; the fixture returns "Interview User" for unknown ids.
+- **Done when:** you can say when Excel is the right format and when it is not.
+
+### 7. Mocking and resilience (`Mocking/WireMockStubbingTest`, `Support/RetryAnalyzer`)
+- Learn: stubs, request matching, `verify`, latency, connection faults, stateful scenarios, TestNG retries.
+- Exercise: stub a `429 Too Many Requests` with a `Retry-After` header and assert on both.
+- **Done when:** you can explain why retries must not hide real bugs.
+
+### 8. Real public APIs (`Live/PublicApiLiveTest`, `./mvnw verify -Plive`)
+- Learn: token-in-cookie auth (Restful-Booker), records round-trip, why live tests are kept out of the default build.
+- Exercise: add a PATCH (partial update) call to the booking lifecycle.
+- **Done when:** you can describe how to keep a flaky external dependency from blocking a team's pipeline.
+
+## Stage 3: Framework and delivery
+
+### 9. BDD with Cucumber (`features/*.feature`, `Cucumber/`)
+- Learn: Feature, Scenario, Background, Scenario Outline + Examples, tags, step parameters, hooks, running by tag.
+- Exercise: tag one scenario `@wip` and run only it with `-Dcucumber.filter.tags="@wip"`.
+- **Done when:** you can say when BDD adds value and when it is overhead.
+
+### 10. CI/CD and reporting (`.github/workflows/`, `target/` reports)
+- Learn: GitHub Actions matrix (Linux + Windows), artifacts, scheduled live smoke, Dependabot groups, dependency review.
+- Exercise: open a pull request with a deliberately failing assertion and download the report artifact.
+- **Done when:** you can walk through what happens from `git push` to a green check.
+
+### 11. Interview revision
+- Go through [INTERVIEW-PREP.md](INTERVIEW-PREP.md) module by module and answer out loud before reading the answer.

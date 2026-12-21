@@ -8,10 +8,9 @@ This project is a **runnable learning framework**, not an attempt to call every 
 mvn clean verify
 ```
 
-The command runs two independent test styles:
+The command runs every module on the JUnit Platform in one Surefire run: the original TestNG CRUD flow (`Trigger`), the topic modules (`*Test` classes) and the Cucumber features (`RunCucumberTest`). Tests that call real public APIs are in the `live` group and run only with `mvn verify -Plive`.
 
-1. The original TestNG CRUD flow (`Trigger`) for backward-compatible GET, POST, PUT and DELETE practice.
-2. `AdvancedApiTest` for focused Rest Assured techniques, followed by Cucumber feature scenarios.
+The order to study them in is in [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md); interview questions per topic are in [INTERVIEW-PREP.md](INTERVIEW-PREP.md).
 
 Reports are written to `target/surefire-reports/`, `target/cucumber-report.html` and `target/cucumber-report.json`.
 
@@ -20,6 +19,13 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 | Topic | Runnable example | Why it matters in interviews |
 | --- | --- | --- |
 | HTTP methods / CRUD | `TestTrigger.Trigger` | Shows the basic API lifecycle and response validation. |
+| PATCH, HEAD, OPTIONS, extracted `Response` | `Basics.HttpVerbsTest` | PUT vs PATCH, idempotency, what HEAD and OPTIONS are for. |
+| Seven ways to send a body + form params | `Payloads.PayloadStylesTest`, `Payloads.FriendBuilder` | "How many ways can you create a payload?" plus the Builder pattern. |
+| Hamcrest, GPath `findAll`/`find`/`sum`/`max`, soft asserts | `Assertions.AssertionStylesTest` | Collection checks and filtering without loops. |
+| OAuth 2.0 client credentials | `Auth.OAuth2ClientCredentialsTest` | Token fetch, `auth().oauth2()`, negative auth cases. |
+| JSON / CSV / Excel data providers | `DataDriven.DataDrivenTest` | Same test, many rows; parallel data providers. |
+| API mocking, faults, latency, retry | `Mocking.WireMockStubbingTest`, `Support.RetryAnalyzer` | Testing failure paths you cannot trigger on a real service. |
+| Real public APIs | `Live.PublicApiLiveTest` (`-Plive`) | Token cookie auth, records, real-world quirks. |
 | JSON body assertions | `validatesJsonPathQuerySpecificationsAndHeaders` | Demonstrates GPath and nested response checks. |
 | Path and query parameters | `validatesJsonPathQuerySpecificationsAndHeaders`, `validatesCookiesAndQueryParameters` | Avoids string-concatenated URLs. |
 | Request and response specifications | `AdvancedApiTest` setup + JSON test | Keeps shared base URI, headers and expectations reusable. |
@@ -33,7 +39,7 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 | POJO / record mapping | `serializesAndDeserializesNestedJson` | Covers request serialization and response deserialization. |
 | Data-driven tests | `validatesUsersFromDataProvider` | Uses TestNG `@DataProvider`; adapt the inputs to JSON, CSV or Excel. |
 | JSON Schema | `validatesJsonSchema` | Detects incompatible response-contract changes. |
-| BDD | `src/test/resources/features/friends.feature` | Connects Gherkin to executable API checks. |
+| BDD | `features/friends.feature`, `features/users.feature` | Gherkin, Background, Scenario Outline, tags. |
 
 ## How to use the examples
 
@@ -81,23 +87,37 @@ Use schema validation for stable public contracts; use explicit field assertions
 
 ### Data-driven tests
 
-This repository uses TestNG's `@DataProvider` because it is simple and keeps the example self-contained. For real suites:
+`DataDriven.DataDrivenTest` feeds the same TestNG test from JSON, CSV and Excel files in `src/test/resources/testdata`. For real suites:
 
-- Use JSON or CSV for readable API payload matrices.
-- Use Excel only when a business team already owns the test data; Apache POI is available in this project.
+- Use JSON or CSV for readable API payload matrices; CSV diffs cleanly in pull requests.
+- Use Excel only when a business team already owns the test data (`TestDataReaders.fromExcel` shows Apache POI with `DataFormatter`).
 - Keep data small, versioned, anonymized and independent between tests.
 
 ## What is intentionally not simulated
 
 These topics need a dedicated test environment or specialist tooling, so they should be added only when a real API requires them:
 
-- OAuth authorization-code flows, mTLS and certificate rotation
+- OAuth authorization-code flows (client credentials *is* covered), mTLS and certificate rotation
 - Kafka/async event validation and long-running polling
 - Consumer-driven contract tools such as Pact
 - Production load testing, penetration testing and real payment flows
 - GraphQL, SOAP and WebSocket protocols
 
 They are valuable extensions, but they do not belong in a basic Rest Assured learning repository unless the example remains deterministic and safe.
+
+## Enterprise perspective
+
+| Approach in this repo | Why enterprises use it | When not to | Watch out for |
+| --- | --- | --- | --- |
+| Request/response specifications | One place for base URI, auth, headers, logging | One-off scripts | A "god spec" with every header for every API |
+| Local fixture / WireMock | Fast, deterministic, can simulate errors and latency | As the only evidence a real integration works | Mocks drifting from the real contract; pair with contract or live tests |
+| JSON Schema validation | Catches breaking contract changes early | Fast-changing internal APIs | Over-strict `additionalProperties: false` blocks harmless additions |
+| Data-driven providers | Broad coverage with little code | When each row needs different setup | Shared mutable data breaks parallel runs |
+| Retries | Absorb genuinely transient infrastructure failures | To hide product bugs | Retries multiply run time; track flaky tests |
+| Ordered CRUD flow (`Trigger`) | Mirrors a real user journey | Large suites, parallel runs | One failure cascades; prefer independent tests |
+| Secrets from environment variables | Keeps credentials out of Git and logs | Never hard-code instead | `log().all()` can print tokens; prefer `log().ifValidationFails()` and blacklist headers |
+
+Performance: every module runs against loopback HTTP, so the full suite finishes in seconds. Real suites stay fast by reusing specifications, fetching tokens once, and running independent classes in parallel.
 
 ## Interview revision prompts
 

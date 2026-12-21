@@ -18,7 +18,7 @@ import org.testng.annotations.Test;
 
 import Org.Testing.Models.Address;
 import Org.Testing.Models.UserProfile;
-import Org.Testing.Support.LegacyApiFixture;
+import Org.Testing.Support.LearningApiFixture;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -34,7 +34,7 @@ import io.restassured.specification.ResponseSpecification;
  */
 public class AdvancedApiTest {
 
-    private final LegacyApiFixture apiFixture = new LegacyApiFixture();
+    private final LearningApiFixture apiFixture = new LearningApiFixture();
     private RequestSpecification requestSpec;
     private ResponseSpecification jsonOk;
 

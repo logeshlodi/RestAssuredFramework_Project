@@ -6,10 +6,16 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     labels: [dependencies]
-    ignore:
-      # Surefire 3.6+ no longer runs TestNG.xml (suiteXmlFiles was removed).
-      - dependency-name: org.apache.maven.plugins:maven-surefire-plugin
-        versions: [">=3.6.0"]
+    # Libraries released together are bumped in one PR, so they never drift apart.
+    groups:
+      rest-assured:
+        patterns: ["io.rest-assured:*"]
+      cucumber-and-junit:
+        patterns: ["io.cucumber:*", "org.junit:*", "org.junit.support:*"]
+      jackson:
+        patterns: ["com.fasterxml.jackson*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*"]
 
   - package-ecosystem: github-actions
     directory: "/"
