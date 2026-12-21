@@ -70,7 +70,7 @@ public final class LearningApiFixture implements AutoCloseable {
         // ---- Module 1: the original friends CRUD flow --------------------------------------
         if ("POST".equals(method) && "/friends".equals(path)) {
             String body = readBody(exchange);
-            if (!body.contains("\"firstName\"")) {
+            if (!body.matches("(?s).*\"firstName\"\\s*:\\s*\".*")) { // must be a JSON string, not null
                 writeJson(exchange, 400, "{\"error\":\"firstName is required\"}");
                 return;
             }
@@ -163,6 +163,13 @@ public final class LearningApiFixture implements AutoCloseable {
         }
         if ("GET".equals(method) && "/secure/oauth".equals(path)) {
             authorize(exchange, "Bearer " + OAUTH_ACCESS_TOKEN);
+            return;
+        }
+
+        if ("GET".equals(method) && "/debug/headers".equals(path)) {
+            // Lets tests check which headers a client really sent (used by the filter example).
+            String correlationId = exchange.getRequestHeaders().getFirst("X-Correlation-Id");
+            writeJson(exchange, 200, "{\"correlationId\":\"" + (correlationId == null ? "" : correlationId) + "\"}");
             return;
         }
 

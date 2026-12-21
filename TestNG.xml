@@ -26,6 +26,11 @@
       <class name="Org.Testing.DataDriven.DataDrivenTest"/>
       <class name="Org.Testing.Mocking.WireMockStubbingTest"/>
       <class name="Org.Testing.Live.PublicApiLiveTest"/>
+      <!-- Module 10: framework design patterns -->
+      <class name="Org.Testing.DesignPatterns.ConfigManagerTest"/>
+      <class name="Org.Testing.DesignPatterns.AuthStrategyTest"/>
+      <class name="Org.Testing.DesignPatterns.ApiClientPatternTest"/>
+      <class name="Org.Testing.DesignPatterns.FluentRequestTest"/>
     </classes>
   </test>
 </suite>
