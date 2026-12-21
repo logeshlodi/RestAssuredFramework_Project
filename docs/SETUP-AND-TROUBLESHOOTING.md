@@ -61,6 +61,7 @@ On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official M
 | Workflow | When | What |
 | --- | --- | --- |
 | API test suite (`ci.yml`) | push to master/main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
+| OWASP dependency scan (`dependency-scan.yml`) | Mondays 04:00 UTC, manual | `./mvnw verify -Psecurity -DskipTests`; add an `NVD_API_KEY` secret to make it fast |
 | Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `Live/` | `./mvnw verify -Plive` against public APIs |
 | Dependency review | pull requests | Flags vulnerable or risky new dependencies |
 | Dependabot | weekly | Grouped Maven and GitHub Actions updates |
@@ -79,6 +80,11 @@ Jenkins or Azure DevOps: the same single command works: install JDK 25 on the ag
 | `Connection refused` to localhost:3000 | `-Dapi.base.url` set but json-server not running | Start json-server or drop the property to use the local fixture. |
 | Live tests fail / time out | Public API down, rate-limited or blocked by a proxy | Expected occasionally; the default build never depends on them. |
 | `PKIX path building failed` | Corporate TLS inspection | Import the corporate CA into the JDK truststore or set `-Djavax.net.ssl.trustStore`. |
+| `You have N Checkstyle violations` | A new rule-breaking line (unused import, `1l`, empty catch) | Fix the line shown; only suppress with `// CHECKSTYLE.OFF: Rule - reason`. |
+| `BugInstance size is N` / SpotBugs fails | SpotBugs found a bug pattern | Read `target/spotbugsXml.xml`; fix it, or add a reasoned entry to `config/spotbugs/exclude.xml`. |
+| `ArchitectureRulesTest` fails | A class depends on a layer it should not | The message names the class and line; move the dependency. |
+| Dependency-Check is very slow or gets 403/429 | No NVD API key, so the NVD rate-limits the download | Set `NVD_API_KEY` locally or as a repository secret. |
+| Tests fail only with `-Pparallel` | Shared state between test classes | Look for static fields and shared data; use `TestContext` and unique data. |
 | `Could not find a valid Docker environment` | Docker not running, or `-Pcontainers` on a machine without Docker | Start Docker Desktop (or `dockerd`); the default build does not need Docker. |
 | `Port ... already in use` in service tests | Something fixed a port | The service tests use random ports; check for a `server.port` you added. |
 | Pact provider test fails after a consumer change | The committed contract is out of date | Copy `target/pacts/checkout-web-payments-service.json` to `src/test/resources/pacts/`. |

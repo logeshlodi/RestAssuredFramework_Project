@@ -206,7 +206,30 @@ Full notes: [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md). Quick revision
 
 ---
 
-## 12. Framework design, CI/CD and reporting
+## 12. Quality, reporting and parallel runs
+
+**Beginner**
+- *Why Allure over the Surefire XML?* People read it: grouped by feature and severity, steps, the HTTP request and response attached, history across runs. The XML is for machines.
+- *What does SpotBugs check that the compiler does not?* Bug patterns in the bytecode: possible nulls, mutable lists leaking out of objects, inconsistent locking, bad `equals`.
+- *What is OWASP Dependency-Check?* It matches every library you use against known vulnerabilities (CVEs in the NVD) and can fail the build above a CVSS score.
+
+**Intermediate**
+- *How do you make a suite safe to run in parallel?* No static mutable state, per-thread state in `ThreadLocal` cleared after each test, thread-safe collections, unique data per test, random ports. (`ParallelSafetyTest`, `TestContext`)
+- *Why must you clear a ThreadLocal?* Pool threads are reused; a leftover value leaks into the next test on that thread.
+- *Checkstyle, SpotBugs, ArchUnit: what is the difference?* Source style and simple bug smells; bytecode bug patterns; dependency and design rules between classes and packages.
+- *Why scan dependencies on a schedule as well as on PRs?* New CVEs are published for libraries you already use, with no change in your code.
+
+**Advanced**
+- *How do you generate API tests from OpenAPI?* Start from a valid example, break one schema rule per case (required, null, type, bounds, pattern, enum, extra field), expect 400. One change per case means a failure points at one rule. (`NegativeCaseGenerator`)
+- *What did generated tests find here?* A 500 on a missing card number (`@Pattern` allows null), a 400 with no body for unreadable JSON, and silent acceptance of a number for a text field and of unknown fields.
+- *Where does AI help in test design, and where does it not?* It helps draft business edge cases the schema cannot express. It must not decide the expected result; the spec and the business rules do, and a human reviews every suggestion.
+- *How do you keep quality gates from being switched off?* Start with a small rule set that is green, fail the build, give every suppression a reason and a date, and add rules one at a time.
+
+**Docs:** [Allure](https://allurereport.org/docs/), [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html), [OWASP Dependency-Check](https://dependency-check.github.io/DependencyCheck/)
+
+---
+
+## 13. Framework design, CI/CD and reporting
 
 **Intermediate**
 - *Why a Maven wrapper?* Everyone and every CI agent uses the same Maven version without installing it.
