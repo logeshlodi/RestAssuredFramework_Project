@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Payments service
+  version: 1.0.0
+  description: Contract for POST /api/payments, used by the generated negative tests (Module 13e).
+paths:
+  /api/payments:
+    post:
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePayment"
+      responses:
+        "201": { description: Authorised or declined }
+        "400": { description: Request does not match the contract }
+        "422": { description: Valid request, rejected by a business rule }
+components:
+  schemas:
+    CreatePayment:
+      type: object
+      additionalProperties: false
+      required: [merchantId, amountMinor, currency, cardNumber]
+      properties:
+        merchantId: { type: string, minLength: 1 }
+        amountMinor: { type: integer, minimum: 1, description: "Amount in minor units (paise, cents)" }
+        currency: { type: string, pattern: "^[A-Z]{3}$" }
+        cardNumber: { type: string, pattern: "^[0-9]{13,19}$" }
+      example:
+        merchantId: M-GEN
+        amountMinor: 1500
+        currency: INR
+        cardNumber: "4111111111111111"
