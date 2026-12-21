@@ -4,7 +4,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 
-import Org.Testing.Support.LegacyApiFixture;
+import Org.Testing.Support.LearningApiFixture;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.en.Then;
@@ -12,36 +12,37 @@ import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
-/** Step definitions illustrating Cucumber + Rest Assured without a remote API dependency. */
+/**
+ * Step definitions: Gherkin sentences in friends.feature map to these methods.
+ *
+ * <p>Cucumber creates a new instance of this class for every scenario, so the
+ * {@code response} field never leaks between scenarios (test isolation). The API
+ * fixture is static because {@code @BeforeAll}/{@code @AfterAll} run once per run.
+ */
 public class FriendsSteps {
 
-    private static final LegacyApiFixture API_FIXTURE = new LegacyApiFixture();
+    private static final LearningApiFixture API_FIXTURE = new LearningApiFixture();
     private Response response;
 
     @BeforeAll
     public static void startLocalApi() throws IOException {
         API_FIXTURE.start();
-        System.setProperty("api.base.url", API_FIXTURE.baseUrl());
     }
 
     @AfterAll
     public static void stopLocalApi() {
         API_FIXTURE.close();
-        System.clearProperty("api.base.url");
     }
 
-    private String baseUri() {
-        String baseUri = System.getProperty("api.base.url");
-        if (baseUri == null || baseUri.isBlank()) {
-            throw new IllegalStateException("The shared local API fixture is not running.");
-        }
-        return baseUri;
+    private RequestSpecification request() {
+        return RestAssured.given().baseUri(API_FIXTURE.baseUrl()).accept(ContentType.JSON);
     }
 
     @When("I create a friend through the API")
     public void createFriend() {
-        response = RestAssured.given().baseUri(baseUri())
+        response = request()
                 .contentType(ContentType.JSON)
                 .body("{\"firstName\":\"Arshbir\",\"lastName\":\"Singh\"}")
                 .when()
@@ -50,21 +51,21 @@ public class FriendsSteps {
 
     @When("I retrieve friends through the API")
     public void getFriends() {
-        response = RestAssured.given().baseUri(baseUri()).accept(ContentType.JSON).when().get("/friends");
+        response = request().when().get("/friends");
     }
 
     @When("I update friend {string} through the API")
     public void updateFriend(String id) {
-        response = RestAssured.given().baseUri(baseUri())
+        response = request()
                 .contentType(ContentType.JSON)
                 .body("{\"lastName\":\"Singh Bhatti\"}")
                 .when()
-                .put("/friends/" + id);
+                .put("/friends/{id}", id);
     }
 
     @When("I delete friend {string} through the API")
     public void deleteFriend(String id) {
-        response = RestAssured.given().baseUri(baseUri()).when().delete("/friends/" + id);
+        response = request().when().delete("/friends/{id}", id);
     }
 
     @Then("the response status is {int}")
