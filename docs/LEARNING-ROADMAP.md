@@ -9,7 +9,7 @@ A good habit for every module: run it, then break one expectation on purpose and
 ### 0. Setup
 - Install JDK 25, clone the repo, run `./mvnw verify`.
 - Open the project in your IDE as a Maven project (see [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md)).
-- **Done when:** the build prints `Tests run: 60, Failures: 0`.
+- **Done when:** the build prints `Tests run: 82, Failures: 0`.
 
 ### 1. CRUD flow, POJOs and configuration (`TestTrigger/Trigger`, `TestCases/TC1-TC4`)
 - Learn: GET/POST/PUT/DELETE, status codes 200/201, POJO request bodies, reading `Env.properties`, TestNG `priority` and `dependsOnMethods`.
@@ -60,10 +60,15 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Exercise: tag one scenario `@wip` and run only it with `-Dcucumber.filter.tags="@wip"`.
 - **Done when:** you can say when BDD adds value and when it is overhead.
 
-### 10. CI/CD and reporting (`.github/workflows/`, `target/` reports)
+### 10. Framework design patterns (`Framework/`, `DesignPatterns/`)
+- Learn: Singleton config with environments, Strategy + Factory for auth, API clients (Service Object), fluent Builder, Template Method base test, Object Mother, filter chain, TestNG listener, Cucumber dependency injection. Guide: [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md).
+- Exercise: add a `UsersApiClient.getUserName(id)` typed method and a `DigestAuth` strategy, then add `digest` to `AuthStrategyFactory`.
+- **Done when:** you can explain, for each pattern, the problem it solves and when you would not use it.
+
+### 11. CI/CD and reporting (`.github/workflows/`, `target/` reports)
 - Learn: GitHub Actions matrix (Linux + Windows), artifacts, scheduled live smoke, Dependabot groups, dependency review.
 - Exercise: open a pull request with a deliberately failing assertion and download the report artifact.
 - **Done when:** you can walk through what happens from `git push` to a green check.
 
-### 11. Interview revision
+### 12. Interview revision
 - Go through [INTERVIEW-PREP.md](INTERVIEW-PREP.md) module by module and answer out loud before reading the answer.

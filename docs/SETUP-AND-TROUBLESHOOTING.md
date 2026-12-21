@@ -5,7 +5,7 @@
 | Tool | Version | Notes |
 | --- | --- | --- |
 | JDK | 25 (Temurin recommended) | Download from [adoptium.net](https://adoptium.net/). Set `JAVA_HOME`. |
-| Maven | not needed | `./mvnw` (Linux/macOS/Git Bash) or `mvnw.cmd` (Windows) downloads Maven 3.9.16. |
+| Maven | not needed | `./mvnw` (Linux/macOS/Git Bash) or `mvnw.cmd` (Windows) downloads Maven 3.10.3. |
 | Git | any recent | |
 | Node.js | optional | Only for running the CRUD flow against json-server. |
 
@@ -13,7 +13,7 @@ Check:
 
 ```bash
 java -version      # should say 25
-./mvnw -version    # should say Apache Maven 3.9.16
+./mvnw -version    # should say Apache Maven 3.10.3
 ```
 
 ## 2. Build and run

@@ -153,7 +153,19 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 ---
 
-## 9. Framework design, CI/CD and reporting
+## 9. Framework design patterns
+
+Full Q&A with code references: [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md#interview-questions). Quick revision:
+
+- *API equivalent of Page Object?* API client / Service Object (`FriendsApiClient`).
+- *Thread-safe lazy Singleton?* Holder idiom (`ConfigManager`), enum, or double-checked locking with `volatile`.
+- *Why Strategy for auth?* Switch Basic/Bearer/OAuth by config without touching callers (`AuthStrategyTest`).
+- *Template Method vs composition?* One thin base class for fixed set-up order; everything else composed.
+- *How do Cucumber steps share state safely?* Constructor-injected `ScenarioContext` via PicoContainer.
+
+---
+
+## 10. Framework design, CI/CD and reporting
 
 **Intermediate**
 - *Why a Maven wrapper?* Everyone and every CI agent uses the same Maven version without installing it.
