@@ -1,5 +1,7 @@
 # Learning roadmap
 
+Brand new to APIs? Read [START-HERE.md](START-HERE.md) first, and keep [CHEATSHEET.md](CHEATSHEET.md) and [MIND-MAP.md](MIND-MAP.md) open while you work.
+
 Work through the modules in order. Each one builds on the previous, has a runnable class, a small exercise, and a "done when" check. Run a single module with `./mvnw test -Dtest=<ClassName>`.
 
 A good habit for every module: run it, then break one expectation on purpose and read the failure message. Knowing what a failure looks like is half of debugging API tests.

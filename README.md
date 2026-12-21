@@ -10,6 +10,16 @@ A runnable, beginner-to-advanced reference for REST API test automation in Java 
 
 Every example runs offline against an in-process API or WireMock, so `./mvnw verify` is green on any machine and in CI. A separate, opt-in group calls real public APIs.
 
+## New here? Start with these three pages
+
+| If you want to | Open |
+| --- | --- |
+| Learn API testing from zero: HTTP, JSON, your first test line by line, a 4-week plan | [docs/START-HERE.md](docs/START-HERE.md) |
+| Look up syntax fast (requests, assertions, GPath, TestNG, Cucumber, Maven commands) | [docs/CHEATSHEET.md](docs/CHEATSHEET.md) |
+| See the whole subject as a mind map, plus flow diagrams of a request, test design, the test pyramid and CI | [docs/MIND-MAP.md](docs/MIND-MAP.md) |
+
+Then follow [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) module by module.
+
 ## Learning objectives
 
 By working through the modules you will be able to:
@@ -197,6 +207,23 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 14 | CI/CD and reporting | `.github/workflows/` |
 
 Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
+
+## Documentation map
+
+| Guide | What it covers |
+| --- | --- |
+| [START-HERE.md](docs/START-HERE.md) | Absolute beginner: concepts, setup, first test, learning plan, glossary |
+| [CHEATSHEET.md](docs/CHEATSHEET.md) | All the syntax on one page |
+| [MIND-MAP.md](docs/MIND-MAP.md) | Mind map and flow diagrams |
+| [LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | 15 modules, each with an exercise and a "done when" check |
+| [REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md) | Modules 1 to 8 explained |
+| [DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) | Module 10: framework design patterns |
+| [REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) | Module 11: filters, async, idempotency, JWT, GraphQL, SOAP, OpenAPI |
+| [TESTING-A-REAL-SERVICE.md](docs/TESTING-A-REAL-SERVICE.md) | Module 12: Spring Boot service, database, Kafka, Testcontainers, Pact |
+| [QUALITY-AND-REPORTING.md](docs/QUALITY-AND-REPORTING.md) | Module 13: Allure, parallel runs, quality gates, OWASP, generated tests, AI |
+| [INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) | Questions and answers for every module |
+| [SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | IDE set-up, CI, fixes for common errors |
+| [MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) | What changed from the 2022 original and why |
 
 ## Interview preparation
 
