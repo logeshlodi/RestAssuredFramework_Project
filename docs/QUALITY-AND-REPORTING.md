@@ -16,7 +16,7 @@ Modules 1 to 12 teach you to write good tests. This module is about running them
 
 - `./mvnw allure:report` builds a static site in `target/site/allure-maven-plugin/` (open `index.html`).
 - `./mvnw allure:serve` builds it and opens it in your browser.
-- CI builds the same report on Linux and uploads it as the `allure-report` artifact.
+- CI builds the report on Linux with the Allure 3 command-line tool (`npx allure generate target/allure-results`) and uploads it as the `allure-report` artifact. That avoids a second Maven run, which Maven Central can rate-limit on busy CI runners. You can use the same command locally if you have Node.js.
 
 What is wired up, and why:
 
