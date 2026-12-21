@@ -88,6 +88,7 @@ Jenkins or Azure DevOps: the same single command works: install JDK 25 on the ag
 | `Could not find a valid Docker environment` | Docker not running, or `-Pcontainers` on a machine without Docker | Start Docker Desktop (or `dockerd`); the default build does not need Docker. |
 | `Port ... already in use` in service tests | Something fixed a port | The service tests use random ports; check for a `server.port` you added. |
 | Pact provider test fails after a consumer change | The committed contract is out of date | Copy `target/pacts/checkout-web-payments-service.json` to `src/test/resources/pacts/`. |
+| `HTTP Status: 429` from repo.maven.apache.org | Maven Central is rate-limiting your machine or CI runner | `.mvn/maven.config` already retries 8 times with growing waits; if it still fails, run again later or use an internal mirror. |
 | Maven cannot download | Proxy/firewall | Add your proxy or internal mirror to `~/.m2/settings.xml`. |
 | One retry test shows as skipped | By design | The first failed attempt of `retryRecoversFromTransientFailure` is reported as skipped; the retry passes. |
 | Git shows every line changed on Windows | Line-ending conversion | `.gitattributes` normalizes to LF; run `git add --renormalize .` once. |
