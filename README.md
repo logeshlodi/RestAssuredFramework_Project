@@ -22,6 +22,7 @@ By working through the modules you will be able to:
 - Mock APIs with WireMock, including errors, latency, dropped connections and retries.
 - Handle real-world API behaviour: token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
 - Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
+- Test a real Spring Boot payments service: RestAssuredMockMvc, a running server with database checks, Kafka events, PostgreSQL in Testcontainers and Pact consumer-driven contracts.
 - Validate contracts with JSON Schema and write BDD scenarios in Gherkin.
 - Explain the trade-offs behind each technique in an interview.
 
@@ -39,7 +40,9 @@ By working through the modules you will be able to:
 | Async polling | Awaitility | 4.4.1 |
 | JSON | Jackson, Gson, org.json | 2.23.1 / 2.15.0 / 20261213 |
 | Excel | Apache POI | 6.0.1 |
-| Logging | SLF4J simple | 2.0.20 |
+| Service under test | Spring Boot (Web MVC, Data JPA, Validation, Kafka), H2, PostgreSQL | 4.2.1 |
+| Service testing | RestAssuredMockMvc, Spring Kafka test, Testcontainers, Pact JVM | 7.0.1 / 2.0.5 / 4.7.7 |
+| Logging | SLF4J with Logback (from Spring Boot) | |
 | CI | GitHub Actions, Dependabot, dependency review | |
 
 ## Architecture
@@ -53,6 +56,7 @@ flowchart LR
     T -->|Rest Assured| F[LearningApiFixture<br/>in-process HTTP API]
     C -->|Rest Assured| F
     T -->|Rest Assured| W[WireMock]
+    T -->|Rest Assured, MockMvc, Pact| PS[Payments service<br/>Spring Boot + H2 / Postgres + Kafka]
     T -.->|-Plive only| P[(Public APIs:<br/>JSONPlaceholder,<br/>Restful-Booker)]
     S[Maven Surefire on the JUnit Platform] --> T
     S --> C
@@ -62,6 +66,8 @@ flowchart LR
 ## Folder structure
 
 ```text
+src/main/java/com/logesh/payments/
+                        Module 12 The service under test: API, domain, service rules, Kafka events
 src/test/java/Org/Testing/
   TestTrigger/          Module 1  Original ordered CRUD flow (TC2 -> TC1 -> TC4 -> TC3)
   TestCases/            Module 1  TC1-TC4 step-by-step test cases
@@ -80,6 +86,8 @@ src/test/java/Org/Testing/
   DesignPatterns/       Module 10 Runnable tests for each pattern
   Filters/, Resilience/, HttpConfig/, Security/, Files/, Protocols/, Contract/
                         Module 11 Rest Assured in depth (see docs/REST-ASSURED-IN-DEPTH.md)
+  Service/              Module 12 MockMvc, real server + DB, Kafka, Testcontainers Postgres
+  Service/contract/     Module 12 Pact consumer and provider contracts
   Models/               Java records used across modules
   Support/              LearningApiFixture, RetryAnalyzer
 src/test/resources/
@@ -87,6 +95,7 @@ src/test/resources/
   features/             friends.feature, users.feature
   openapi/, xsd/        OpenAPI spec and XML schema for contract checks
   schemas/              JSON Schema for contract tests
+  pacts/                Pact contract shared by the consumer and provider tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
   payloads/             External JSON request body
 Reference/              Original course data files (json-server databases)
@@ -97,6 +106,7 @@ docs/                   Learning roadmap, guide, interview prep, setup, moderniz
 
 - **JDK 25** (Temurin recommended). Check with `java -version`.
 - Nothing else: the Maven wrapper downloads Maven 3.10.3 on first use. A local Maven 3.9+ also works.
+- Optional: Docker, only for the PostgreSQL Testcontainers tests (`-Pcontainers`).
 - Optional: Node.js, only to run the CRUD flow against json-server.
 
 ## Quick start
@@ -107,7 +117,7 @@ cd RestAssuredFramework_Project
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 110, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 124, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 
@@ -120,6 +130,8 @@ Expected result: `Tests run: 110, Failures: 0, Errors: 0, Skipped: 1` (the skip 
 | Cucumber only | `./mvnw test -Dtest=RunCucumberTest` |
 | Cucumber by tag | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"` |
 | Live public APIs only | `./mvnw verify -Plive` |
+| Payments service tests | `./mvnw test -Dtest='Org/Testing/Service/**/*'` |
+| PostgreSQL in Docker (Testcontainers) | `./mvnw verify -Pcontainers` |
 | Framework tests against another environment | `./mvnw test -Dtest='Org/Testing/DesignPatterns/*' -Denv=qa` (needs real URLs and secrets) |
 | From the IDE | Run any `*Test` class or `TestNG.xml` directly |
 
@@ -165,7 +177,8 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
 | 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
 | 11 | Rest Assured in depth | [docs/REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) |
-| 12 | CI/CD and reporting | `.github/workflows/` |
+| 12 | Testing a real service | `Service/PaymentsMockMvcTest.java`, [docs/TESTING-A-REAL-SERVICE.md](docs/TESTING-A-REAL-SERVICE.md) |
+| 13 | CI/CD and reporting | `.github/workflows/` |
 
 Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
 
@@ -194,7 +207,7 @@ More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-
 
 ## Future enhancements
 
-See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): Allure reporting, consumer-driven contract tests with Pact, GraphQL, and a Kafka/async module tied to the payments domain.
+See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): Allure reporting, thread-safe parallel runs, static analysis and architecture rules, and AI-assisted test generation from the OpenAPI spec.
 
 ## Contributing, security and licence
 

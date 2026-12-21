@@ -8,6 +8,7 @@
 | Maven | not needed | `./mvnw` (Linux/macOS/Git Bash) or `mvnw.cmd` (Windows) downloads Maven 3.10.3. |
 | Git | any recent | |
 | Node.js | optional | Only for running the CRUD flow against json-server. |
+| Docker | optional | Only for the PostgreSQL Testcontainers tests: `./mvnw verify -Pcontainers` (Docker Desktop on Windows/macOS). |
 
 Check:
 
@@ -59,7 +60,7 @@ On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official M
 
 | Workflow | When | What |
 | --- | --- | --- |
-| API test suite (`ci.yml`) | push to master/main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, uploads reports |
+| API test suite (`ci.yml`) | push to master/main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
 | Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `Live/` | `./mvnw verify -Plive` against public APIs |
 | Dependency review | pull requests | Flags vulnerable or risky new dependencies |
 | Dependabot | weekly | Grouped Maven and GitHub Actions updates |
@@ -78,6 +79,9 @@ Jenkins or Azure DevOps: the same single command works: install JDK 25 on the ag
 | `Connection refused` to localhost:3000 | `-Dapi.base.url` set but json-server not running | Start json-server or drop the property to use the local fixture. |
 | Live tests fail / time out | Public API down, rate-limited or blocked by a proxy | Expected occasionally; the default build never depends on them. |
 | `PKIX path building failed` | Corporate TLS inspection | Import the corporate CA into the JDK truststore or set `-Djavax.net.ssl.trustStore`. |
+| `Could not find a valid Docker environment` | Docker not running, or `-Pcontainers` on a machine without Docker | Start Docker Desktop (or `dockerd`); the default build does not need Docker. |
+| `Port ... already in use` in service tests | Something fixed a port | The service tests use random ports; check for a `server.port` you added. |
+| Pact provider test fails after a consumer change | The committed contract is out of date | Copy `target/pacts/checkout-web-payments-service.json` to `src/test/resources/pacts/`. |
 | Maven cannot download | Proxy/firewall | Add your proxy or internal mirror to `~/.m2/settings.xml`. |
 | One retry test shows as skipped | By design | The first failed attempt of `retryRecoversFromTransientFailure` is reported as skipped; the retry passes. |
 | Git shows every line changed on Windows | Line-ending conversion | `.gitattributes` normalizes to LF; run `git add --renormalize .` once. |

@@ -9,7 +9,7 @@ A good habit for every module: run it, then break one expectation on purpose and
 ### 0. Setup
 - Install JDK 25, clone the repo, run `./mvnw verify`.
 - Open the project in your IDE as a Maven project (see [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md)).
-- **Done when:** the build prints `Tests run: 110, Failures: 0`.
+- **Done when:** the build prints `Tests run: 124, Failures: 0`.
 
 ### 1. CRUD flow, POJOs and configuration (`TestTrigger/Trigger`, `TestCases/TC1-TC4`)
 - Learn: GET/POST/PUT/DELETE, status codes 200/201, POJO request bodies, reading `Env.properties`, TestNG `priority` and `dependsOnMethods`.
@@ -70,10 +70,15 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Exercise: add a `Link`-header pagination stub and collect all pages; then add an `exp` in the past to a JWT and assert your check rejects it.
 - **Done when:** you can explain why POST needs an idempotency key, and how you would test an async job without `Thread.sleep`.
 
-### 12. CI/CD and reporting (`.github/workflows/`, `target/` reports)
+### 12. Testing a real service (`src/main/java/com/logesh/payments`, `Service/`)
+- Learn: a Spring Boot payments API with idempotency keys, Luhn checks and ISO-style response codes; RestAssuredMockMvc, a real server with database checks, Kafka events with `@EmbeddedKafka`, PostgreSQL in Testcontainers (`./mvnw verify -Pcontainers`), Pact consumer and provider contracts. Guide: [TESTING-A-REAL-SERVICE.md](TESTING-A-REAL-SERVICE.md).
+- Exercise: add a refunds endpoint and a declined-payment Pact interaction, then break the contract on purpose and read the provider failure.
+- **Done when:** you can explain what each of the six service tests catches that the faster one cannot.
+
+### 13. CI/CD and reporting (`.github/workflows/`, `target/` reports)
 - Learn: GitHub Actions matrix (Linux + Windows), artifacts, scheduled live smoke, Dependabot groups, dependency review.
 - Exercise: open a pull request with a deliberately failing assertion and download the report artifact.
 - **Done when:** you can walk through what happens from `git push` to a green check.
 
-### 13. Interview revision
+### 14. Interview revision
 - Go through [INTERVIEW-PREP.md](INTERVIEW-PREP.md) module by module and answer out loud before reading the answer.

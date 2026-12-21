@@ -183,7 +183,30 @@ Full notes: [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md). Quick revision
 
 ---
 
-## 11. Framework design, CI/CD and reporting
+## 11. Testing a real service
+
+**Beginner**
+- *What is RestAssuredMockMvc?* Rest Assured's given/when/then on top of Spring MockMvc: requests go straight into the controller layer with no HTTP server, so controller tests run in milliseconds. (`PaymentsMockMvcTest`)
+- *Why check the database after an API call?* A 201 with the right body can still hide a wrong stored value (an unmasked card, a wrong amount). Payments teams verify both. (`PaymentsApiIT`)
+- *What is an idempotency key?* A client-chosen key sent with a POST. The server stores it and returns the first result for a repeat, so a network retry cannot charge twice.
+
+**Intermediate**
+- *MockMvc or a random-port server?* MockMvc for most controller rules (fast, no port); a real server for filters, serialisation and the full stack, and anything a real client would notice.
+- *How do you test that an event was published?* Subscribe before the action, trigger it through the API, then poll for one record with a time limit (`KafkaTestUtils.getSingleRecord`), and check its key and payload. Never `Thread.sleep`. (`PaymentEventsKafkaIT`)
+- *Why Testcontainers if you already have H2?* H2 is not your production database. SQL dialect, types and constraint behaviour differ; Testcontainers runs the real engine in Docker and throws it away afterwards. (`PaymentsPostgresIT`)
+- *What does the Luhn check catch?* Typing mistakes in a card number (one wrong digit, most swapped pairs), before the request goes to the card network.
+
+**Advanced**
+- *Schema validation or Pact?* A schema says what the provider promises to everyone. Pact records what each consumer actually uses, so the provider learns which change breaks whom. They complement each other.
+- *Who writes the Pact contract, and how does it reach the provider?* The consumer writes it from its own tests; in a company it is published to a Pact Broker, the provider verifies it in its build, and `can-i-deploy` decides if a release is safe.
+- *What is a provider state?* Data the provider sets up before replaying an interaction ("payment X exists"), done in a `@State` method, so contracts do not depend on shared test environments.
+- *How would you map this to ISO 8583?* `responseCode` plays the role of field 39 (`00` approved, `51` insufficient funds); the masked PAN follows PCI DSS; the idempotency key is the same idea as a retrieval reference used to detect duplicates.
+
+**Docs:** [Spring Boot testing](https://docs.spring.io/spring-boot/reference/testing/index.html), [Testcontainers](https://java.testcontainers.org/), [Pact](https://docs.pact.io/)
+
+---
+
+## 12. Framework design, CI/CD and reporting
 
 **Intermediate**
 - *Why a Maven wrapper?* Everyone and every CI agent uses the same Maven version without installing it.
