@@ -13,7 +13,7 @@ updates:
       cucumber-and-junit:
         patterns: ["io.cucumber:*", "org.junit:*", "org.junit.support:*"]
       jackson:
-        patterns: ["com.fasterxml.jackson*"]
+        patterns: ["com.fasterxml.jackson*", "tools.jackson*"]
       maven-plugins:
         patterns: ["org.apache.maven.plugins:*"]
 
