@@ -20,6 +20,7 @@ By working through the modules you will be able to:
 - Test Basic, Bearer, API-key and OAuth 2.0 client-credentials authentication.
 - Drive one test from JSON, CSV and Excel data.
 - Mock APIs with WireMock, including errors, latency, dropped connections and retries.
+- Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
 - Validate contracts with JSON Schema and write BDD scenarios in Gherkin.
 - Explain the trade-offs behind each technique in an interview.
 
@@ -28,7 +29,7 @@ By working through the modules you will be able to:
 | Area | Tool | Version |
 | --- | --- | --- |
 | Language | Java (Temurin) | 25 LTS |
-| Build | Maven via wrapper (`./mvnw`) | 3.9.16 |
+| Build | Maven via wrapper (`./mvnw`) | 3.10.3 |
 | HTTP testing | Rest Assured (+ JSON Schema validator) | 7.0.1 |
 | Test runner | TestNG on the JUnit Platform (`testng-engine`) | 7.12.0 / 1.1.0 |
 | BDD | Cucumber (`cucumber-junit-platform-engine`) | 8.1.0 |
@@ -72,10 +73,13 @@ src/test/java/Org/Testing/
   DataDriven/           Module 6  JSON / CSV / Excel data providers
   Mocking/              Module 7  WireMock stubs, faults, latency, retry
   Live/                 Module 8  Real public APIs (group "live")
-  Cucumber/             Module 9  Step definitions + JUnit Platform suite
+  Cucumber/             Module 9  Steps sharing a ScenarioContext (dependency injection) + JUnit Platform suite
+  Framework/            Module 10 Config Singleton, auth Strategy/Factory, API clients, fluent builder, base test, listener
+  DesignPatterns/       Module 10 Runnable tests for each pattern
   Models/               Java records used across modules
   Support/              LearningApiFixture, RetryAnalyzer
 src/test/resources/
+  config/               local, dev, qa, stage settings (no secrets)
   features/             friends.feature, users.feature
   schemas/              JSON Schema for contract tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
@@ -87,7 +91,7 @@ docs/                   Learning roadmap, guide, interview prep, setup, moderniz
 ## Prerequisites
 
 - **JDK 25** (Temurin recommended). Check with `java -version`.
-- Nothing else: the Maven wrapper downloads Maven 3.9.16 on first use. A local Maven 3.9+ also works.
+- Nothing else: the Maven wrapper downloads Maven 3.10.3 on first use. A local Maven 3.9+ also works.
 - Optional: Node.js, only to run the CRUD flow against json-server.
 
 ## Quick start
@@ -98,7 +102,7 @@ cd RestAssuredFramework_Project
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 60, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 82, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 
@@ -111,6 +115,7 @@ Expected result: `Tests run: 60, Failures: 0, Errors: 0, Skipped: 1` (the skip i
 | Cucumber only | `./mvnw test -Dtest=RunCucumberTest` |
 | Cucumber by tag | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"` |
 | Live public APIs only | `./mvnw verify -Plive` |
+| Framework tests against another environment | `./mvnw test -Dtest='Org/Testing/DesignPatterns/*' -Denv=qa` (needs real URLs and secrets) |
 | From the IDE | Run any `*Test` class or `TestNG.xml` directly |
 
 ### Run the CRUD flow against json-server
@@ -153,7 +158,8 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 7 | Mocking and retries | `Mocking/WireMockStubbingTest.java` |
 | 8 | Real public APIs | `Live/PublicApiLiveTest.java` |
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
-| 10 | CI/CD and reporting | `.github/workflows/` |
+| 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
+| 11 | CI/CD and reporting | `.github/workflows/` |
 
 Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
 

@@ -2,7 +2,18 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
-## [2.0.0] - unreleased
+## [2.1.0] - unreleased
+
+### Added
+- Phase A, framework design patterns (`Org.Testing.Framework`): Singleton `ConfigManager` with local/dev/qa/stage files, auth Strategy (Basic, Bearer, API key, cached OAuth 2.0, Null Object) with a Factory, `SpecFactory`, API clients with typed records and `Page<T>` via `TypeRef`, fluent `ApiRequest`, Template Method `BaseApiTest`, `FriendMother`, `CorrelationIdFilter`, `ApiTestListener`.
+- `Org.Testing.DesignPatterns` tests and `docs/DESIGN-PATTERNS.md`.
+- Cucumber steps split into `FriendsSteps`, `UsersSteps` and `CommonSteps` sharing a PicoContainer-injected `ScenarioContext`.
+
+### Changed
+- Maven wrapper now downloads Maven 3.10.3 (Dependabot, PR 26).
+- Local fixture: POST /friends requires a string `firstName`; new GET /debug/headers.
+
+## [2.0.0] - 2026-12-21
 
 ### Added
 - Learning modules: HTTP verbs (PATCH/HEAD/OPTIONS), seven payload styles and the Builder pattern, Hamcrest/GPath/soft assertions, OAuth 2.0 client credentials, JSON/CSV/Excel data-driven tests, WireMock mocking with faults, latency and retries, live tests against JSONPlaceholder and Restful-Booker.
