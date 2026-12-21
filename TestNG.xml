@@ -13,6 +13,8 @@
       <run>
         <!-- Real internet calls are opt-in: mvn verify -Plive -->
         <exclude name="live"/>
+        <!-- Needs Docker: mvn verify -Pcontainers -->
+        <exclude name="containers"/>
       </run>
     </groups>
     <classes>
@@ -40,6 +42,11 @@
       <class name="Org.Testing.Protocols.GraphQlTest"/>
       <class name="Org.Testing.Protocols.SoapAndXmlTest"/>
       <class name="Org.Testing.Contract.OpenApiContractTest"/>
+      <!-- Module 12: testing a real Spring Boot service (Pact tests are JUnit 5, run by Maven) -->
+      <class name="Org.Testing.Service.PaymentsMockMvcTest"/>
+      <class name="Org.Testing.Service.PaymentsApiIT"/>
+      <class name="Org.Testing.Service.PaymentEventsKafkaIT"/>
+      <class name="Org.Testing.Service.PaymentsPostgresIT"/>
     </classes>
   </test>
 </suite>

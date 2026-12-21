@@ -52,3 +52,32 @@ jobs:
             target/cucumber-report.json
           if-no-files-found: warn
           retention-days: 14
+
+  containers:
+    # Testcontainers needs Docker, which GitHub's Linux runners have and Windows runners don't.
+    name: Postgres in Testcontainers (Java 25, ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Temurin Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Verify the Docker-backed tests
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Pcontainers
+
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: containers-test-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
