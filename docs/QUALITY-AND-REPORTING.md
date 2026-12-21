@@ -61,7 +61,7 @@ ArchUnit found a real problem. The payments service took the web layer's `Create
 OWASP Dependency-Check compares every library in the build with the US National Vulnerability Database (NVD) and fails the build on any finding with a CVSS score of 9 or more.
 
 - It runs in `.github/workflows/dependency-scan.yml`, weekly and on demand, not on every pull request. New CVEs appear without any code change, so a schedule finds them. The NVD database is cached between runs.
-- The first download of the NVD is very slow without an API key. A free key comes from the NVD site; save it as a repository secret named `NVD_API_KEY` and the workflow uses it. The key is read from the environment and never written in the POM.
+- The first download of the NVD is slow without an API key: the NVD answers 429 (too many requests) if a client asks faster than about 5 requests per 30 seconds, so the workflow waits 12 seconds between pages and the first run takes about an hour. A free key comes from the NVD site; save it as a repository secret named `NVD_API_KEY` and the workflow uses it with a 2-second wait. The key is read from the environment and never written in the POM.
 - False positives go in `config/dependency-check/suppressions.xml`, each with a reason and an `until` date. Never suppress a real vulnerability to get green: upgrade, or record the risk and when you will revisit it.
 - GitHub's dependency review (already in CI) checks the libraries a pull request adds. Dependency-Check checks everything you already have.
 

@@ -83,7 +83,7 @@ Jenkins or Azure DevOps: the same single command works: install JDK 25 on the ag
 | `You have N Checkstyle violations` | A new rule-breaking line (unused import, `1l`, empty catch) | Fix the line shown; only suppress with `// CHECKSTYLE.OFF: Rule - reason`. |
 | `BugInstance size is N` / SpotBugs fails | SpotBugs found a bug pattern | Read `target/spotbugsXml.xml`; fix it, or add a reasoned entry to `config/spotbugs/exclude.xml`. |
 | `ArchitectureRulesTest` fails | A class depends on a layer it should not | The message names the class and line; move the dependency. |
-| Dependency-Check is very slow or gets 403/429 | No NVD API key, so the NVD rate-limits the download | Set `NVD_API_KEY` locally or as a repository secret. |
+| Dependency-Check is very slow or fails with `NVD Returned Status Code: 429` | No NVD API key, so the NVD rate-limits the download | Set `NVD_API_KEY` locally or as a repository secret, or slow down: `-DnvdApiDelay=12000`. |
 | Tests fail only with `-Pparallel` | Shared state between test classes | Look for static fields and shared data; use `TestContext` and unique data. |
 | `Could not find a valid Docker environment` | Docker not running, or `-Pcontainers` on a machine without Docker | Start Docker Desktop (or `dockerd`); the default build does not need Docker. |
 | `Port ... already in use` in service tests | Something fixed a port | The service tests use random ports; check for a `server.port` you added. |
