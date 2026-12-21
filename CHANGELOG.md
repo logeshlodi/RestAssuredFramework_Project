@@ -2,7 +2,14 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
-## [2.1.0] - unreleased
+## [2.2.0] - unreleased
+
+### Added
+- Phase B, Rest Assured in depth: token-refresh filter and header masking; pagination, async polling with Awaitility, ETag/304, idempotency keys and 429 back-off (WireMock); connect/read timeouts and HTTPS; JWT claims and signatures; file downloads with checksums and multipart uploads; GraphQL; SOAP, XML namespaces, faults and XSD; OpenAPI schema checks.
+- `docs/REST-ASSURED-IN-DEPTH.md`, roadmap module 11, interview section.
+- Dependencies: Awaitility 4.4.1, Jackson 3 BOM 3.3.1 with YAML, Jackson 2 BOM.
+
+## [2.1.0] - 2026-12-21
 
 ### Added
 - Phase A, framework design patterns (`Org.Testing.Framework`): Singleton `ConfigManager` with local/dev/qa/stage files, auth Strategy (Basic, Bearer, API key, cached OAuth 2.0, Null Object) with a Factory, `SpecFactory`, API clients with typed records and `Page<T>` via `TypeRef`, fluent `ApiRequest`, Template Method `BaseApiTest`, `FriendMother`, `CorrelationIdFilter`, `ApiTestListener`.

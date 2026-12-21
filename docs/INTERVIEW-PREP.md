@@ -165,7 +165,25 @@ Full Q&A with code references: [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md#interview
 
 ---
 
-## 10. Framework design, CI/CD and reporting
+## 10. Rest Assured in depth
+
+Full notes: [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md). Quick revision:
+
+- *Token expiry mid-suite?* A filter that refreshes on 401 and replays once (`TokenRefreshFilter`).
+- *Mask secrets in logs?* `LogConfig.blacklistHeader(...)` plus `log().ifValidationFails()`.
+- *Test an async API without sleeps?* Poll with Awaitility until the status is final, with a timeout.
+- *Why idempotency keys?* Clients retry on timeouts; the key makes a retried payment return the original instead of charging twice.
+- *Handle 429?* Respect `Retry-After`, cap the wait and the attempts.
+- *Connect vs read timeout?* Establishing the connection vs waiting for the response.
+- *Is `relaxedHTTPSValidation()` acceptable?* Only in disposable test environments; use a trust store otherwise.
+- *What can you trust in a JWT?* Nothing until the signature is verified; then check `exp`, audience and scopes.
+- *GraphQL error handling?* Errors arrive with HTTP 200 in an `errors` array.
+- *SOAP vs REST testing?* XML envelope + `SOAPAction`, faults with 500, XSD instead of JSON Schema.
+- *OpenAPI vs JSON Schema vs Pact?* Provider's documented API vs one payload's shape vs what consumers rely on.
+
+---
+
+## 11. Framework design, CI/CD and reporting
 
 **Intermediate**
 - *Why a Maven wrapper?* Everyone and every CI agent uses the same Maven version without installing it.

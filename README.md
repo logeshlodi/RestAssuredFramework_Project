@@ -20,6 +20,7 @@ By working through the modules you will be able to:
 - Test Basic, Bearer, API-key and OAuth 2.0 client-credentials authentication.
 - Drive one test from JSON, CSV and Excel data.
 - Mock APIs with WireMock, including errors, latency, dropped connections and retries.
+- Handle real-world API behaviour: token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
 - Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
 - Validate contracts with JSON Schema and write BDD scenarios in Gherkin.
 - Explain the trade-offs behind each technique in an interview.
@@ -35,6 +36,7 @@ By working through the modules you will be able to:
 | BDD | Cucumber (`cucumber-junit-platform-engine`) | 8.1.0 |
 | Platform | JUnit Platform / Maven Surefire | 6.1.3 / 3.7.0 |
 | Mocking | WireMock (standalone) | 3.13.3 |
+| Async polling | Awaitility | 4.4.1 |
 | JSON | Jackson, Gson, org.json | 2.23.1 / 2.15.0 / 20261213 |
 | Excel | Apache POI | 6.0.1 |
 | Logging | SLF4J simple | 2.0.20 |
@@ -76,11 +78,14 @@ src/test/java/Org/Testing/
   Cucumber/             Module 9  Steps sharing a ScenarioContext (dependency injection) + JUnit Platform suite
   Framework/            Module 10 Config Singleton, auth Strategy/Factory, API clients, fluent builder, base test, listener
   DesignPatterns/       Module 10 Runnable tests for each pattern
+  Filters/, Resilience/, HttpConfig/, Security/, Files/, Protocols/, Contract/
+                        Module 11 Rest Assured in depth (see docs/REST-ASSURED-IN-DEPTH.md)
   Models/               Java records used across modules
   Support/              LearningApiFixture, RetryAnalyzer
 src/test/resources/
   config/               local, dev, qa, stage settings (no secrets)
   features/             friends.feature, users.feature
+  openapi/, xsd/        OpenAPI spec and XML schema for contract checks
   schemas/              JSON Schema for contract tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
   payloads/             External JSON request body
@@ -102,7 +107,7 @@ cd RestAssuredFramework_Project
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 82, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 110, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 
@@ -159,7 +164,8 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 8 | Real public APIs | `Live/PublicApiLiveTest.java` |
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
 | 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
-| 11 | CI/CD and reporting | `.github/workflows/` |
+| 11 | Rest Assured in depth | [docs/REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) |
+| 12 | CI/CD and reporting | `.github/workflows/` |
 
 Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
 
