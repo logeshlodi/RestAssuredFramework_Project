@@ -1,7 +1,7 @@
 # The complete learning and interview guide
 
 One book that teaches API test automation with Rest Assured from the first idea to enterprise level.
-Every example comes from this repository.
+Every example comes from this repository. For senior and lead interviews, continue with Book 2, the [Senior SDET interview guide](../senior-guide/README.md).
 
 | Format | File |
 | --- | --- |
