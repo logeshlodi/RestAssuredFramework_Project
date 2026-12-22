@@ -18,6 +18,7 @@ Every example runs offline against an in-process API or WireMock, so `./mvnw ver
 | Look up syntax fast (requests, assertions, GPath, TestNG, Cucumber, Maven commands) | [docs/CHEATSHEET.md](docs/CHEATSHEET.md) |
 | See the whole subject as a mind map, plus flow diagrams of a request, test design, the test pyramid and CI | [docs/MIND-MAP.md](docs/MIND-MAP.md) |
 | Study everything in one book (Word or PDF): OOP, Rest Assured, strategy, 30 scenarios, 18 hard problems, 120 interview answers | [docs/complete-guide](docs/complete-guide/README.md) |
+| Prepare for senior and lead interviews: strategy, design rounds, STAR stories, performance, security, AI testing, coding round | [docs/senior-guide](docs/senior-guide/README.md) |
 
 Then follow [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) module by module.
 
@@ -214,6 +215,7 @@ Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.m
 | Guide | What it covers |
 | --- | --- |
 | [Complete guide (Word and PDF)](docs/complete-guide/README.md) | Every topic in one 57-page book, with scenarios, hard problems, interview answers and exercises |
+| [Senior SDET interview guide (Word and PDF)](docs/senior-guide/README.md) | Book 2: lead rounds, design questions, stories, performance, security, AI testing, coding round |
 | [START-HERE.md](docs/START-HERE.md) | Absolute beginner: concepts, setup, first test, learning plan, glossary |
 | [CHEATSHEET.md](docs/CHEATSHEET.md) | All the syntax on one page |
 | [MIND-MAP.md](docs/MIND-MAP.md) | Mind map and flow diagrams |
