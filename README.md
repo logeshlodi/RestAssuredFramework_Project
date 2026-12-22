@@ -10,13 +10,14 @@ A runnable, beginner-to-advanced reference for REST API test automation in Java 
 
 Every example runs offline against an in-process API or WireMock, so `./mvnw verify` is green on any machine and in CI. A separate, opt-in group calls real public APIs.
 
-## New here? Start with these three pages
+## New here? Start with these pages
 
 | If you want to | Open |
 | --- | --- |
 | Learn API testing from zero: HTTP, JSON, your first test line by line, a 4-week plan | [docs/START-HERE.md](docs/START-HERE.md) |
 | Look up syntax fast (requests, assertions, GPath, TestNG, Cucumber, Maven commands) | [docs/CHEATSHEET.md](docs/CHEATSHEET.md) |
 | See the whole subject as a mind map, plus flow diagrams of a request, test design, the test pyramid and CI | [docs/MIND-MAP.md](docs/MIND-MAP.md) |
+| Study everything in one book (Word or PDF): OOP, Rest Assured, strategy, 30 scenarios, 18 hard problems, 120 interview answers | [docs/complete-guide](docs/complete-guide/README.md) |
 
 Then follow [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) module by module.
 
@@ -119,7 +120,7 @@ src/test/resources/
   payloads/             External JSON request body
 config/                 Checkstyle, SpotBugs and Dependency-Check settings
 Reference/              Original course data files (json-server databases)
-docs/                   Learning roadmap, guide, interview prep, setup, modernization report
+docs/                   Learning roadmap, guides, complete guide (Word and PDF), interview prep, setup, modernization report
 ```
 
 ## Prerequisites
@@ -212,6 +213,7 @@ Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.m
 
 | Guide | What it covers |
 | --- | --- |
+| [Complete guide (Word and PDF)](docs/complete-guide/README.md) | Every topic in one 57-page book, with scenarios, hard problems, interview answers and exercises |
 | [START-HERE.md](docs/START-HERE.md) | Absolute beginner: concepts, setup, first test, learning plan, glossary |
 | [CHEATSHEET.md](docs/CHEATSHEET.md) | All the syntax on one page |
 | [MIND-MAP.md](docs/MIND-MAP.md) | Mind map and flow diagrams |
