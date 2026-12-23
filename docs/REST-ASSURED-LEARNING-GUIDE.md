@@ -32,7 +32,11 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 | Multipart upload | `uploadsMultipartData` | Covers file-based endpoints. |
 | POJO / record mapping | `serializesAndDeserializesNestedJson` | Covers request serialization and response deserialization. |
 | Data-driven tests | `validatesUsersFromDataProvider` | Uses TestNG `@DataProvider`; adapt the inputs to JSON, CSV or Excel. |
+| External CSV / JSON / Excel data | `ExternalDataApiTest` | Shows three practical ways to separate test data from test logic. |
 | JSON Schema | `validatesJsonSchema` | Detects incompatible response-contract changes. |
+| Environment profiles | `OAuthAndProfilesTest` + `environments/*.properties` | Separates non-secret QA/local configuration from the test code. |
+| OAuth 2.0 client credentials | `obtainsAndUsesClientCredentialsToken` | Covers token acquisition and protected resource access. |
+| API versioning | `validatesApiVersionContract` | Validates both a versioned route and an API-version response header. |
 | BDD | `src/test/resources/features/friends.feature` | Connects Gherkin to executable API checks. |
 
 ## How to use the examples
@@ -86,6 +90,24 @@ This repository uses TestNG's `@DataProvider` because it is simple and keeps the
 - Use JSON or CSV for readable API payload matrices.
 - Use Excel only when a business team already owns the test data; Apache POI is available in this project.
 - Keep data small, versioned, anonymized and independent between tests.
+
+The repository now contains runnable examples for `src/test/resources/data/users.csv` and `users.json`. `ExternalDataApiTest` also creates and reads a minimal `.xlsx` workbook in memory, so the Excel dependency and reading pattern can be practiced without committing binary test artifacts.
+
+### Environment profiles
+
+`src/test/resources/environments/local.properties` is the safe default. Select a profile with `-Denv=qa`, and override the endpoint for a real non-production service with `-Dapi.base.url=https://...`.
+
+```bash
+mvn verify -Denv=qa -Dapi.base.url=https://api.qa.example.test
+```
+
+Profiles may contain URLs, timeouts and non-secret feature flags. Keep passwords, access tokens, client secrets and certificates in protected CI secrets or ignored local files—not in any `.properties` file committed to Git.
+
+### OAuth 2.0 and versioned APIs
+
+The local OAuth client-credentials example proves the sequence: request a token with `grant_type=client_credentials`, extract `access_token`, then call a protected endpoint using `auth().oauth2(token)`. Its client id/secret are deliberately fake. For a real identity provider, replace only the configuration and secret source; do not change the assertion flow.
+
+The versioning example checks `/versioned/v1/...` and `X-API-Version`. In production, treat version and deprecation headers as a contract: support them in tests during a migration rather than checking only the response body.
 
 ## What is intentionally not simulated
 

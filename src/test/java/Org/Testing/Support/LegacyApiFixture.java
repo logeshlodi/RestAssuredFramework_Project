@@ -71,6 +71,23 @@ public final class LegacyApiFixture implements AutoCloseable {
             writeXml(exchange, 200, "<user><id>42</id><name>Interview User</name><role>tester</role></user>");
             return;
         }
+        if ("GET".equals(method) && "/versioned/v1/users/42".equals(path)) {
+            exchange.getResponseHeaders().set("X-API-Version", "1");
+            writeJson(exchange, 200, "{\"id\":\"42\",\"name\":\"Versioned User\",\"version\":1}");
+            return;
+        }
+
+        if ("POST".equals(method) && "/oauth/token".equals(path)) {
+            String requestBody = readRequestBody(exchange);
+            boolean validClientCredentials = requestBody.contains("grant_type=client_credentials")
+                    && requestBody.contains("client_id=learning-client")
+                    && requestBody.contains("client_secret=learning-secret");
+            writeJson(exchange, validClientCredentials ? 200 : 401,
+                    validClientCredentials
+                            ? "{\"access_token\":\"fixture-oauth-token\",\"token_type\":\"Bearer\",\"expires_in\":3600}"
+                            : "{\"error\":\"invalid_client\"}");
+            return;
+        }
 
         if ("GET".equals(method) && "/secure/basic".equals(path)) {
             String expected = "Basic " + Base64.getEncoder().encodeToString("learner:password".getBytes(StandardCharsets.UTF_8));
@@ -87,6 +104,10 @@ public final class LegacyApiFixture implements AutoCloseable {
             } else {
                 writeJson(exchange, 401, "{\"error\":\"UNAUTHORIZED\"}");
             }
+            return;
+        }
+        if ("GET".equals(method) && "/secure/oauth".equals(path)) {
+            authorize(exchange, "Bearer fixture-oauth-token");
             return;
         }
 
@@ -140,6 +161,10 @@ public final class LegacyApiFixture implements AutoCloseable {
             }
         }
         return "";
+    }
+
+    private static String readRequestBody(HttpExchange exchange) throws IOException {
+        return new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
     }
 
     private static void writeJson(HttpExchange exchange, int status, String body) throws IOException {

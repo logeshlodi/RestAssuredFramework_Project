@@ -10,6 +10,7 @@ For the complete topic-by-topic learning path and interview checklist, read [the
 - **TestNG 7.12** for the original ordered create, read, update and delete flow.
 - **Cucumber 8** with native CLI execution and Gherkin feature files.
 - **Advanced Rest Assured examples** for JSON, XML, auth, schemas, cookies, multipart uploads, specifications, filters and data-driven tests.
+- **Interview-ready extension modules** for OAuth client credentials, environment profiles, API-version contracts and CSV/JSON/Excel test data.
 - A deterministic, in-process HTTP fixture; no external API or `localhost:3000` application is required.
 - GitHub Actions CI, uploaded test reports, Dependabot and dependency-review automation.
 - Java 25 LTS build baseline with Maven prerequisite checks.
@@ -77,7 +78,7 @@ To add a scenario, add a `.feature` file under `src/test/resources/features` and
 
 ## Rest Assured learning topics
 
-The runnable `AdvancedApiTest` class covers JSON and XML assertions, Basic/Bearer/API-key authentication, headers, cookies, query/path parameters, reusable specifications, logging filters, negative responses, response time, multipart upload, nested POJO/record mapping, TestNG data providers and JSON Schema validation. See the [learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md) for explanation, code patterns and interview prompts.
+The runnable `AdvancedApiTest`, `OAuthAndProfilesTest` and `ExternalDataApiTest` classes cover JSON and XML assertions, Basic/Bearer/API-key/OAuth authentication, headers, cookies, query/path parameters, reusable specifications, logging filters, negative responses, response time, multipart upload, nested POJO/record mapping, TestNG/CSV/JSON/Excel data providers, environment profiles, API versioning and JSON Schema validation. See the [learning guide](docs/REST-ASSURED-LEARNING-GUIDE.md) for explanation, code patterns and interview prompts.
 
 ## Continuous integration
 
