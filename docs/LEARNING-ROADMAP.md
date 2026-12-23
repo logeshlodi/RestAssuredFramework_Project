@@ -39,11 +39,13 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Learn: `RequestSpecBuilder`/`ResponseSpecBuilder`, logging filters, XML, Basic/Bearer/API-key/OAuth 2.0, cookies, multipart upload, records, JSON Schema.
 - Exercise: add a `"minLength": 1` rule for `name` in `schemas/user.json` and see it pass; then break it.
 - **Done when:** you can explain how a token is obtained, reused and kept out of logs.
+- More ways: `Advanced/OAuthAndProfilesTest` does the OAuth flow inside one test, loads `environments/*.properties` with `Support/EnvironmentConfig`, and checks API versioning ([LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md)).
 
 ### 6. Data-driven testing (`DataDriven/DataDrivenTest`)
 - Learn: `@DataProvider`, reading JSON (Jackson), CSV and Excel (Apache POI), parallel providers.
 - Exercise: add a fourth user to all three files; the fixture returns "Interview User" for unknown ids.
 - **Done when:** you can say when Excel is the right format and when it is not.
+- More ways: `Advanced/ExternalDataApiTest` reads `data/users.csv` and `data/users.json` next to each provider and builds an Excel workbook in memory ([LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md)).
 
 ### 7. Mocking and resilience (`Mocking/WireMockStubbingTest`, `Support/RetryAnalyzer`)
 - Learn: stubs, request matching, `verify`, latency, connection faults, stateful scenarios, TestNG retries.
