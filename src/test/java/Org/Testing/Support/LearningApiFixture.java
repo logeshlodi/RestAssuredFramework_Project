@@ -129,6 +129,12 @@ public final class LearningApiFixture implements AutoCloseable {
             writeXml(exchange, 200, "<user><id>42</id><name>Interview User</name><role>tester</role></user>");
             return;
         }
+        // API versioning: a versioned route plus a version header (used by OAuthAndProfilesTest).
+        if ("GET".equals(method) && "/versioned/v1/users/42".equals(path)) {
+            exchange.getResponseHeaders().set("X-API-Version", "1");
+            writeJson(exchange, 200, "{\"id\":\"42\",\"name\":\"Versioned User\",\"version\":1}");
+            return;
+        }
 
         // ---- Authentication -----------------------------------------------------------------
         if ("GET".equals(method) && "/secure/basic".equals(path)) {

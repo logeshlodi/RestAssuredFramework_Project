@@ -24,6 +24,8 @@
       <class name="Org.Testing.Payloads.PayloadStylesTest"/>
       <class name="Org.Testing.Assertions.AssertionStylesTest"/>
       <class name="Org.Testing.Advanced.AdvancedApiTest"/>
+      <class name="Org.Testing.Advanced.OAuthAndProfilesTest"/>
+      <class name="Org.Testing.Advanced.ExternalDataApiTest"/>
       <class name="Org.Testing.Auth.OAuth2ClientCredentialsTest"/>
       <class name="Org.Testing.DataDriven.DataDrivenTest"/>
       <class name="Org.Testing.Mocking.WireMockStubbingTest"/>
