@@ -22,8 +22,10 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 | PATCH, HEAD, OPTIONS, extracted `Response` | `Basics.HttpVerbsTest` | PUT vs PATCH, idempotency, what HEAD and OPTIONS are for. |
 | Seven ways to send a body + form params | `Payloads.PayloadStylesTest`, `Payloads.FriendBuilder` | "How many ways can you create a payload?" plus the Builder pattern. |
 | Hamcrest, GPath `findAll`/`find`/`sum`/`max`, soft asserts | `Assertions.AssertionStylesTest` | Collection checks and filtering without loops. |
-| OAuth 2.0 client credentials | `Auth.OAuth2ClientCredentialsTest` | Token fetch, `auth().oauth2()`, negative auth cases. |
-| JSON / CSV / Excel data providers | `DataDriven.DataDrivenTest` | Same test, many rows; parallel data providers. |
+| OAuth 2.0 client credentials | `Auth.OAuth2ClientCredentialsTest`, `Advanced.OAuthAndProfilesTest` | Token fetch, `auth().oauth2()`, negative auth cases. |
+| Environment profiles | `Advanced.OAuthAndProfilesTest` + `environments/*.properties` | Keeps non-secret QA/local settings out of the test code. |
+| API versioning | `OAuthAndProfilesTest#validatesApiVersionContract` | Checks a versioned route and the `X-API-Version` header. |
+| JSON / CSV / Excel data providers | `DataDriven.DataDrivenTest`, `Advanced.ExternalDataApiTest` | Same test, many rows; parallel data providers; an Excel workbook built in memory. |
 | API mocking, faults, latency, retry | `Mocking.WireMockStubbingTest`, `Support.RetryAnalyzer` | Testing failure paths you cannot trigger on a real service. |
 | Real public APIs | `Live.PublicApiLiveTest` (`-Plive`) | Token cookie auth, records, real-world quirks. |
 | JSON body assertions | `validatesJsonPathQuerySpecificationsAndHeaders` | Demonstrates GPath and nested response checks. |
@@ -92,6 +94,8 @@ Use schema validation for stable public contracts; use explicit field assertions
 - Use JSON or CSV for readable API payload matrices; CSV diffs cleanly in pull requests.
 - Use Excel only when a business team already owns the test data (`TestDataReaders.fromExcel` shows Apache POI with `DataFormatter`).
 - Keep data small, versioned, anonymized and independent between tests.
+
+`Advanced.ExternalDataApiTest` is a second way to do the same: readers next to each data provider, `org.json` for JSON, and an Excel workbook created in memory so no binary file is committed. [LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md) compares both, plus the environment-profile and API-versioning examples.
 
 ## What is intentionally not simulated
 

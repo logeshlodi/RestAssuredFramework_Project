@@ -93,7 +93,8 @@ src/test/java/Org/Testing/
   Basics/               Module 2  GET, PATCH, HEAD, OPTIONS, extracting a Response
   Payloads/             Module 3  POJOs, Builder, seven payload styles, form params
   Assertions/           Module 4  Hamcrest, GPath queries, JsonPath on files, SoftAssert
-  Advanced/             Module 5  Specs, filters, XML, auth, cookies, upload, schema, records
+  Advanced/             Module 5  Specs, filters, XML, auth, cookies, upload, schema, records;
+                                  OAuthAndProfilesTest, ExternalDataApiTest (second approaches)
   Auth/                 Module 5  OAuth 2.0 client credentials
   DataDriven/           Module 6  JSON / CSV / Excel data providers
   Mocking/              Module 7  WireMock stubs, faults, latency, retry
@@ -110,14 +111,16 @@ src/test/java/Org/Testing/
   Quality/              Module 13 ArchUnit architecture rules
   Generated/            Module 13 Negative tests generated from the OpenAPI spec
   Models/               Java records used across modules
-  Support/              LearningApiFixture, RetryAnalyzer
+  Support/              LearningApiFixture, RetryAnalyzer, EnvironmentConfig
 src/test/resources/
   config/               local, dev, qa, stage settings (no secrets)
+  environments/         local, qa profiles for EnvironmentConfig (no secrets)
   features/             friends.feature, users.feature
   openapi/, xsd/        OpenAPI specs (learning API, payments) and XML schema and XML schema for contract checks
   schemas/              JSON Schema for contract tests
   pacts/                Pact contract shared by the consumer and provider tests
   testdata/             users.json, users.csv, users.xlsx, lotto.json
+  data/                 users.csv, users.json for ExternalDataApiTest
   payloads/             External JSON request body
 config/                 Checkstyle, SpotBugs and Dependency-Check settings
 Reference/              Original course data files (json-server databases)
@@ -197,8 +200,8 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 2 | HTTP methods and responses | `Basics/HttpVerbsTest.java` |
 | 3 | Request bodies | `Payloads/PayloadStylesTest.java` |
 | 4 | Assertions and JSON path | `Assertions/AssertionStylesTest.java` |
-| 5 | Specs, auth, cookies, upload, XML, schema | `Advanced/AdvancedApiTest.java`, `Auth/` |
-| 6 | Data-driven testing | `DataDriven/DataDrivenTest.java` |
+| 5 | Specs, auth, cookies, upload, XML, schema, profiles, API versioning | `Advanced/AdvancedApiTest.java`, `Auth/`, `Advanced/OAuthAndProfilesTest.java` |
+| 6 | Data-driven testing | `DataDriven/DataDrivenTest.java`, `Advanced/ExternalDataApiTest.java` |
 | 7 | Mocking and retries | `Mocking/WireMockStubbingTest.java` |
 | 8 | Real public APIs | `Live/PublicApiLiveTest.java` |
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
@@ -228,6 +231,7 @@ Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.m
 | [INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) | Questions and answers for every module |
 | [SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | IDE set-up, CI, fixes for common errors |
 | [MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) | What changed from the 2022 original and why |
+| [LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md) | More ways: OAuth, environment profiles, API versioning and data-driven tests written a second way |
 
 ## Interview preparation
 

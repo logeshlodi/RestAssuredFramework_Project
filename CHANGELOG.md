@@ -5,6 +5,7 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 ## [2.4.0] - unreleased
 
 ### Added
+- Laptop examples as a second approach: `OAuthAndProfilesTest` (OAuth client credentials, environment profiles, API versioning), `ExternalDataApiTest` (CSV, JSON and in-memory Excel data), `Support.EnvironmentConfig`, `environments/` and `data/` resources; `LearningApiFixture` serves `/versioned/v1/users/42`; `docs/LAPTOP-EXAMPLES.md`.
 - Phase D, quality and reporting: Allure 3 reports for TestNG, Jupiter and Cucumber with every Rest Assured call attached; `allure:report` in CI.
 - `ThreadLocal` `TestContext`, `ParallelSafetyTest` and a `parallel` profile (TestNG classes on four threads).
 - Checkstyle 14.5.0 and SpotBugs 4.10.5 in every `verify`; ArchUnit architecture rules.
