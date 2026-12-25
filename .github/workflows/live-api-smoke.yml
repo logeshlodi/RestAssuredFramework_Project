@@ -7,7 +7,7 @@ on:
     - cron: "30 3 * * 1" # Mondays 03:30 UTC (09:00 IST)
   workflow_dispatch:
   pull_request:
-    branches: [master, main]
+    branches: [main]
     paths:
       - "src/test/java/Org/Testing/Live/**"
       - ".github/workflows/live-api-smoke.yml"

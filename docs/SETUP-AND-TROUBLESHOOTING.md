@@ -60,7 +60,7 @@ On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official M
 
 | Workflow | When | What |
 | --- | --- | --- |
-| API test suite (`ci.yml`) | push to master/main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
+| API test suite (`ci.yml`) | push to main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
 | OWASP dependency scan (`dependency-scan.yml`) | Mondays 04:00 UTC, manual | `./mvnw verify -Psecurity -DskipTests`; add an `NVD_API_KEY` secret to make it fast |
 | Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `Live/` | `./mvnw verify -Plive` against public APIs |
 | Dependency review | pull requests | Flags vulnerable or risky new dependencies |
