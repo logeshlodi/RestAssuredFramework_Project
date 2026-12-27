@@ -27,7 +27,7 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 | API versioning | `OAuthAndProfilesTest#validatesApiVersionContract` | Checks a versioned route and the `X-API-Version` header. |
 | JSON / CSV / Excel data providers | `DataDriven.DataDrivenTest`, `Advanced.ExternalDataApiTest` | Same test, many rows; parallel data providers; an Excel workbook built in memory. |
 | API mocking, faults, latency, retry | `Mocking.WireMockStubbingTest`, `Support.RetryAnalyzer` | Testing failure paths you cannot trigger on a real service. |
-| Real public APIs | `Live.PublicApiLiveTest` (`-Plive`) | Token cookie auth, records, real-world quirks. |
+| Real public APIs | `Live.PublicApiLiveTest` and every `*LiveTest` twin (`-Plive`, see `docs/LIVE-API-EXAMPLES.md`) | Token cookie auth, records, real-world quirks. |
 | JSON body assertions | `validatesJsonPathQuerySpecificationsAndHeaders` | Demonstrates GPath and nested response checks. |
 | Path and query parameters | `validatesJsonPathQuerySpecificationsAndHeaders`, `validatesCookiesAndQueryParameters` | Avoids string-concatenated URLs. |
 | Request and response specifications | `AdvancedApiTest` setup + JSON test | Keeps shared base URI, headers and expectations reusable. |

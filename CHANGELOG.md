@@ -5,6 +5,7 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 ## [2.4.0] - unreleased
 
 ### Added
+- Live twins: every lesson that calls an API now has a `*LiveTest` class next to it (and `features/live/*.feature`) that runs the same lesson against a free public practice API: JSONPlaceholder, Restful-Booker, Postman Echo, httpbin.org, Duende's demo identity server, the Countries GraphQL API, W3Schools' SOAP TempConvert service, PokeAPI and badssl.com. `Live.PublicApis`, `Framework.client.PostsApiClient`, RS256 checks in `Security.Jwt`, `environments/live.properties`, `openapi/jsonplaceholder.yaml`, `docs/LIVE-API-EXAMPLES.md`. The Live API smoke workflow runs them all and now also runs on pull requests that change tests.
 - Laptop examples as a second approach: `OAuthAndProfilesTest` (OAuth client credentials, environment profiles, API versioning), `ExternalDataApiTest` (CSV, JSON and in-memory Excel data), `Support.EnvironmentConfig`, `environments/` and `data/` resources; `LearningApiFixture` serves `/versioned/v1/users/42`; `docs/LAPTOP-EXAMPLES.md`.
 - Phase D, quality and reporting: Allure 3 reports for TestNG, Jupiter and Cucumber with every Rest Assured call attached; `allure:report` in CI.
 - `ThreadLocal` `TestContext`, `ParallelSafetyTest` and a `parallel` profile (TestNG classes on four threads).

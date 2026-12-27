@@ -73,7 +73,7 @@ flowchart LR
     C -->|Rest Assured| F
     T -->|Rest Assured| W[WireMock]
     T -->|Rest Assured, MockMvc, Pact| PS[Payments service<br/>Spring Boot + H2 / Postgres + Kafka]
-    T -.->|-Plive only| P[(Public APIs:<br/>JSONPlaceholder,<br/>Restful-Booker)]
+    T -.->|-Plive only:<br/>*LiveTest twins| P[(Public practice APIs:<br/>JSONPlaceholder, Restful-Booker,<br/>Postman Echo, httpbin, Duende demo,<br/>GraphQL, SOAP, PokeAPI, badssl)]
     S[Maven Surefire on the JUnit Platform] --> T
     S --> C
     S --> R[Reports:<br/>Allure, surefire-reports,<br/>cucumber-report.html]
@@ -98,7 +98,8 @@ src/test/java/Org/Testing/
   Auth/                 Module 5  OAuth 2.0 client credentials
   DataDriven/           Module 6  JSON / CSV / Excel data providers
   Mocking/              Module 7  WireMock stubs, faults, latency, retry
-  Live/                 Module 8  Real public APIs (group "live")
+  Live/                 Module 8  Real public APIs (group "live") and PublicApis, the list of live targets
+  **/*LiveTest.java     Live twin of each lesson, next to it, against a public practice API (docs/LIVE-API-EXAMPLES.md)
   Cucumber/             Module 9  Steps sharing a ScenarioContext (dependency injection) + JUnit Platform suite
   Framework/            Module 10 Config Singleton, auth Strategy/Factory, API clients, fluent builder, base test, listener
   DesignPatterns/       Module 10 Runnable tests for each pattern
@@ -142,7 +143,7 @@ cd RestAssuredFramework_Project
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 169, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 178, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 
@@ -154,7 +155,7 @@ Expected result: `Tests run: 169, Failures: 0, Errors: 0, Skipped: 1` (the skip 
 | The original CRUD flow | `./mvnw test -Dtest=Trigger` |
 | Cucumber only | `./mvnw test -Dtest=RunCucumberTest` |
 | Cucumber by tag | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"` |
-| Live public APIs only | `./mvnw verify -Plive` |
+| Live public APIs only (every `*LiveTest` twin and `@live` feature) | `./mvnw verify -Plive` |
 | Payments service tests | `./mvnw test -Dtest='Org/Testing/Service/**/*'` |
 | PostgreSQL in Docker (Testcontainers) | `./mvnw verify -Pcontainers` |
 | Whole suite in parallel (4 threads) | `./mvnw verify -Pparallel` |
@@ -203,7 +204,7 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 | 5 | Specs, auth, cookies, upload, XML, schema, profiles, API versioning | `Advanced/AdvancedApiTest.java`, `Auth/`, `Advanced/OAuthAndProfilesTest.java` |
 | 6 | Data-driven testing | `DataDriven/DataDrivenTest.java`, `Advanced/ExternalDataApiTest.java` |
 | 7 | Mocking and retries | `Mocking/WireMockStubbingTest.java` |
-| 8 | Real public APIs | `Live/PublicApiLiveTest.java` |
+| 8 | Real public APIs | `Live/PublicApiLiveTest.java`, then any `*LiveTest` twin, [docs/LIVE-API-EXAMPLES.md](docs/LIVE-API-EXAMPLES.md) |
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
 | 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
 | 11 | Rest Assured in depth | [docs/REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) |

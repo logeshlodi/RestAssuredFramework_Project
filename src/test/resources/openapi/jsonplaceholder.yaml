@@ -1,0 +1,60 @@
+# The part of JSONPlaceholder's API (https://jsonplaceholder.typicode.com) that the live
+# contract test uses. JSONPlaceholder publishes no OpenAPI file, so this one was written
+# from its real responses (December 2026). Used by Contract.OpenApiContractLiveTest.
+openapi: 3.1.0
+info:
+  title: JSONPlaceholder (subset)
+  version: "1.0"
+servers:
+  - url: https://jsonplaceholder.typicode.com
+paths:
+  /users/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: One user
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+  /posts:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewPost" }
+      responses:
+        "201":
+          description: The created post (simulated)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Post" }
+components:
+  schemas:
+    User:
+      type: object
+      required: [id, name, username, email]
+      properties:
+        id: { type: integer, minimum: 1 }
+        name: { type: string }
+        username: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        website: { type: string }
+    NewPost:
+      type: object
+      required: [userId, title, body]
+      properties:
+        userId: { type: integer, minimum: 1 }
+        title: { type: string, minLength: 1 }
+        body: { type: string }
+    Post:
+      type: object
+      required: [id, userId, title, body]
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        title: { type: string }
+        body: { type: string }

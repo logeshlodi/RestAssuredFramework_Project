@@ -1,5 +1,8 @@
 package Org.Testing.Cucumber;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -13,13 +16,42 @@ import io.restassured.specification.RequestSpecification;
  * step class asks for a {@code ScenarioContext} in its constructor. PicoContainer creates
  * ONE context per scenario and injects that same object into every step class, then
  * throws it away when the scenario ends.
+ *
+ * <p>Live scenarios (tag {@code @live}, December 2026) start with "Given the public practice API ...",
+ * which points this context at a real public API instead of the local fixture.
  */
 public class ScenarioContext {
 
+    private final Map<String, Object> values = new HashMap<>();
     private Response response;
+    private String baseUrl;
+    private String accept;
 
     public RequestSpecification request() {
-        return RestAssured.given().baseUri(LocalApiHooks.baseUrl()).accept(ContentType.JSON);
+        if (baseUrl == null) {
+            return RestAssured.given().baseUri(LocalApiHooks.baseUrl()).accept(ContentType.JSON);
+        }
+        return RestAssured.given().baseUri(baseUrl).accept(accept);
+    }
+
+    /** Sends this scenario's requests to a public API; {@code acceptHeader} is sent exactly as given. */
+    public void usePublicApi(String publicBaseUrl, String acceptHeader) {
+        this.baseUrl = publicBaseUrl;
+        this.accept = acceptHeader;
+    }
+
+    /** Remembers a value (an id, a token) for a later step of the same scenario. */
+    public void remember(String key, Object value) {
+        values.put(key, value);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T recall(String key) {
+        Object value = values.get(key);
+        if (value == null) {
+            throw new IllegalStateException("No value remembered as '" + key + "' in this scenario.");
+        }
+        return (T) value;
     }
 
     public Response response() {

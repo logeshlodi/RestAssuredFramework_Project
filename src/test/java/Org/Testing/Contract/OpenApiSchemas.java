@@ -32,7 +32,15 @@ public final class OpenApiSchemas {
 
     /** Returns the validation errors, or an empty list when {@code json} matches the named schema. */
     public static List<String> errors(String schemaName, String json) {
-        Schema schema = REGISTRY.getSchema(SchemaLocation.of(SPEC + "#/components/schemas/" + schemaName));
+        return errors(SPEC, schemaName, json);
+    }
+
+    /**
+     * The same check against another OpenAPI file on the classpath, for example
+     * {@code "classpath:openapi/jsonplaceholder.yaml"} (used by the live twin, December 2026).
+     */
+    public static List<String> errors(String spec, String schemaName, String json) {
+        Schema schema = REGISTRY.getSchema(SchemaLocation.of(spec + "#/components/schemas/" + schemaName));
         return schema.validate(JSON.readTree(json)).stream().map(Object::toString).toList();
     }
 }
