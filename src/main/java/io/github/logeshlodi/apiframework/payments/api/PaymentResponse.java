@@ -1,8 +1,8 @@
-package com.logesh.payments.api;
+package io.github.logeshlodi.apiframework.payments.api;
 
 import java.time.Instant;
 
-import com.logesh.payments.domain.Payment;
+import io.github.logeshlodi.apiframework.payments.domain.Payment;
 
 /** What the API returns. Note: no full card number, ever. */
 public record PaymentResponse(String id, String merchantId, long amountMinor, String currency, String maskedPan,

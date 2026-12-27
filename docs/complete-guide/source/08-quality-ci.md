@@ -5,7 +5,7 @@
 - `./mvnw verify` writes results to `target/allure-results`; `./mvnw allure:report` (or `allure:serve`) builds the HTML. CI builds it with `npx allure generate` and uploads the `allure-report` artifact.
 - One listener for all engines: `allure-jupiter` brings the JUnit Platform listener, which reports TestNG and JUnit 5 tests once each; Cucumber scenarios come from the Cucumber Allure plugin. `allure-testng` is deliberately not used: `testng-engine` also runs TestNG during discovery, and that listener recorded every test three times.
 - Every HTTP call is attached automatically: `AllureRestAssuredSetup` is a JUnit Platform `LauncherSessionListener` that adds the `AllureRestAssured` filter once.
-- `Reporting/AllureReportingTest` shows `@Epic`, `@Feature`, `@Story`, `@Severity`, `@Owner`, `@Description`, `Allure.step(...)` and `Allure.attachment(...)`.
+- `reporting/AllureReportingTest` shows `@Epic`, `@Feature`, `@Story`, `@Severity`, `@Owner`, `@Description`, `Allure.step(...)` and `Allure.attachment(...)`.
 
 ## Safe parallel runs
 
@@ -20,7 +20,7 @@ public final class TestContext {
 }
 ```
 
-Rules: no static mutable fields; per-test state in `ThreadLocal`; always clear (pool threads are reused); thread-safe collections for shared results; unique data; random ports. `Parallel/ParallelSafetyTest` runs 12 invocations on 4 threads and proves each thread got its own correlation id back. `./mvnw verify -Pparallel` runs the whole suite on four threads.
+Rules: no static mutable fields; per-test state in `ThreadLocal`; always clear (pool threads are reused); thread-safe collections for shared results; unique data; random ports. `parallel/ParallelSafetyTest` runs 12 invocations on 4 threads and proves each thread got its own correlation id back. `./mvnw verify -Pparallel` runs the whole suite on four threads.
 
 ## Quality gates in every build
 

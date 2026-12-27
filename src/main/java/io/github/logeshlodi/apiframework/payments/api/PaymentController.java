@@ -1,4 +1,4 @@
-package com.logesh.payments.api;
+package io.github.logeshlodi.apiframework.payments.api;
 
 import java.net.URI;
 import java.util.Map;
@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.logesh.payments.service.PaymentResult;
-import com.logesh.payments.service.PaymentService;
+import io.github.logeshlodi.apiframework.payments.service.PaymentResult;
+import io.github.logeshlodi.apiframework.payments.service.PaymentService;
 
 import jakarta.validation.Valid;
 
@@ -48,7 +48,7 @@ public class PaymentController {
     @GetMapping("/{id}")
     public ResponseEntity<?> get(@PathVariable String id) {
         return service.find(id)
-                .<ResponseEntity<?>>map(p -> ResponseEntity.ok(PaymentResponse.from(p)))
+                .<ResponseEntity<?>>map(payment -> ResponseEntity.ok(PaymentResponse.from(payment)))
                 .orElseGet(() -> {
                     ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Payment " + id + " not found");
                     problem.setTitle("Payment not found");

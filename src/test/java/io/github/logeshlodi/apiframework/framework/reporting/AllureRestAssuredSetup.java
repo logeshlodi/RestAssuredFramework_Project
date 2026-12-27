@@ -1,4 +1,4 @@
-package Org.Testing.Framework.reporting;
+package io.github.logeshlodi.apiframework.framework.reporting;
 
 import org.junit.platform.launcher.LauncherSession;
 import org.junit.platform.launcher.LauncherSessionListener;

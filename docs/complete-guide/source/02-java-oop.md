@@ -11,7 +11,7 @@ FriendsApiClient friends = new FriendsApiClient(spec); // an object of FriendsAp
 Friend asha = friends.getFriend("999");                  // object of record Friend
 ```
 
-**In the repo:** `Framework/client/FriendsApiClient.java` (behaviour: create, update, patch, delete, getFriend) and `Framework/client/Friend.java` (data).
+**In the repo:** `framework/client/FriendsApiClient.java` (behaviour: create, update, patch, delete, getFriend) and `framework/client/Friend.java` (data).
 
 ## The four pillars
 
@@ -27,7 +27,7 @@ public final class ConfigManager {
 }
 ```
 
-**Why it matters:** callers cannot corrupt configuration halfway through a run, and you can change how lookup works (system property, then environment variable, then file) without touching any test. **Repo:** `Framework/config/ConfigManager.java`; also the records that copy their lists (`Framework/client/Page.java`, `UserSummary.java`) so callers cannot change them after creation.
+**Why it matters:** callers cannot corrupt configuration halfway through a run, and you can change how lookup works (system property, then environment variable, then file) without touching any test. **Repo:** `framework/config/ConfigManager.java`; also the records that copy their lists (`framework/client/Page.java`, `UserSummary.java`) so callers cannot change them after creation.
 
 ### Inheritance
 
@@ -63,7 +63,7 @@ RequestSpecification request = auth.apply(given());
 - **Runtime polymorphism (overriding):** each `AuthStrategy` implementation overrides `apply`.
 - **Compile-time polymorphism (overloading):** `ConfigManager.get(String key)` and `get(String key, String defaultValue)`.
 
-**Repo:** `Framework/auth/*`, tested in `DesignPatterns/AuthStrategyTest.java`.
+**Repo:** `framework/auth/*`, tested in `designpatterns/AuthStrategyTest.java`.
 
 ### Abstraction
 
@@ -99,7 +99,7 @@ Tests only know "this request gets authenticated"; they never see tokens, form p
 - `final` on a field: assigned once. On a class: cannot be extended (`ConfigManager`, `AuthStrategyFactory`). On a method: cannot be overridden (`BaseApiTest.setUpFramework()` is final so no test can break the set-up order).
 - **Immutable objects** (all fields final, defensive copies) are automatically thread-safe, which matters in parallel runs.
 
-**Danger:** `static` mutable fields are shared by every thread. The original 2022 flow (`TestCases/TC2.java`) stores `createdFriendId` in a static field; it works in a serial run but breaks under parallel execution. Part 8 shows the fix with `ThreadLocal`.
+**Danger:** `static` mutable fields are shared by every thread. The original 2022 flow (`crudflow/testcases/CreateFriendTestCase.java`) stores `createdFriendId` in a static field; it works in a serial run but breaks under parallel execution. Part 8 shows the fix with `ThreadLocal`.
 
 ## Records (Java 16+)
 
@@ -112,7 +112,7 @@ public record Page<T>(int page, int total, List<T> data) {
 }
 ```
 
-Jackson maps JSON to records directly: `response.as(Friend.class)`. **Repo:** `Framework/client/*`, `Models/*`, `service/PaymentCommand.java`.
+Jackson maps JSON to records directly: `response.as(Friend.class)`. **Repo:** `framework/client/*`, `models/*`, `service/PaymentCommand.java`.
 
 ## Generics
 
@@ -122,17 +122,17 @@ Generics let one type work with many element types safely.
 Page<UserSummary> page = response.as(new TypeRef<Page<UserSummary>>() {});
 ```
 
-`TypeRef` (Rest Assured) works around **type erasure**: at runtime `Page<UserSummary>` is just `Page`, so the anonymous subclass carries the full type for Jackson. Interviewers love this question. **Repo:** `DesignPatterns/ApiClientPatternTest.java`.
+`TypeRef` (Rest Assured) works around **type erasure**: at runtime `Page<UserSummary>` is just `Page`, so the anonymous subclass carries the full type for Jackson. Interviewers love this question. **Repo:** `designpatterns/ApiClientPatternTest.java`.
 
 ## Collections you use every day
 
 | Need | Use | Repo |
 | --- | --- | --- |
 | Ordered list of results | `List`, `List.of`, `ArrayList` | pagination collector in `ResiliencePatternsTest` |
-| Key/value headers or params | `Map`, `LinkedHashMap` (keeps order) | `Framework/client/ApiRequest.java` |
-| Unique values, thread-safe | `ConcurrentHashMap.newKeySet()` | `Parallel/ParallelSafetyTest.java` |
+| Key/value headers or params | `Map`, `LinkedHashMap` (keeps order) | `framework/client/ApiRequest.java` |
+| Unique values, thread-safe | `ConcurrentHashMap.newKeySet()` | `parallel/ParallelSafetyTest.java` |
 | Immutable copies | `List.copyOf`, `Map.copyOf` | records, `ConfigManager` |
-| TestNG data rows | `Object[][]` | `DataDriven/DataDrivenTest.java` |
+| TestNG data rows | `Object[][]` | `datadriven/DataDrivenTest.java` |
 
 ## Exceptions
 

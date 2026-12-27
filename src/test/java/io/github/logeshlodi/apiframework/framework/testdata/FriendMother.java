@@ -1,7 +1,7 @@
-package Org.Testing.Framework.testdata;
+package io.github.logeshlodi.apiframework.framework.testdata;
 
-import Org.Testing.Payloads.FriendBuilder;
-import Org.Testing.Payloads.PojoBodyData;
+import io.github.logeshlodi.apiframework.payloads.FriendBuilder;
+import io.github.logeshlodi.apiframework.payloads.PojoBodyData;
 
 /**
  * <b>Object Mother</b>: named, ready-made test objects for the cases tests keep needing.
@@ -20,7 +20,7 @@ public final class FriendMother {
         return FriendBuilder.aFriend().build();
     }
 
-    /** The data TC4 sends with PUT. */
+    /** The data UpdateFriendTestCase (TC4) sends with PUT. */
     public static PojoBodyData updatedProfessional() {
         return FriendBuilder.aFriend().withFirstName("Logesh").withLastName("Singh Bhatti").withProfession("IT").build();
     }

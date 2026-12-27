@@ -1,4 +1,4 @@
-package Org.Testing.Assertions;
+package io.github.logeshlodi.apiframework.assertions;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -17,7 +17,7 @@ import java.util.Map;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 

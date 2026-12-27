@@ -1,4 +1,4 @@
-package Org.Testing.DataDriven;
+package io.github.logeshlodi.apiframework.datadriven;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -8,7 +8,7 @@ import java.io.IOException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 
 /**
  * Live twin of {@link DataDrivenTest}: the same three readers (JSON, CSV, Excel) feed rows

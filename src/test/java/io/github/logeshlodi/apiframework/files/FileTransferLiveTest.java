@@ -1,4 +1,4 @@
-package Org.Testing.Files;
+package io.github.logeshlodi.apiframework.files;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -15,7 +15,7 @@ import java.util.HexFormat;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.builder.MultiPartSpecBuilder;
 import io.restassured.response.Response;
 

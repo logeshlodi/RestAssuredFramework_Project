@@ -1,4 +1,4 @@
-package Org.Testing.Basics;
+package io.github.logeshlodi.apiframework.basics;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
@@ -10,7 +10,7 @@ import static org.testng.Assert.assertTrue;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 

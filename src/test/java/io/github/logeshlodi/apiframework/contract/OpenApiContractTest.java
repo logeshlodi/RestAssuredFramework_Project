@@ -1,4 +1,4 @@
-package Org.Testing.Contract;
+package io.github.logeshlodi.apiframework.contract;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
@@ -17,7 +17,7 @@ import org.testng.annotations.Test;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.http.ContentType;
 
 /**

@@ -1,4 +1,4 @@
-package Org.Testing.DataDriven;
+package io.github.logeshlodi.apiframework.datadriven;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -10,7 +10,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 
 /**
  * Module 6: data-driven testing with TestNG {@code @DataProvider}.

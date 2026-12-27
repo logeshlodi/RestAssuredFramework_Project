@@ -5,9 +5,9 @@ A framework is the code that makes writing the next hundred tests fast, consiste
 ## Layers
 
 ```text
-Tests (what to check)        DesignPatterns/*, Cucumber steps, feature files
+Tests (what to check)        designpatterns/*, Cucumber steps, feature files
    |
-API clients (how to call)    Framework/client: FriendsApiClient, UsersApiClient
+API clients (how to call)    framework/client: FriendsApiClient, UsersApiClient
    |
 Core (shared plumbing)       SpecFactory, auth strategies, filters
    |
@@ -25,13 +25,13 @@ Each layer only calls the one below. A test never builds a URL or a token; it as
 
 | Pattern | Problem it solves | Repo class | When not to use |
 | --- | --- | --- | --- |
-| **Singleton** | Read config once, share it everywhere | `Framework/config/ConfigManager` (holder idiom: lazy, thread-safe, no locks) | Anything mutable or that tests must replace; hence `ConfigManager.forEnvironment(...)` for tests |
-| **Factory** | Hide which class to create | `Framework/auth/AuthStrategyFactory` (switch on `auth.type`) | Only one implementation exists |
+| **Singleton** | Read config once, share it everywhere | `framework/config/ConfigManager` (holder idiom: lazy, thread-safe, no locks) | Anything mutable or that tests must replace; hence `ConfigManager.forEnvironment(...)` for tests |
+| **Factory** | Hide which class to create | `framework/auth/AuthStrategyFactory` (switch on `auth.type`) | Only one implementation exists |
 | **Strategy** | Swap behaviour at runtime | `AuthStrategy`: Basic, Bearer, ApiKey, OAuth2, NoAuth | Behaviour never varies |
-| **Null Object** | Avoid `if (auth != null)` everywhere | `Framework/auth/NoAuth` | |
-| **Builder** | Readable creation with defaults | `Payloads/FriendBuilder`, `Framework/client/ApiRequest` (fluent) | Two-field objects |
-| **Object Mother** | Named, reusable test personas | `Framework/testdata/FriendMother.student()`, `.withoutFirstName()` | When every test needs unique data; combine with a builder |
-| **Template Method** | Fix the order of steps, let subclasses fill in | `Framework/base/BaseApiTest.setUpFramework()` is `final`; hooks `createConfig()`, `authStrategy()`, `afterSetUp()` | Deep hierarchies |
+| **Null Object** | Avoid `if (auth != null)` everywhere | `framework/auth/NoAuth` | |
+| **Builder** | Readable creation with defaults | `payloads/FriendBuilder`, `framework/client/ApiRequest` (fluent) | Two-field objects |
+| **Object Mother** | Named, reusable test personas | `framework/testdata/FriendMother.student()`, `.withoutFirstName()` | When every test needs unique data; combine with a builder |
+| **Template Method** | Fix the order of steps, let subclasses fill in | `framework/base/BaseApiTest.setUpFramework()` is `final`; hooks `createConfig()`, `authStrategy()`, `afterSetUp()` | Deep hierarchies |
 | **Service Object / API client** | One class per service or resource | `FriendsApiClient`, `UsersApiClient` | |
 | **Chain of Responsibility** | Cross-cutting request logic | Rest Assured filters: `CorrelationIdFilter`, `TokenRefreshFilter` | |
 | **Observer** | React to test events | `ApiTestListener` (TestNG `ITestListener`) | |
@@ -39,7 +39,7 @@ Each layer only calls the one below. A test never builds a URL or a token; it as
 | **Facade** | Simple front for a complex subsystem | `SpecFactory.requestSpec(baseUrl, auth)` | |
 | **Tolerant reader** | Do not break on new fields | `@JsonIgnoreProperties(ignoreUnknown = true)` on client records | When you must detect unexpected fields (use schema tests) |
 
-**Repo:** each pattern has a runnable test in `DesignPatterns/` and a write-up in `docs/DESIGN-PATTERNS.md`.
+**Repo:** each pattern has a runnable test in `designpatterns/` and a write-up in `docs/design-patterns.md`.
 
 ## Configuration and environments
 
@@ -65,9 +65,9 @@ Lookup order (highest wins): JVM system property, then environment variable (dot
 | --- | --- | --- | --- |
 | Builders and Object Mothers in code | Versioned, readable, unique per test | Code to maintain | `FriendBuilder`, `FriendMother` |
 | Files (JSON, CSV, Excel) | Easy for non-coders to extend | Can drift, hard to make unique | `testdata/` |
-| Created through the API in set-up | Realistic, self-contained | Slower; needs clean-up | `Trigger` CRUD flow |
+| Created through the API in set-up | Realistic, self-contained | Slower; needs clean-up | `CrudFlowTest` CRUD flow |
 | Seeded database / Testcontainers | Full control | Needs DB access | `PaymentsPostgresIT` |
-| Generated from the contract | Covers every rule automatically | Needs a good spec | `Generated/NegativeCaseGenerator` |
+| Generated from the contract | Covers every rule automatically | Needs a good spec | `generated/NegativeCaseGenerator` |
 
 Rules: every test owns its data; make it unique (UUIDs, timestamps); clean up what you create, or use data that expires; never depend on another test's leftovers.
 

@@ -1,4 +1,4 @@
-package Org.Testing.Cucumber;
+package io.github.logeshlodi.apiframework.cucumber;
 
 import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 
@@ -17,6 +17,6 @@ import org.junit.platform.suite.api.Suite;
 @Suite(failIfNoTests = false)
 @IncludeEngines("cucumber")
 @SelectPackages("features")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "Org.Testing.Cucumber")
-public class RunCucumberTest {
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "io.github.logeshlodi.apiframework.cucumber")
+public class CucumberRunner {
 }

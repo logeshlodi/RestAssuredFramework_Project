@@ -1,4 +1,4 @@
-package Org.Testing.Auth;
+package io.github.logeshlodi.apiframework.auth;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -7,7 +7,7 @@ import static org.hamcrest.Matchers.hasItem;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 
 /**
  * Live twin of {@link OAuth2ClientCredentialsTest}: the client-credentials flow against a real

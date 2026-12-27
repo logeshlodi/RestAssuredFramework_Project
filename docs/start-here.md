@@ -2,7 +2,7 @@
 
 This page is for someone who has never tested an API. By the end you will have run the whole project, read your first test line by line, and know which page to open next. No experience with Rest Assured, TestNG or Maven is needed. A little Java helps; you can learn it alongside.
 
-**Other pages for quick learning:** [CHEATSHEET.md](CHEATSHEET.md) (syntax on one page), [MIND-MAP.md](MIND-MAP.md) (the whole subject as pictures), [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) (15 modules with exercises).
+**Other pages for quick learning:** [cheatsheet.md](cheatsheet.md) (syntax on one page), [mind-map.md](mind-map.md) (the whole subject as pictures), [learning-roadmap.md](learning-roadmap.md) (15 modules with exercises).
 
 ---
 
@@ -83,13 +83,13 @@ cd RestAssuredFramework_Project
 
 You do not need to install Maven: `mvnw` downloads the right version. The first run downloads libraries and takes a few minutes. The end of the output should say `BUILD SUCCESS` and roughly `Tests run: 169, Failures: 0`.
 
-Nothing here needs the internet after the first download: every test starts its own small API on your machine. Stuck? See [SETUP-AND-TROUBLESHOOTING.md](SETUP-AND-TROUBLESHOOTING.md).
+Nothing here needs the internet after the first download: every test starts its own small API on your machine. Stuck? See [setup-and-troubleshooting.md](setup-and-troubleshooting.md).
 
 ---
 
 ## 3. Your first test, line by line
 
-Open `src/test/java/Org/Testing/Basics/HttpVerbsTest.java`. Here is its first test:
+Open `src/test/java/io/github/logeshlodi/apiframework/basics/HttpVerbsTest.java`. Here is its first test:
 
 ```java
 @Test(description = "GET with given/when/then: the BDD-style Rest Assured DSL")
@@ -145,10 +145,10 @@ flowchart LR
 
 | Folder | What lives there |
 | --- | --- |
-| `src/test/java/Org/Testing/<Module>/` | The tests, one folder per topic (`Basics`, `Payloads`, `Auth` ...) |
-| `src/test/java/Org/Testing/Support/LearningApiFixture.java` | The small local API most tests call |
-| `src/test/java/Org/Testing/Framework/` | Reusable framework code: config, auth, API clients |
-| `src/main/java/com/logesh/payments/` | A real Spring Boot payments service, tested in Module 12 |
+| `src/test/java/io/github/logeshlodi/apiframework/<module>/` | The tests, one folder per topic (`basics`, `payloads`, `auth` ...) |
+| `src/test/java/io/github/logeshlodi/apiframework/support/LearningApiFixture.java` | The small local API most tests call |
+| `src/test/java/io/github/logeshlodi/apiframework/framework/` | Reusable framework code: config, auth, API clients |
+| `src/main/java/io/github/logeshlodi/apiframework/payments/` | A real Spring Boot payments service, tested in Module 12 |
 | `src/test/resources/` | Test data (JSON, CSV, Excel), Cucumber features, schemas |
 | `docs/` | Every guide, including this one |
 | `pom.xml` | The list of libraries and how to build |
@@ -157,7 +157,7 @@ flowchart LR
 
 ## 5. Learning path: from zero to job-ready
 
-Do these in order. One module per sitting is a good pace. Each has a runnable class, an exercise and a "done when" check in [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md).
+Do these in order. One module per sitting is a good pace. Each has a runnable class, an exercise and a "done when" check in [learning-roadmap.md](learning-roadmap.md).
 
 ```mermaid
 flowchart TD
@@ -169,11 +169,11 @@ flowchart TD
 
 | Week | You will be able to | Read alongside |
 | --- | --- | --- |
-| 1 | Send any request and check any response | [CHEATSHEET.md](CHEATSHEET.md) |
-| 2 | Log in with tokens, drive tests from files, fake an API | [REST-ASSURED-LEARNING-GUIDE.md](REST-ASSURED-LEARNING-GUIDE.md) |
-| 3 | Build a framework other people can use | [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md), [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md) |
-| 4 | Test a real service with its database, events and consumers, and run it like a team | [TESTING-A-REAL-SERVICE.md](TESTING-A-REAL-SERVICE.md), [QUALITY-AND-REPORTING.md](QUALITY-AND-REPORTING.md) |
-| After | Explain all of it in an interview | [INTERVIEW-PREP.md](INTERVIEW-PREP.md) |
+| 1 | Send any request and check any response | [cheatsheet.md](cheatsheet.md) |
+| 2 | Log in with tokens, drive tests from files, fake an API | [rest-assured-learning-guide.md](rest-assured-learning-guide.md) |
+| 3 | Build a framework other people can use | [design-patterns.md](design-patterns.md), [rest-assured-in-depth.md](rest-assured-in-depth.md) |
+| 4 | Test a real service with its database, events and consumers, and run it like a team | [testing-a-real-service.md](testing-a-real-service.md), [quality-and-reporting.md](quality-and-reporting.md) |
+| After | Explain all of it in an interview | [interview-prep.md](interview-prep.md) |
 
 ---
 
@@ -212,4 +212,4 @@ flowchart TD
 
 ## What next
 
-Open [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md), start at Module 1, and keep [CHEATSHEET.md](CHEATSHEET.md) open in a second tab.
+Open [learning-roadmap.md](learning-roadmap.md), start at Module 1, and keep [cheatsheet.md](cheatsheet.md) open in a second tab.

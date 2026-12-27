@@ -1,4 +1,4 @@
-package Org.Testing.Live;
+package io.github.logeshlodi.apiframework.live;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -6,8 +6,8 @@ import static org.hamcrest.Matchers.notNullValue;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Models.Booking;
-import Org.Testing.Models.BookingDates;
+import io.github.logeshlodi.apiframework.models.Booking;
+import io.github.logeshlodi.apiframework.models.BookingDates;
 import io.restassured.http.ContentType;
 
 /**

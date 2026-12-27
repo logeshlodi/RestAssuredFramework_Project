@@ -2,7 +2,7 @@
 
 One page of syntax for daily work and interview revision. Every pattern here runs somewhere in this repository; the last column says where. Static imports assumed: `io.restassured.RestAssured.*`, `org.hamcrest.Matchers.*`.
 
-New to APIs? Read [START-HERE.md](START-HERE.md) first.
+New to APIs? Read [start-here.md](start-here.md) first.
 
 ## The shape of every test
 
@@ -17,20 +17,20 @@ given()                     // set up: where, headers, auth, body
 
 | Need | Code | Seen in |
 | --- | --- | --- |
-| Base URL and port | `.baseUri("http://localhost").port(8080).basePath("/api")` | `Basics/HttpVerbsTest` |
-| Path parameter | `.get("/friends/{id}", "999")` or `.pathParam("id", "999")` | `Basics/` |
-| Query parameter | `.queryParam("page", 2)` | `Advanced/AdvancedApiTest` |
-| Header | `.header("X-Correlation-Id", "abc")` | `Filters/` |
+| Base URL and port | `.baseUri("http://localhost").port(8080).basePath("/api")` | `basics/HttpVerbsTest` |
+| Path parameter | `.get("/friends/{id}", "999")` or `.pathParam("id", "999")` | `basics/` |
+| Query parameter | `.queryParam("page", 2)` | `advanced/AdvancedApiTest` |
+| Header | `.header("X-Correlation-Id", "abc")` | `filters/` |
 | Content type | `.contentType(ContentType.JSON)` | everywhere |
-| Accept | `.accept(ContentType.JSON)` | `Basics/` |
-| Cookie | `.cookie("sessionId", "abc")` | `Advanced/` |
-| Form fields | `.formParam("user", "a").formParam("pass", "b")` | `Payloads/PayloadStylesTest` |
-| File upload | `.multiPart("file", new File("a.csv"))` | `Files/FileTransferTest` |
-| Basic auth | `.auth().preemptive().basic("user", "pass")` | `Advanced/`, `Framework/auth` |
-| Bearer token | `.auth().oauth2(token)` or `.header("Authorization", "Bearer " + token)` | `Auth/` |
-| Reuse settings | `.spec(requestSpec)` | `Framework/spec/SpecFactory` |
-| Add a filter | `.filter(new CorrelationIdFilter())` | `Filters/` |
-| Log on failure only | `.log().ifValidationFails()` | `Advanced/` |
+| Accept | `.accept(ContentType.JSON)` | `basics/` |
+| Cookie | `.cookie("sessionId", "abc")` | `advanced/` |
+| Form fields | `.formParam("user", "a").formParam("pass", "b")` | `payloads/PayloadStylesTest` |
+| File upload | `.multiPart("file", new File("a.csv"))` | `files/FileTransferTest` |
+| Basic auth | `.auth().preemptive().basic("user", "pass")` | `advanced/`, `framework/auth` |
+| Bearer token | `.auth().oauth2(token)` or `.header("Authorization", "Bearer " + token)` | `auth/` |
+| Reuse settings | `.spec(requestSpec)` | `framework/spec/SpecFactory` |
+| Add a filter | `.filter(new CorrelationIdFilter())` | `filters/` |
+| Log on failure only | `.log().ifValidationFails()` | `advanced/` |
 
 ## Request bodies, seven ways
 
@@ -44,7 +44,7 @@ given()                     // set up: where, headers, auth, body
 .body(new UserProfile("1", "Asha", address, List.of("tester")))     // 7. Java record
 ```
 
-All seven are in `Payloads/PayloadStylesTest` (plus form fields). In a framework, prefer records plus a builder or Object Mother.
+All seven are in `payloads/PayloadStylesTest` (plus form fields). In a framework, prefer records plus a builder or Object Mother.
 
 ## HTTP methods
 
@@ -90,7 +90,7 @@ json.getString("data.max { it.age }.name");                        // name of th
 
 The same expressions work inside `.body(...)`: `.body("data.findAll { it.active }.name", hasItem("Ada Lovelace"))`.
 
-More in `Assertions/AssertionStylesTest`.
+More in `assertions/AssertionStylesTest`.
 
 ## Getting values out (`extract()`)
 
@@ -126,7 +126,7 @@ public Response filter(FilterableRequestSpecification req, FilterableResponseSpe
 }
 ```
 
-Uses: correlation ids, token refresh, header masking, Allure attachments. See `Filters/`.
+Uses: correlation ids, token refresh, header masking, Allure attachments. See `filters/`.
 
 ## Config: timeouts, HTTPS, masking logs
 
@@ -169,7 +169,7 @@ Feature: Users
 public void requestUser(int id) { context.response = given().spec(context.spec).get("/users/{id}", id); }
 ```
 
-Run: `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"`.
+Run: `./mvnw test -Dtest=CucumberRunner -Dcucumber.filter.tags="@smoke"`.
 
 ## Mocking with WireMock
 
@@ -191,7 +191,7 @@ jdbc.queryForMap("select * from payments where id = ?", id);                // d
 KafkaTestUtils.getSingleRecord(consumer, "payments.created", Duration.ofSeconds(10)); // event
 ```
 
-Pact, Testcontainers and the rest: [TESTING-A-REAL-SERVICE.md](TESTING-A-REAL-SERVICE.md).
+Pact, Testcontainers and the rest: [testing-a-real-service.md](testing-a-real-service.md).
 
 ## Async: poll, never sleep
 
@@ -213,7 +213,7 @@ Allure.attachment("Request body", "application/json", json);
 | --- | --- |
 | Everything (default) | `./mvnw verify` |
 | One class / one method | `./mvnw test -Dtest=HttpVerbsTest` / `-Dtest=HttpVerbsTest#patchIsAPartialUpdate` |
-| One folder | `./mvnw test -Dtest='Org/Testing/Service/**/*'` |
+| One folder | `./mvnw test -Dtest='io/github/logeshlodi/apiframework/service/**/*'` |
 | Live internet APIs | `./mvnw verify -Plive` |
 | Postgres in Docker | `./mvnw verify -Pcontainers` |
 | Parallel (4 threads) | `./mvnw verify -Pparallel` |
@@ -234,5 +234,5 @@ Allure.attachment("Request body", "application/json", json);
 | Tests that need a fixed order | Each test creates its own data |
 | Hard-coded URLs and secrets | Config files per environment, secrets from environment variables |
 | Logging every request | `log().ifValidationFails()` and mask the `Authorization` header |
-| Static fields in parallel runs | `ThreadLocal` (`Framework/context/TestContext`) |
+| Static fields in parallel runs | `ThreadLocal` (`framework/context/TestContext`) |
 | Copy-pasted set-up in every test | A request specification or an API client |

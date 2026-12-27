@@ -1,4 +1,4 @@
-package Org.Testing.HttpConfig;
+package io.github.logeshlodi.apiframework.httpconfig;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -8,7 +8,7 @@ import java.time.Duration;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.config.HttpClientConfig;
 import io.restassured.config.RestAssuredConfig;
 

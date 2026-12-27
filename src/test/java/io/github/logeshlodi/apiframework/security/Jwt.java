@@ -1,4 +1,4 @@
-package Org.Testing.Security;
+package io.github.logeshlodi.apiframework.security;
 
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;

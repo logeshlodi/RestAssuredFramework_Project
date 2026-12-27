@@ -1,4 +1,4 @@
-package Org.Testing.Resilience;
+package io.github.logeshlodi.apiframework.resilience;
 
 import java.time.Duration;
 import java.util.function.Supplier;

@@ -1,4 +1,4 @@
-package Org.Testing.Reporting;
+package io.github.logeshlodi.apiframework.reporting;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -9,7 +9,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;

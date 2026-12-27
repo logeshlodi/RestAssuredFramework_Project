@@ -3,7 +3,7 @@ name: Live API smoke
 # Runs every live twin (TestNG group / Cucumber tag "live") against its real public
 # practice API: JSONPlaceholder, Restful-Booker, Postman Echo, httpbin.org, Duende's demo
 # identity server, the Countries GraphQL API, the W3Schools SOAP TempConvert service, PokeAPI and
-# badssl.com. See docs/LIVE-API-EXAMPLES.md. Kept out of the main CI so an outage on a
+# badssl.com. See docs/live-api-examples.md. Kept out of the main CI so an outage on a
 # free public service never blocks a pull request; it still runs on pull requests that
 # touch tests, so a broken live example shows up before it is merged.
 on:

@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.testng.Assert.assertEquals;
@@ -8,18 +8,18 @@ import java.util.List;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.base.BaseApiTest;
-import Org.Testing.Framework.client.Friend;
-import Org.Testing.Framework.client.FriendsApiClient;
-import Org.Testing.Framework.client.UserSummary;
-import Org.Testing.Framework.client.UsersApiClient;
-import Org.Testing.Framework.testdata.FriendMother;
+import io.github.logeshlodi.apiframework.framework.base.BaseApiTest;
+import io.github.logeshlodi.apiframework.framework.client.Friend;
+import io.github.logeshlodi.apiframework.framework.client.FriendsApiClient;
+import io.github.logeshlodi.apiframework.framework.client.UserSummary;
+import io.github.logeshlodi.apiframework.framework.client.UsersApiClient;
+import io.github.logeshlodi.apiframework.framework.testdata.FriendMother;
 
 /**
  * API client (Service Object) + Object Mother + Template Method base class
- * (docs/DESIGN-PATTERNS.md, sections 4, 6 and 7).
+ * (docs/design-patterns.md, sections 4, 6 and 7).
  *
- * <p>Compare with the original TC1-TC4: no URLs, no specs and no JSON paths in the
+ * <p>Compare with the original CRUD flow (crudflow.testcases, TC1-TC4): no URLs, no specs and no JSON paths in the
  * test; each test is independent, so they can run in any order or in parallel.
  */
 public class ApiClientPatternTest extends BaseApiTest {
@@ -69,7 +69,7 @@ public class ApiClientPatternTest extends BaseApiTest {
         List<UserSummary> all = users.listUsers();
 
         assertEquals(all.size(), 3);
-        assertTrue(all.stream().anyMatch(u -> u.name().equals("Grace Hopper") && !u.active()));
+        assertTrue(all.stream().anyMatch(user -> user.name().equals("Grace Hopper") && !user.active()));
         assertEquals(all.stream().mapToInt(UserSummary::age).sum(), 151);
     }
 }

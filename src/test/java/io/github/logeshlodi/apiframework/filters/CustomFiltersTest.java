@@ -1,4 +1,4 @@
-package Org.Testing.Filters;
+package io.github.logeshlodi.apiframework.filters;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;

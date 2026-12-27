@@ -1,4 +1,4 @@
-package Org.Testing.Service;
+package io.github.logeshlodi.apiframework.service;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -15,7 +15,7 @@ import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testng.annotations.Test;
 
-import com.logesh.payments.PaymentsApplication;
+import io.github.logeshlodi.apiframework.payments.PaymentsApplication;
 
 import io.restassured.http.ContentType;
 

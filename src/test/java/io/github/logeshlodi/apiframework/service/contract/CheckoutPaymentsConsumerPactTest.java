@@ -1,4 +1,4 @@
-package Org.Testing.Service.contract;
+package io.github.logeshlodi.apiframework.service.contract;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

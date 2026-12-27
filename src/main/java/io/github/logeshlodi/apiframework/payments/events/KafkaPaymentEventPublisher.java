@@ -1,10 +1,10 @@
-package com.logesh.payments.events;
+package io.github.logeshlodi.apiframework.payments.events;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
-import com.logesh.payments.domain.Payment;
+import io.github.logeshlodi.apiframework.payments.domain.Payment;
 
 import tools.jackson.databind.json.JsonMapper;
 

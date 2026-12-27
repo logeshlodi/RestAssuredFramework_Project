@@ -1,8 +1,8 @@
-package Org.Testing.Framework.auth;
+package io.github.logeshlodi.apiframework.framework.auth;
 
 import java.util.Locale;
 
-import Org.Testing.Framework.config.ConfigManager;
+import io.github.logeshlodi.apiframework.framework.config.ConfigManager;
 
 /**
  * <b>Factory</b>: turns the {@code auth.type} setting into the right {@link AuthStrategy}.

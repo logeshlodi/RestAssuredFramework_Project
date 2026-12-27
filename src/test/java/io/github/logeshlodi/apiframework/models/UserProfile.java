@@ -1,4 +1,4 @@
-package Org.Testing.Models;
+package io.github.logeshlodi.apiframework.models;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package Org.Testing.TestUtilities;
+package io.github.logeshlodi.apiframework.crudflow.utils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,21 +7,21 @@ import java.nio.file.Path;
 import java.util.Properties;
 
 /**
- * Loads {@code Env.properties} and resolves the API base URL.
+ * Loads {@code env.properties} and resolves the API base URL.
  *
  * <p>Precedence (highest first), a common enterprise configuration pattern:
  * <ol>
  *   <li>JVM system property {@code -Dapi.base.url=...} (set by the test fixture or on the command line)</li>
  *   <li>Environment variable {@code API_BASE_URL} (CI pipelines, Docker)</li>
- *   <li>{@code API_BASE_URL} in {@code Env.properties} (local default)</li>
+ *   <li>{@code API_BASE_URL} in {@code env.properties} (local default)</li>
  * </ol>
  * Secrets must never live in this file; read them from environment variables or a CI secret store.
  */
-public final class PropertiesFileLoad {
+public final class PropertiesFileUtils {
 
-    private static final String DEFAULT_FILE = "Env.properties";
+    private static final String DEFAULT_FILE = "env.properties";
 
-    private PropertiesFileLoad() {
+    private PropertiesFileUtils() {
     }
 
     public static Properties load() throws IOException {

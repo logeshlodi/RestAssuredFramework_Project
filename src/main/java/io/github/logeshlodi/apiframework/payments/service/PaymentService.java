@@ -1,4 +1,4 @@
-package com.logesh.payments.service;
+package io.github.logeshlodi.apiframework.payments.service;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -11,10 +11,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.logesh.payments.domain.Payment;
-import com.logesh.payments.domain.PaymentRepository;
-import com.logesh.payments.domain.PaymentStatus;
-import com.logesh.payments.events.PaymentEventPublisher;
+import io.github.logeshlodi.apiframework.payments.domain.Payment;
+import io.github.logeshlodi.apiframework.payments.domain.PaymentRepository;
+import io.github.logeshlodi.apiframework.payments.domain.PaymentStatus;
+import io.github.logeshlodi.apiframework.payments.events.PaymentEventPublisher;
 
 /**
  * Business rules, kept deliberately small and testable:
@@ -88,14 +88,14 @@ public class PaymentService {
         int sum = 0;
         boolean doubleIt = false;
         for (int i = digits.length() - 1; i >= 0; i--) {
-            int d = digits.charAt(i) - '0';
+            int digit = digits.charAt(i) - '0';
             if (doubleIt) {
-                d *= 2;
-                if (d > 9) {
-                    d -= 9;
+                digit *= 2;
+                if (digit > 9) {
+                    digit -= 9;
                 }
             }
-            sum += d;
+            sum += digit;
             doubleIt = !doubleIt;
         }
         return sum % 10 == 0;

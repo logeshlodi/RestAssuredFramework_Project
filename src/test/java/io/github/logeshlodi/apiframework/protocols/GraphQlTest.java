@@ -1,4 +1,4 @@
-package Org.Testing.Protocols;
+package io.github.logeshlodi.apiframework.protocols;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;

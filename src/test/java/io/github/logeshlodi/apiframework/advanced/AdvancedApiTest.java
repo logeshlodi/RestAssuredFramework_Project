@@ -1,4 +1,4 @@
-package Org.Testing.Advanced;
+package io.github.logeshlodi.apiframework.advanced;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -16,9 +16,9 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Models.Address;
-import Org.Testing.Models.UserProfile;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.models.Address;
+import io.github.logeshlodi.apiframework.models.UserProfile;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -30,7 +30,7 @@ import io.restassured.specification.ResponseSpecification;
 
 /**
  * Runnable examples for common Rest Assured interview and day-to-day API-test topics.
- * Each test is local and deterministic; see docs/REST-ASSURED-LEARNING-GUIDE.md.
+ * Each test is local and deterministic; see docs/rest-assured-learning-guide.md.
  */
 public class AdvancedApiTest {
 

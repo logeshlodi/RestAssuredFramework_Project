@@ -1,4 +1,4 @@
-package Org.Testing.Support;
+package io.github.logeshlodi.apiframework.support;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,10 +10,10 @@ import java.util.Properties;
  * A command-line {@code -Dapi.base.url=...} always takes precedence over the profile.
  *
  * <p>Second approach (from Logesh's laptop work): a small static helper with one
- * override rule. The framework way is {@code Org.Testing.Framework.config.ConfigManager}
+ * override rule. The framework way is {@code io.github.logeshlodi.apiframework.framework.config.ConfigManager}
  * with {@code config/*.properties}, which adds environment variables, a typed
  * {@code Environment} enum and a Singleton. Compare the two in
- * {@code docs/LAPTOP-EXAMPLES.md}.
+ * {@code docs/laptop-files.md}.
  */
 public final class EnvironmentConfig {
 

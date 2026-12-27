@@ -1,4 +1,4 @@
-package Org.Testing.Advanced;
+package io.github.logeshlodi.apiframework.advanced;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -16,9 +16,9 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
-import Org.Testing.Models.Address;
-import Org.Testing.Models.UserProfile;
+import io.github.logeshlodi.apiframework.live.PublicApis;
+import io.github.logeshlodi.apiframework.models.Address;
+import io.github.logeshlodi.apiframework.models.UserProfile;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;

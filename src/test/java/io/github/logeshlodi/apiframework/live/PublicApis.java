@@ -1,4 +1,4 @@
-package Org.Testing.Live;
+package io.github.logeshlodi.apiframework.live;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -12,7 +12,7 @@ import io.restassured.http.ContentType;
  * <p>Every lesson that runs against the in-process {@code LearningApiFixture} or WireMock has a
  * live twin next to it (for example {@code Basics.HttpVerbsTest} and {@code Basics.HttpVerbsLiveTest}).
  * The twins are in the TestNG group / Cucumber tag {@code live}: {@code ./mvnw verify} leaves them
- * out, {@code ./mvnw verify -Plive} runs only them. See docs/LIVE-API-EXAMPLES.md.
+ * out, {@code ./mvnw verify -Plive} runs only them. See docs/live-api-examples.md.
  *
  * <p>None of these services needs an account or an API key. The logins below are demo logins
  * that each service prints in its own public documentation; a real project reads credentials

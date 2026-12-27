@@ -1,4 +1,4 @@
-package com.logesh.payments.service;
+package io.github.logeshlodi.apiframework.payments.service;
 
 /** A well-formed request the business rules refuse (HTTP 422). */
 public class PaymentRejectedException extends RuntimeException {

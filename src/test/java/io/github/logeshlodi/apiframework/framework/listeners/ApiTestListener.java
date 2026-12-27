@@ -1,4 +1,4 @@
-package Org.Testing.Framework.listeners;
+package io.github.logeshlodi.apiframework.framework.listeners;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,7 +11,7 @@ import org.testng.ITestResult;
  * without touching the tests themselves.
  *
  * <p>Registered with {@code @Listeners} on {@code BaseApiTest}. For a whole suite, list it
- * in TestNG.xml or in META-INF/services/org.testng.ITestNGListener instead.
+ * in suites/all-modules.xml or in META-INF/services/org.testng.ITestNGListener instead.
  */
 public class ApiTestListener implements ITestListener {
 

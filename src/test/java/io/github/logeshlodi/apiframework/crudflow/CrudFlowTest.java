@@ -1,4 +1,4 @@
-package Org.Testing.TestTrigger;
+package io.github.logeshlodi.apiframework.crudflow;
 
 import java.io.IOException;
 
@@ -6,11 +6,11 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.LearningApiFixture;
-import Org.Testing.TestCases.TC1;
-import Org.Testing.TestCases.TC2;
-import Org.Testing.TestCases.TC3;
-import Org.Testing.TestCases.TC4;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.crudflow.testcases.ReadFriendTestCase;
+import io.github.logeshlodi.apiframework.crudflow.testcases.CreateFriendTestCase;
+import io.github.logeshlodi.apiframework.crudflow.testcases.DeleteFriendTestCase;
+import io.github.logeshlodi.apiframework.crudflow.testcases.UpdateFriendTestCase;
 
 /**
  * Module 1: the original ordered CRUD flow (Create, Read, Update, Delete).
@@ -28,7 +28,7 @@ import Org.Testing.TestCases.TC4;
  * <p>To run this flow against a real server instead of the in-process fixture, see
  * "Run the CRUD flow against json-server" in the README.
  */
-public class Trigger {
+public class CrudFlowTest {
 
     private final LearningApiFixture apiFixture = new LearningApiFixture();
     private boolean usingLocalFixture;
@@ -54,21 +54,21 @@ public class Trigger {
 
     @Test(priority = 1, description = "TC2: POST creates a friend")
     public void createFriend() throws IOException {
-        new TC2().testcase2();
+        new CreateFriendTestCase().run();
     }
 
     @Test(priority = 2, dependsOnMethods = "createFriend", description = "TC1: GET reads the friend")
     public void readFriend() throws IOException {
-        new TC1().testcase1();
+        new ReadFriendTestCase().run();
     }
 
     @Test(priority = 3, dependsOnMethods = "createFriend", description = "TC4: PUT updates the friend")
     public void updateFriend() throws IOException {
-        new TC4().testcase4();
+        new UpdateFriendTestCase().run();
     }
 
     @Test(priority = 4, dependsOnMethods = { "readFriend", "updateFriend" }, description = "TC3: DELETE removes the friend")
     public void deleteFriend() throws IOException {
-        new TC3().testcase3();
+        new DeleteFriendTestCase().run();
     }
 }

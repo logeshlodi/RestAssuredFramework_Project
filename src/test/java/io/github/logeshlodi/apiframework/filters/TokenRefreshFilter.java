@@ -1,4 +1,4 @@
-package Org.Testing.Filters;
+package io.github.logeshlodi.apiframework.filters;
 
 import java.util.function.Supplier;
 

@@ -1,6 +1,6 @@
-package com.logesh.payments.api;
+package io.github.logeshlodi.apiframework.payments.api;
 
-import com.logesh.payments.service.PaymentCommand;
+import io.github.logeshlodi.apiframework.payments.service.PaymentCommand;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,6 +1,6 @@
-package Org.Testing.Framework.client;
+package io.github.logeshlodi.apiframework.framework.client;
 
-import Org.Testing.Payloads.PojoBodyData;
+import io.github.logeshlodi.apiframework.payloads.PojoBodyData;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 

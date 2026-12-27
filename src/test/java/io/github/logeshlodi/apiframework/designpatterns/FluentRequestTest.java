@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -6,13 +6,13 @@ import static org.testng.Assert.assertTrue;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.auth.BearerTokenAuth;
-import Org.Testing.Framework.base.BaseApiTest;
-import Org.Testing.Framework.client.ApiRequest;
-import Org.Testing.Framework.filters.CorrelationIdFilter;
+import io.github.logeshlodi.apiframework.framework.auth.BearerTokenAuth;
+import io.github.logeshlodi.apiframework.framework.base.BaseApiTest;
+import io.github.logeshlodi.apiframework.framework.client.ApiRequest;
+import io.github.logeshlodi.apiframework.framework.filters.CorrelationIdFilter;
 import io.restassured.response.Response;
 
-/** Fluent Builder and the filter chain (docs/DESIGN-PATTERNS.md, sections 5 and 8). */
+/** Fluent Builder and the filter chain (docs/design-patterns.md, sections 5 and 8). */
 public class FluentRequestTest extends BaseApiTest {
 
     @Test(description = "Fluent builder: optional parts are simply left out")

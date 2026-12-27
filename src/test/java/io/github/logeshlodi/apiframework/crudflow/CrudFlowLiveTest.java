@@ -1,4 +1,4 @@
-package Org.Testing.TestTrigger;
+package io.github.logeshlodi.apiframework.crudflow;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -7,14 +7,14 @@ import static org.hamcrest.Matchers.notNullValue;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
-import Org.Testing.Models.Booking;
-import Org.Testing.Models.BookingDates;
+import io.github.logeshlodi.apiframework.live.PublicApis;
+import io.github.logeshlodi.apiframework.models.Booking;
+import io.github.logeshlodi.apiframework.models.BookingDates;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
 /**
- * Live twin of {@link Trigger}: the same ordered Create, Read, Update, Delete flow, with the same
+ * Live twin of {@link CrudFlowTest}: the same ordered Create, Read, Update, Delete flow, with the same
  * {@code priority} and {@code dependsOnMethods} set-up, against Restful-Booker, a public
  * practice API that really stores and deletes bookings.
  *
@@ -24,7 +24,7 @@ import io.restassured.specification.RequestSpecification;
  * The admin login is Restful-Booker's documented demo login. Run with {@code ./mvnw verify -Plive}.
  */
 @Test(groups = "live")
-public class TriggerLiveTest {
+public class CrudFlowLiveTest {
 
     private int bookingId;
     private String token;

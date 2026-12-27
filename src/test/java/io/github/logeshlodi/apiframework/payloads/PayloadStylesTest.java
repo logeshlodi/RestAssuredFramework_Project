@@ -1,4 +1,4 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -16,9 +16,9 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Models.Address;
-import Org.Testing.Models.UserProfile;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.models.Address;
+import io.github.logeshlodi.apiframework.models.UserProfile;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.http.ContentType;
 
 /**

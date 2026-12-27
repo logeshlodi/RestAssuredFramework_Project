@@ -5,8 +5,8 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.logesh.api</groupId>
-    <artifactId>rest-assured-framework</artifactId>
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>project-rest-assured-api-framework</artifactId>
     <version>2.0.0-SNAPSHOT</version>
     <name>Rest Assured Framework</name>
     <description>A learning and interview-preparation project for REST API testing with Rest Assured, TestNG and Cucumber.</description>
@@ -444,8 +444,8 @@
                     <includes>
                         <include>**/*Test.java</include>
                         <include>**/*IT.java</include>
-                        <!-- The original ordered CRUD flow keeps its historical class name. -->
-                        <include>**/Trigger.java</include>
+                        <!-- The Cucumber suite class (cucumber/CucumberRunner). -->
+                        <include>**/*Runner.java</include>
                     </includes>
                     <excludedGroups>${excluded.groups}</excludedGroups>
                     <systemPropertyVariables>

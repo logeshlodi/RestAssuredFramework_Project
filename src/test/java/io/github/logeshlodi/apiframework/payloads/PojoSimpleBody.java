@@ -1,6 +1,6 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
-/** Test data for the "create friend" request (TC2). */
+/** Test data for the "create friend" request (CreateFriendTestCase, TC2). */
 public final class PojoSimpleBody {
 
     private PojoSimpleBody() {

@@ -1,4 +1,4 @@
-package Org.Testing.HttpConfig;
+package io.github.logeshlodi.apiframework.httpconfig;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;

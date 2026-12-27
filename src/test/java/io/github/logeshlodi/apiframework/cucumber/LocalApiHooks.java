@@ -1,8 +1,8 @@
-package Org.Testing.Cucumber;
+package io.github.logeshlodi.apiframework.cucumber;
 
 import java.io.IOException;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.BeforeAll;
 

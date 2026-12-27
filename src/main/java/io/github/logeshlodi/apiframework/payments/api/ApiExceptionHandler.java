@@ -1,4 +1,4 @@
-package com.logesh.payments.api;
+package io.github.logeshlodi.apiframework.payments.api;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.logesh.payments.service.PaymentRejectedException;
+import io.github.logeshlodi.apiframework.payments.service.PaymentRejectedException;
 
 /** Every error is an RFC 9457 "problem details" JSON body (application/problem+json). */
 @RestControllerAdvice
@@ -22,7 +22,7 @@ public class ApiExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Request validation failed");
         problem.setTitle("Invalid request");
         Map<String, String> errors = new TreeMap<>();
-        e.getBindingResult().getFieldErrors().forEach(f -> errors.put(f.getField(), f.getDefaultMessage()));
+        e.getBindingResult().getFieldErrors().forEach(fieldError -> errors.put(fieldError.getField(), fieldError.getDefaultMessage()));
         problem.setProperty("errors", errors);
         return problem;
     }

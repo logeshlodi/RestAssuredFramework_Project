@@ -1,11 +1,11 @@
-package Org.Testing.TestUtilities;
+package io.github.logeshlodi.apiframework.crudflow.utils;
 
 import io.restassured.response.Response;
 
 /** Reads a single value from a JSON response using a Rest Assured (GPath) JSON path. */
-public final class JsonResParsing {
+public final class JsonResponseUtils {
 
-    private JsonResParsing() {
+    private JsonResponseUtils() {
     }
 
     /**

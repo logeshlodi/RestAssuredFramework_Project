@@ -1,13 +1,13 @@
 # Design patterns in an API test framework
 
-Module 10 of the [learning roadmap](LEARNING-ROADMAP.md). The framework layer lives in `src/test/java/Org/Testing/Framework`, and every pattern has a runnable test in `src/test/java/Org/Testing/DesignPatterns`:
+Module 10 of the [learning roadmap](learning-roadmap.md). The framework layer lives in `src/test/java/io/github/logeshlodi/apiframework/framework`, and every pattern has a runnable test in `src/test/java/io/github/logeshlodi/apiframework/designpatterns`:
 
 ```bash
-./mvnw test -Dtest='Org/Testing/DesignPatterns/*'
-./mvnw test -Dtest=RunCucumberTest     # dependency injection in step definitions
+./mvnw test -Dtest='io/github/logeshlodi/apiframework/designpatterns/*'
+./mvnw test -Dtest=CucumberRunner     # dependency injection in step definitions
 ```
 
-Compare the original course flow (`TestTrigger/Trigger` → `TC1`–`TC4` → `HttpMethods`) with `ApiClientPatternTest`: same API, same checks, but no URLs, JSON paths or set-up code in the tests.
+Compare the original course flow (`crudflow/CrudFlowTest` → `crudflow/testcases/*FriendTestCase` (TC1-TC4) → `HttpMethodsClient`) with `ApiClientPatternTest`: same API, same checks, but no URLs, JSON paths or set-up code in the tests.
 
 ## How the pieces fit
 
@@ -34,16 +34,16 @@ flowchart TB
 | 2 | **Strategy** | `auth/AuthStrategy` + 5 implementations | Swap auth schemes without changing callers (Open/Closed) | One fixed scheme forever: a helper method is enough |
 | 3 | **Factory** | `auth/AuthStrategyFactory`, `spec/SpecFactory` | Callers ask for "the auth for this environment" without knowing constructors | Only one product to create: call the constructor |
 | 4 | **Service Object / API client** | `client/BaseApiClient`, `FriendsApiClient`, `UsersApiClient` | Endpoint details in one place; tests read as business steps | Tiny one-off scripts |
-| 5 | **Builder + fluent interface** | `client/ApiRequest`, `Payloads/FriendBuilder` | Many optional parts; readable construction | Objects with two or three required fields: use a constructor/record |
+| 5 | **Builder + fluent interface** | `client/ApiRequest`, `payloads/FriendBuilder` | Many optional parts; readable construction | Objects with two or three required fields: use a constructor/record |
 | 6 | **Template Method** | `base/BaseApiTest` | Fixed set-up order, customisable steps via hooks | Deep inheritance trees; prefer composition beyond one thin base class |
 | 7 | **Object Mother** | `testdata/FriendMother` | Named, reusable test data for common cases | When every test needs different data: use the builder directly |
 | 8 | **Chain of Responsibility** | `filters/CorrelationIdFilter` (a Rest Assured `Filter`) | Cross-cutting behaviour (ids, logging, auth refresh, reporting) around every request | Logic that belongs to one test only |
 | 9 | **Observer** | `listeners/ApiTestListener` (TestNG `ITestListener`) | React to test events (logs, reports, alerts) without touching tests | Behaviour the test itself must control |
-| 10 | **Dependency injection** | constructor injection in clients; `Cucumber/ScenarioContext` via PicoContainer | Share per-scenario state without statics; swap specs per environment | Plain value objects; do not inject what can be a local variable |
+| 10 | **Dependency injection** | constructor injection in clients; `cucumber/ScenarioContext` via PicoContainer | Share per-scenario state without statics; swap specs per environment | Plain value objects; do not inject what can be a local variable |
 | 11 | **Null Object** | `auth/NoAuth` | No `if (auth != null)` checks anywhere | When "nothing" must be an error |
 | 12 | **Tolerant reader** | `@JsonIgnoreProperties(ignoreUnknown = true)` on `client/Friend`, `UserSummary`, `Page` | New response fields do not break old tests | Contract tests whose job is to catch any change (use JSON Schema there) |
 
-Already in earlier modules: **Builder** for test data (`Payloads/FriendBuilder`, module 3), **Specification** objects (`AdvancedApiTest`, module 5), **Data Provider** (module 6).
+Already in earlier modules: **Builder** for test data (`payloads/FriendBuilder`, module 3), **Specification** objects (`AdvancedApiTest`, module 5), **Data Provider** (module 6).
 
 ## Notes on each pattern
 

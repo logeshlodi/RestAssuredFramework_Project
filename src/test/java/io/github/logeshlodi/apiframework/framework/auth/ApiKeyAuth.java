@@ -1,4 +1,4 @@
-package Org.Testing.Framework.auth;
+package io.github.logeshlodi.apiframework.framework.auth;
 
 import io.restassured.specification.RequestSpecification;
 

@@ -1,4 +1,4 @@
-package Org.Testing.Framework.base;
+package io.github.logeshlodi.apiframework.framework.base;
 
 import java.io.IOException;
 
@@ -6,13 +6,13 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Listeners;
 
-import Org.Testing.Framework.auth.AuthStrategy;
-import Org.Testing.Framework.auth.AuthStrategyFactory;
-import Org.Testing.Framework.config.ConfigManager;
-import Org.Testing.Framework.config.Environment;
-import Org.Testing.Framework.listeners.ApiTestListener;
-import Org.Testing.Framework.spec.SpecFactory;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategy;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategyFactory;
+import io.github.logeshlodi.apiframework.framework.config.ConfigManager;
+import io.github.logeshlodi.apiframework.framework.config.Environment;
+import io.github.logeshlodi.apiframework.framework.listeners.ApiTestListener;
+import io.github.logeshlodi.apiframework.framework.spec.SpecFactory;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.specification.RequestSpecification;
 
 /**

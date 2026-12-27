@@ -1,4 +1,4 @@
-package Org.Testing.Auth;
+package io.github.logeshlodi.apiframework.auth;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -9,7 +9,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 
 /**
  * Module 5 (continued): OAuth 2.0 client-credentials flow, the usual way one

@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertSame;
@@ -9,10 +9,10 @@ import java.util.Map;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.config.ConfigManager;
-import Org.Testing.Framework.config.Environment;
+import io.github.logeshlodi.apiframework.framework.config.ConfigManager;
+import io.github.logeshlodi.apiframework.framework.config.Environment;
 
-/** Singleton + environment configuration (see docs/DESIGN-PATTERNS.md, section 1). */
+/** Singleton + environment configuration (see docs/design-patterns.md, section 1). */
 public class ConfigManagerTest {
 
     @Test(description = "Singleton: every caller gets the same instance")

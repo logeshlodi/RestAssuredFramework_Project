@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.testng.Assert.assertEquals;
@@ -9,11 +9,11 @@ import java.util.List;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.auth.NoAuth;
-import Org.Testing.Framework.client.Post;
-import Org.Testing.Framework.client.PostsApiClient;
-import Org.Testing.Framework.spec.SpecFactory;
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.framework.auth.NoAuth;
+import io.github.logeshlodi.apiframework.framework.client.Post;
+import io.github.logeshlodi.apiframework.framework.client.PostsApiClient;
+import io.github.logeshlodi.apiframework.framework.spec.SpecFactory;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 
 /**
  * Live twin of {@link ApiClientPatternTest}: the API client (Service Object) pattern on
@@ -66,6 +66,6 @@ public class ApiClientPatternLiveTest {
     public void listPostsAsTypedRecords() {
         List<Post> mine = posts.postsByUser(1);
         assertEquals(mine.size(), 10);
-        assertTrue(mine.stream().allMatch(p -> p.userId() == 1));
+        assertTrue(mine.stream().allMatch(post -> post.userId() == 1));
     }
 }

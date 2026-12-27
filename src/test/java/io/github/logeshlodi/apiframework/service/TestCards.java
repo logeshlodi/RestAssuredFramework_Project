@@ -1,4 +1,4 @@
-package Org.Testing.Service;
+package io.github.logeshlodi.apiframework.service;
 
 /** Well-known test card numbers: they pass the Luhn check but are not real cards. */
 public final class TestCards {

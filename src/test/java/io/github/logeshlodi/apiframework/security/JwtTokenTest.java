@@ -1,4 +1,4 @@
-package Org.Testing.Security;
+package io.github.logeshlodi.apiframework.security;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;

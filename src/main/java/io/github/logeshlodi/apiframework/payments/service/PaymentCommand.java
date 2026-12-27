@@ -1,4 +1,4 @@
-package com.logesh.payments.service;
+package io.github.logeshlodi.apiframework.payments.service;
 
 /**
  * What the service needs to authorise a payment. The web layer maps its own request

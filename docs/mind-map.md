@@ -172,11 +172,11 @@ The numbers show how hard each step usually feels (5 is easy). The dips are norm
 
 | Branch of the mind map | Modules | Guide |
 | --- | --- | --- |
-| HTTP basics, Rest Assured | 1 to 4 | [START-HERE.md](START-HERE.md), [CHEATSHEET.md](CHEATSHEET.md) |
-| Test design, authentication, data-driven | 5 to 8 | [REST-ASSURED-LEARNING-GUIDE.md](REST-ASSURED-LEARNING-GUIDE.md) |
-| BDD | 9 | [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) |
-| Framework design | 10 | [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md) |
-| Real-world behaviour, contracts | 11 | [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md) |
-| Real service | 12 | [TESTING-A-REAL-SERVICE.md](TESTING-A-REAL-SERVICE.md) |
-| Running like a team | 13 to 14 | [QUALITY-AND-REPORTING.md](QUALITY-AND-REPORTING.md) |
-| All of it, as questions | 15 | [INTERVIEW-PREP.md](INTERVIEW-PREP.md) |
+| HTTP basics, Rest Assured | 1 to 4 | [start-here.md](start-here.md), [cheatsheet.md](cheatsheet.md) |
+| Test design, authentication, data-driven | 5 to 8 | [rest-assured-learning-guide.md](rest-assured-learning-guide.md) |
+| BDD | 9 | [learning-roadmap.md](learning-roadmap.md) |
+| Framework design | 10 | [design-patterns.md](design-patterns.md) |
+| Real-world behaviour, contracts | 11 | [rest-assured-in-depth.md](rest-assured-in-depth.md) |
+| Real service | 12 | [testing-a-real-service.md](testing-a-real-service.md) |
+| Running like a team | 13 to 14 | [quality-and-reporting.md](quality-and-reporting.md) |
+| All of it, as questions | 15 | [interview-prep.md](interview-prep.md) |

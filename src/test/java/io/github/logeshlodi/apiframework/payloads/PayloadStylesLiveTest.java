@@ -1,4 +1,4 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -15,9 +15,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
-import Org.Testing.Models.Address;
-import Org.Testing.Models.UserProfile;
+import io.github.logeshlodi.apiframework.live.PublicApis;
+import io.github.logeshlodi.apiframework.models.Address;
+import io.github.logeshlodi.apiframework.models.UserProfile;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 

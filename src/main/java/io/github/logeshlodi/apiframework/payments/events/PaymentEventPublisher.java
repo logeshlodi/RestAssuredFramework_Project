@@ -1,6 +1,6 @@
-package com.logesh.payments.events;
+package io.github.logeshlodi.apiframework.payments.events;
 
-import com.logesh.payments.domain.Payment;
+import io.github.logeshlodi.apiframework.payments.domain.Payment;
 
 /** Publishes domain events. Strategy: Kafka in tests that enable it, a no-op otherwise. */
 public interface PaymentEventPublisher {

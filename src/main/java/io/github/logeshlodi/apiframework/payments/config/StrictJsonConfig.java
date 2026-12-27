@@ -1,4 +1,4 @@
-package com.logesh.payments.config;
+package io.github.logeshlodi.apiframework.payments.config;
 
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;

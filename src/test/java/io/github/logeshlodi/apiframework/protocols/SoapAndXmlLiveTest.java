@@ -1,4 +1,4 @@
-package Org.Testing.Protocols;
+package io.github.logeshlodi.apiframework.protocols;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
@@ -8,7 +8,7 @@ import static org.hamcrest.Matchers.not;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.XmlConfig;
 import io.restassured.path.xml.XmlPath;

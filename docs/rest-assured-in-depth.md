@@ -1,6 +1,6 @@
 # Rest Assured in depth
 
-Module 11 of the [learning roadmap](LEARNING-ROADMAP.md): the behaviour real APIs have that simple CRUD examples skip. Every example is deterministic (local fixture or WireMock) and runs in the default build.
+Module 11 of the [learning roadmap](learning-roadmap.md): the behaviour real APIs have that simple CRUD examples skip. Every example is deterministic (local fixture or WireMock) and runs in the default build.
 
 ```bash
 ./mvnw test -Dtest='CustomFiltersTest,ResiliencePatternsTest,TimeoutsAndHttpsTest,JwtTokenTest,FileTransferTest,GraphQlTest,SoapAndXmlTest,OpenApiContractTest'
@@ -8,14 +8,14 @@ Module 11 of the [learning roadmap](LEARNING-ROADMAP.md): the behaviour real API
 
 | # | Topic | Class | Key API |
 | --- | --- | --- | --- |
-| 11a | Custom filters, log masking | `Filters/CustomFiltersTest`, `Filters/TokenRefreshFilter` | `Filter`, `ctx.next`, `ctx.send`, `LogConfig.blacklistHeader` |
-| 11b | Pagination, async jobs, ETag, idempotency, 429 | `Resilience/ResiliencePatternsTest`, `Resilience/RetryAfterHandler` | `next` links, Awaitility `await().until`, `If-None-Match`, `Idempotency-Key`, `Retry-After` |
-| 11c | Timeouts and HTTPS | `HttpConfig/TimeoutsAndHttpsTest` | `HttpClientConfig.connectTimeout/readTimeout`, `relaxedHTTPSValidation()` |
-| 11d | JWT access tokens | `Security/JwtTokenTest`, `Security/Jwt` | claims, `exp`, HS256 signature, tampering |
-| 11e | Downloads and multipart uploads | `Files/FileTransferTest` | `asByteArray()`, SHA-256, `multiPart(name, file, bytes, mime)` |
-| 11f | GraphQL | `Protocols/GraphQlTest` | `{query, variables}`, errors with HTTP 200 |
-| 11g | SOAP and XML | `Protocols/SoapAndXmlTest` | `SOAPAction`, GPath on XML, `hasXPath`, faults, `matchesXsdInClasspath` |
-| 11h | OpenAPI contract | `Contract/OpenApiContractTest`, `Contract/OpenApiSchemas` | schemas from `openapi/learning-api.yaml` via JSON Pointer |
+| 11a | Custom filters, log masking | `filters/CustomFiltersTest`, `filters/TokenRefreshFilter` | `Filter`, `ctx.next`, `ctx.send`, `LogConfig.blacklistHeader` |
+| 11b | Pagination, async jobs, ETag, idempotency, 429 | `resilience/ResiliencePatternsTest`, `resilience/RetryAfterHandler` | `next` links, Awaitility `await().until`, `If-None-Match`, `Idempotency-Key`, `Retry-After` |
+| 11c | Timeouts and HTTPS | `httpconfig/TimeoutsAndHttpsTest` | `HttpClientConfig.connectTimeout/readTimeout`, `relaxedHTTPSValidation()` |
+| 11d | JWT access tokens | `security/JwtTokenTest`, `security/Jwt` | claims, `exp`, HS256 signature, tampering |
+| 11e | Downloads and multipart uploads | `files/FileTransferTest` | `asByteArray()`, SHA-256, `multiPart(name, file, bytes, mime)` |
+| 11f | GraphQL | `protocols/GraphQlTest` | `{query, variables}`, errors with HTTP 200 |
+| 11g | SOAP and XML | `protocols/SoapAndXmlTest` | `SOAPAction`, GPath on XML, `hasXPath`, faults, `matchesXsdInClasspath` |
+| 11h | OpenAPI contract | `contract/OpenApiContractTest`, `contract/OpenApiSchemas` | schemas from `openapi/learning-api.yaml` via JSON Pointer |
 
 ## 11a. Custom filters and log masking
 
@@ -42,7 +42,7 @@ Module 11 of the [learning roadmap](LEARNING-ROADMAP.md): the behaviour real API
 
 - A JWT is `base64url(header).base64url(payload).signature`. Anyone can read and edit the payload; only the signature proves it was issued by the server.
 - Test the claims your API relies on (`sub`, roles/scopes, `exp`, audience) and negative cases: expired, tampered, wrong audience, missing scope → 401/403.
-- `Security/Jwt` uses only the JDK to show the mechanics. Use a maintained library (jjwt, Nimbus) in real code, and RS256/ES256 with public keys rather than shared secrets.
+- `security/Jwt` uses only the JDK to show the mechanics. Use a maintained library (jjwt, Nimbus) in real code, and RS256/ES256 with public keys rather than shared secrets.
 
 ## 11e. Files
 

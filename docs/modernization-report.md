@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-21 · **Baseline:** `master` at `b6bf0d4` · **Branch:** `feature/learning-repo-modernization`
 
+> **Names in this report are the names of December 21, 2026.** On December 27, 2026 the repository moved to the shared naming convention: `Org.Testing` and `com.logesh.payments` became `io.github.logeshlodi.apiframework`, `Trigger` became `crudflow.CrudFlowTest`, `TC1`-`TC4` became `crudflow.testcases.*FriendTestCase`, `TestNG.xml` became `suites/all-modules.xml`, `Env.properties` became `env.properties`, `Reference/` became `reference/` and the docs became lowercase kebab-case. The CHANGELOG lists every rename.
+
 ## Executive summary
 
 The repository was already in reasonable shape on the baseline: Java 25, Rest Assured 7, green CI and an in-process API fixture from the December 11 and 15 updates. This round finishes the job: it removes the last workaround in the build (Surefire pinned to 3.5.6), fixes real bugs in the original CRUD flow, adds the learning topics that were missing, and documents everything as a study path with interview preparation.

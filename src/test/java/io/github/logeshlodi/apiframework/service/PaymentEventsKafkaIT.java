@@ -1,4 +1,4 @@
-package Org.Testing.Service;
+package io.github.logeshlodi.apiframework.service;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -22,8 +22,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import com.logesh.payments.PaymentsApplication;
-import com.logesh.payments.events.KafkaPaymentEventPublisher;
+import io.github.logeshlodi.apiframework.payments.PaymentsApplication;
+import io.github.logeshlodi.apiframework.payments.events.KafkaPaymentEventPublisher;
 
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;

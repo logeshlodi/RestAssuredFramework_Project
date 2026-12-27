@@ -6,7 +6,7 @@ Run everything with `./mvnw verify`. The Postgres tests need Docker: `./mvnw ver
 
 ## The service under test
 
-`src/main/java/com/logesh/payments` is a Spring Boot 4 application:
+`src/main/java/io/github/logeshlodi/apiframework/payments` is a Spring Boot 4 application:
 
 | Endpoint | What it does |
 | --- | --- |
@@ -36,12 +36,12 @@ flowchart LR
 
 | Test | Tool | Starts | Proves | Folder |
 | --- | --- | --- | --- | --- |
-| `PaymentsMockMvcTest` | RestAssuredMockMvc | Spring context, no HTTP server | Controller rules: validation, headers, status codes, problem documents | `Service/` |
-| `PaymentsApiIT` | Rest Assured + `JdbcTemplate` | Real server on a random port, H2 | The full HTTP stack, and that the database row is right | `Service/` |
-| `PaymentEventsKafkaIT` | Rest Assured + `@EmbeddedKafka` | Server and an in-JVM Kafka broker | The event is published with the right key and payload | `Service/` |
-| `PaymentsPostgresIT` | Testcontainers | Server and PostgreSQL 17 in Docker | It works on the real database engine, constraints included | `Service/` (group `containers`) |
-| `CheckoutPaymentsConsumerPactTest` | Pact (consumer) | Pact mock server | What the checkout app needs from the service | `Service/contract/` |
-| `PaymentsProviderPactTest` | Pact (provider) | Real server | The service still gives the checkout app what it needs | `Service/contract/` |
+| `PaymentsMockMvcTest` | RestAssuredMockMvc | Spring context, no HTTP server | Controller rules: validation, headers, status codes, problem documents | `service/` |
+| `PaymentsApiIT` | Rest Assured + `JdbcTemplate` | Real server on a random port, H2 | The full HTTP stack, and that the database row is right | `service/` |
+| `PaymentEventsKafkaIT` | Rest Assured + `@EmbeddedKafka` | Server and an in-JVM Kafka broker | The event is published with the right key and payload | `service/` |
+| `PaymentsPostgresIT` | Testcontainers | Server and PostgreSQL 17 in Docker | It works on the real database engine, constraints included | `service/` (group `containers`) |
+| `CheckoutPaymentsConsumerPactTest` | Pact (consumer) | Pact mock server | What the checkout app needs from the service | `service/contract/` |
+| `PaymentsProviderPactTest` | Pact (provider) | Real server | The service still gives the checkout app what it needs | `service/contract/` |
 
 ### 1. RestAssuredMockMvc: the controller without a server
 

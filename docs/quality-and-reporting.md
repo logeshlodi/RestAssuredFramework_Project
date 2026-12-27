@@ -4,11 +4,11 @@ Modules 1 to 12 teach you to write good tests. This module is about running them
 
 | Part | Tool | Run it | Folder or file |
 | --- | --- | --- | --- |
-| 13a Reporting | Allure 3 (Java) with the Allure 2.46 report | `./mvnw verify allure:report` | `Reporting/`, `Framework/reporting/` |
-| 13b Parallel runs | TestNG threads, `ThreadLocal` | `./mvnw verify -Pparallel` | `Parallel/`, `Framework/context/TestContext` |
-| 13c Static checks | Checkstyle, SpotBugs, ArchUnit | `./mvnw verify` (always on) | `config/checkstyle`, `config/spotbugs`, `Quality/` |
+| 13a Reporting | Allure 3 (Java) with the Allure 2.46 report | `./mvnw verify allure:report` | `reporting/`, `framework/reporting/` |
+| 13b Parallel runs | TestNG threads, `ThreadLocal` | `./mvnw verify -Pparallel` | `parallel/`, `framework/context/TestContext` |
+| 13c Static checks | Checkstyle, SpotBugs, ArchUnit | `./mvnw verify` (always on) | `config/checkstyle`, `config/spotbugs`, `quality/` |
 | 13d Dependency scan | OWASP Dependency-Check | `./mvnw verify -Psecurity -DskipTests` | `config/dependency-check`, `dependency-scan.yml` |
-| 13e Generated tests | Cases derived from OpenAPI | `./mvnw test -Dtest=GeneratedNegativeTest` | `Generated/`, `openapi/payments-api.yaml` |
+| 13e Generated tests | Cases derived from OpenAPI | `./mvnw test -Dtest=GeneratedNegativeTest` | `generated/`, `openapi/payments-api.yaml` |
 
 ## 13a. Allure reports
 
@@ -48,7 +48,7 @@ All three run in every `./mvnw verify` and fail the build.
 | --- | --- | --- | --- |
 | Checkstyle | Source text | Unused and star imports, `1l`, string `==`, empty catch blocks, missing `default` | `config/checkstyle/checkstyle.xml` |
 | SpotBugs | Compiled bytecode | Null risks, mutable data leaking out of objects, inconsistent locking | Fixed: records now copy their lists; `LearningApiFixture.baseUrl()` is synchronized; a null unboxing in the Postgres test |
-| ArchUnit | Class dependencies | Wrong-way dependencies, naming rules, banned calls | `Quality/ArchitectureRulesTest` |
+| ArchUnit | Class dependencies | Wrong-way dependencies, naming rules, banned calls | `quality/ArchitectureRulesTest` |
 
 The Checkstyle set is small on purpose. Big published sets report thousands of style issues on existing code and teams end up switching them off. Start with rules that point at real bugs, keep the build green, and add one rule at a time.
 

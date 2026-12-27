@@ -1,6 +1,6 @@
-package Org.Testing.Cucumber;
+package io.github.logeshlodi.apiframework.cucumber;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.restassured.http.ContentType;

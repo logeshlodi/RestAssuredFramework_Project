@@ -1,4 +1,4 @@
-package Org.Testing.Contract;
+package io.github.logeshlodi.apiframework.contract;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.http.ContentType;
 
 /**

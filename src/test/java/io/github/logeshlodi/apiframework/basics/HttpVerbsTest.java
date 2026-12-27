@@ -1,4 +1,4 @@
-package Org.Testing.Basics;
+package io.github.logeshlodi.apiframework.basics;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
@@ -12,7 +12,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 

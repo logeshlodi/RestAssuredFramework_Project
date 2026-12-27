@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -15,17 +15,17 @@ import java.util.Map;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.auth.AuthStrategy;
-import Org.Testing.Framework.auth.AuthStrategyFactory;
-import Org.Testing.Framework.auth.NoAuth;
-import Org.Testing.Framework.auth.OAuth2ClientCredentialsAuth;
-import Org.Testing.Framework.base.BaseApiTest;
-import Org.Testing.Framework.config.ConfigManager;
-import Org.Testing.Framework.config.Environment;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategy;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategyFactory;
+import io.github.logeshlodi.apiframework.framework.auth.NoAuth;
+import io.github.logeshlodi.apiframework.framework.auth.OAuth2ClientCredentialsAuth;
+import io.github.logeshlodi.apiframework.framework.base.BaseApiTest;
+import io.github.logeshlodi.apiframework.framework.config.ConfigManager;
+import io.github.logeshlodi.apiframework.framework.config.Environment;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 
 /**
- * Strategy + Factory (docs/DESIGN-PATTERNS.md, sections 2 and 3): the SAME test body
+ * Strategy + Factory (docs/design-patterns.md, sections 2 and 3): the SAME test body
  * runs with every auth scheme; only the {@code auth.type} setting changes.
  */
 public class AuthStrategyTest extends BaseApiTest {

@@ -41,9 +41,9 @@ Authorization: Bearer eyJhbGciOi...      {"id":"pay_1a2b3c",
 | PATCH | Change part of a resource | No | Not guaranteed | 200 |
 | DELETE | Remove | No | Yes | 200 / 204 |
 
-**Repo example:** `Basics/HttpVerbsTest.java` sends GET, PATCH, HEAD and OPTIONS to the local learning API and shows the difference between PUT and PATCH.
+**Repo example:** `basics/HttpVerbsTest.java` sends GET, PATCH, HEAD and OPTIONS to the local learning API and shows the difference between PUT and PATCH.
 
-**Interview angle:** "Is POST idempotent?" No: two identical POSTs can create two payments. That is why payment APIs accept an **Idempotency-Key** header so a retry returns the first result (see Part 3 and `Resilience/ResiliencePatternsTest.idempotencyKeyPreventsDuplicates`).
+**Interview angle:** "Is POST idempotent?" No: two identical POSTs can create two payments. That is why payment APIs accept an **Idempotency-Key** header so a retry returns the first result (see Part 3 and `resilience/ResiliencePatternsTest.idempotencyKeyPreventsDuplicates`).
 
 ## Status codes
 
@@ -78,7 +78,7 @@ REST (Representational State Transfer) is a style, not a standard:
 - **Representations:** the same resource can be JSON or XML, chosen with `Accept`.
 - **Hypermedia** (optional): responses link to next steps, such as a `next` link for pagination.
 
-Other API styles you will meet: **SOAP** (XML envelopes, WSDL; banks and insurers), **GraphQL** (one endpoint, the client chooses fields), **gRPC** (binary, HTTP/2), **event APIs** (Kafka, webhooks). The repo covers SOAP and GraphQL in `Protocols/`, Kafka in `Service/`.
+Other API styles you will meet: **SOAP** (XML envelopes, WSDL; banks and insurers), **GraphQL** (one endpoint, the client chooses fields), **gRPC** (binary, HTTP/2), **event APIs** (Kafka, webhooks). The repo covers SOAP and GraphQL in `protocols/`, Kafka in `service/`.
 
 ## JSON and XML
 
@@ -93,7 +93,7 @@ Other API styles you will meet: **SOAP** (XML envelopes, WSDL; banks and insurer
 
 JSON has objects `{}`, arrays `[]`, strings, numbers, booleans and `null`. A **path** finds a value: `firstName`, `roles[0]`, `address.city`. Rest Assured calls this **JsonPath**, using Groovy's **GPath** syntax.
 
-XML adds attributes and namespaces: `<ns:user id="1"><ns:name>Ada</ns:name></ns:user>`. Rest Assured reads it with the same path style (`user.name`, `user.@id`). See `Protocols/SoapAndXmlTest.java`.
+XML adds attributes and namespaces: `<ns:user id="1"><ns:name>Ada</ns:name></ns:user>`. Rest Assured reads it with the same path style (`user.name`, `user.@id`). See `protocols/SoapAndXmlTest.java`.
 
 ## What to test in an API
 
@@ -108,11 +108,11 @@ Then negative and edge cases: missing and null fields, wrong types, boundaries, 
 
 | Test type | Question it answers | Repo |
 | --- | --- | --- |
-| Functional | Does it do the right thing? | `Basics/`, `Payloads/` |
-| Contract / schema | Is the shape what consumers rely on? | `Contract/`, `Service/contract/` |
-| Negative | Does it reject bad input safely? | `Generated/`, `Advanced/` |
-| Security | Auth, authorisation, data exposure | `Auth/`, `Security/` |
-| Integration | Does it work with its database and events? | `Service/` |
-| Resilience | Retries, timeouts, rate limits | `Resilience/`, `Mocking/`, `HttpConfig/` |
-| Performance (light) | Is it fast enough? | `.time(lessThan(...))` in `Advanced/` |
-| End-to-end / live | Does the real deployed thing work? | `Live/` |
+| Functional | Does it do the right thing? | `basics/`, `payloads/` |
+| Contract / schema | Is the shape what consumers rely on? | `contract/`, `service/contract/` |
+| Negative | Does it reject bad input safely? | `generated/`, `advanced/` |
+| Security | Auth, authorisation, data exposure | `auth/`, `security/` |
+| Integration | Does it work with its database and events? | `service/` |
+| Resilience | Retries, timeouts, rate limits | `resilience/`, `mocking/`, `httpconfig/` |
+| Performance (light) | Is it fast enough? | `.time(lessThan(...))` in `advanced/` |
+| End-to-end / live | Does the real deployed thing work? | `live/` |

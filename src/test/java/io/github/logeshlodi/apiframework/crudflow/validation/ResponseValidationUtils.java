@@ -1,4 +1,4 @@
-package Org.Testing.TestResponseValidation;
+package io.github.logeshlodi.apiframework.crudflow.validation;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,11 +14,11 @@ import io.restassured.response.Response;
  * misleading failure messages ("expected [real value] but found [expected value]").
  * (JUnit's {@code assertEquals} is the opposite: expected first.)
  */
-public final class ResponseValidations {
+public final class ResponseValidationUtils {
 
-    private static final Logger LOG = LoggerFactory.getLogger(ResponseValidations.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ResponseValidationUtils.class);
 
-    private ResponseValidations() {
+    private ResponseValidationUtils() {
     }
 
     public static void validateStatusCode(int expectedStatusCode, Response response) {

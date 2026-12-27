@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -6,12 +6,12 @@ import static org.testng.Assert.assertTrue;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.auth.BearerTokenAuth;
-import Org.Testing.Framework.auth.NoAuth;
-import Org.Testing.Framework.client.ApiRequest;
-import Org.Testing.Framework.filters.CorrelationIdFilter;
-import Org.Testing.Framework.spec.SpecFactory;
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.framework.auth.BearerTokenAuth;
+import io.github.logeshlodi.apiframework.framework.auth.NoAuth;
+import io.github.logeshlodi.apiframework.framework.client.ApiRequest;
+import io.github.logeshlodi.apiframework.framework.filters.CorrelationIdFilter;
+import io.github.logeshlodi.apiframework.framework.spec.SpecFactory;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 

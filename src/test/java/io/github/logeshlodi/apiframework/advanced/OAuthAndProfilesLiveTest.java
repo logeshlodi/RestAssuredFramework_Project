@@ -1,4 +1,4 @@
-package Org.Testing.Advanced;
+package io.github.logeshlodi.apiframework.advanced;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -11,8 +11,8 @@ import java.util.Properties;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
-import Org.Testing.Support.EnvironmentConfig;
+import io.github.logeshlodi.apiframework.live.PublicApis;
+import io.github.logeshlodi.apiframework.support.EnvironmentConfig;
 import io.restassured.http.ContentType;
 
 /**

@@ -1,5 +1,7 @@
-package Org.Testing.Quality;
+package io.github.logeshlodi.apiframework.quality;
 
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideOutsideOfPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
@@ -29,17 +31,17 @@ public class ArchitectureRulesTest {
     public void importClasses() {
         service = new ClassFileImporter()
                 .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPackages("com.logesh.payments");
-        testFramework = new ClassFileImporter().importPackages("Org.Testing.Framework");
+                .importPackages("io.github.logeshlodi.apiframework.payments");
+        testFramework = new ClassFileImporter().importPackages("io.github.logeshlodi.apiframework.framework");
     }
 
     @Test(description = "Payments service layers: api -> service -> domain, never backwards")
     public void serviceLayersOnlyPointDownwards() {
         layeredArchitecture().consideringOnlyDependenciesInLayers()
-                .layer("Api").definedBy("com.logesh.payments.api..")
-                .layer("Service").definedBy("com.logesh.payments.service..")
-                .layer("Events").definedBy("com.logesh.payments.events..")
-                .layer("Domain").definedBy("com.logesh.payments.domain..")
+                .layer("Api").definedBy("io.github.logeshlodi.apiframework.payments.api..")
+                .layer("Service").definedBy("io.github.logeshlodi.apiframework.payments.service..")
+                .layer("Events").definedBy("io.github.logeshlodi.apiframework.payments.events..")
+                .layer("Domain").definedBy("io.github.logeshlodi.apiframework.payments.domain..")
                 .whereLayer("Api").mayNotBeAccessedByAnyLayer()
                 .whereLayer("Service").mayOnlyBeAccessedByLayers("Api")
                 .whereLayer("Events").mayOnlyBeAccessedByLayers("Service")
@@ -49,20 +51,24 @@ public class ArchitectureRulesTest {
 
     @Test(description = "Controllers go through the service, never straight to the repository")
     public void controllersDoNotUseRepositories() {
-        noClasses().that().resideInAPackage("com.logesh.payments.api..")
+        noClasses().that().resideInAPackage("io.github.logeshlodi.apiframework.payments.api..")
                 .should().dependOnClassesThat().haveSimpleNameEndingWith("Repository")
                 .check(service);
     }
 
     @Test(description = "Production code never depends on test code")
     public void mainCodeDoesNotDependOnTests() {
-        noClasses().should().dependOnClassesThat().resideInAPackage("Org.Testing..")
+        // Main and test code share the base package, so "test code" is every package
+        // under it except the payments service itself.
+        noClasses().should().dependOnClassesThat(
+                        resideInAPackage("io.github.logeshlodi.apiframework..")
+                                .and(resideOutsideOfPackage("io.github.logeshlodi.apiframework.payments..")))
                 .check(service);
     }
 
     @Test(description = "Framework classes hold no shared mutable static state (unsafe in parallel runs)")
     public void frameworkHasNoMutableStaticFields() {
-        fields().that().areDeclaredInClassesThat().resideInAPackage("Org.Testing.Framework..")
+        fields().that().areDeclaredInClassesThat().resideInAPackage("io.github.logeshlodi.apiframework.framework..")
                 .and().areStatic()
                 .should().beFinal()
                 .because("a static field that can be reassigned is shared, unguarded state between parallel tests;"
@@ -79,10 +85,10 @@ public class ArchitectureRulesTest {
 
     @Test(description = "Framework API clients are named *ApiClient and live in the client package")
     public void apiClientsFollowTheNamingConvention() {
-        classes().that().areAssignableTo("Org.Testing.Framework.client.BaseApiClient")
+        classes().that().areAssignableTo("io.github.logeshlodi.apiframework.framework.client.BaseApiClient")
                 .and().doNotHaveSimpleName("BaseApiClient")
                 .should().haveSimpleNameEndingWith("ApiClient")
-                .andShould().resideInAPackage("Org.Testing.Framework.client")
+                .andShould().resideInAPackage("io.github.logeshlodi.apiframework.framework.client")
                 .check(testFramework);
     }
 }

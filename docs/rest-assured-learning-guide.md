@@ -8,9 +8,9 @@ This project is a **runnable learning framework**, not an attempt to call every 
 mvn clean verify
 ```
 
-The command runs every module on the JUnit Platform in one Surefire run: the original TestNG CRUD flow (`Trigger`), the topic modules (`*Test` classes) and the Cucumber features (`RunCucumberTest`). Tests that call real public APIs are in the `live` group and run only with `mvn verify -Plive`.
+The command runs every module on the JUnit Platform in one Surefire run: the original TestNG CRUD flow (`CrudFlowTest`), the topic modules (`*Test` classes) and the Cucumber features (`CucumberRunner`). Tests that call real public APIs are in the `live` group and run only with `mvn verify -Plive`.
 
-The order to study them in is in [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md); interview questions per topic are in [INTERVIEW-PREP.md](INTERVIEW-PREP.md).
+The order to study them in is in [learning-roadmap.md](learning-roadmap.md); interview questions per topic are in [interview-prep.md](interview-prep.md).
 
 Reports are written to `target/surefire-reports/`, `target/cucumber-report.html` and `target/cucumber-report.json`.
 
@@ -18,16 +18,16 @@ Reports are written to `target/surefire-reports/`, `target/cucumber-report.html`
 
 | Topic | Runnable example | Why it matters in interviews |
 | --- | --- | --- |
-| HTTP methods / CRUD | `TestTrigger.Trigger` | Shows the basic API lifecycle and response validation. |
-| PATCH, HEAD, OPTIONS, extracted `Response` | `Basics.HttpVerbsTest` | PUT vs PATCH, idempotency, what HEAD and OPTIONS are for. |
-| Seven ways to send a body + form params | `Payloads.PayloadStylesTest`, `Payloads.FriendBuilder` | "How many ways can you create a payload?" plus the Builder pattern. |
-| Hamcrest, GPath `findAll`/`find`/`sum`/`max`, soft asserts | `Assertions.AssertionStylesTest` | Collection checks and filtering without loops. |
-| OAuth 2.0 client credentials | `Auth.OAuth2ClientCredentialsTest`, `Advanced.OAuthAndProfilesTest` | Token fetch, `auth().oauth2()`, negative auth cases. |
-| Environment profiles | `Advanced.OAuthAndProfilesTest` + `environments/*.properties` | Keeps non-secret QA/local settings out of the test code. |
+| HTTP methods / CRUD | `crudflow.CrudFlowTest` | Shows the basic API lifecycle and response validation. |
+| PATCH, HEAD, OPTIONS, extracted `Response` | `basics.HttpVerbsTest` | PUT vs PATCH, idempotency, what HEAD and OPTIONS are for. |
+| Seven ways to send a body + form params | `payloads.PayloadStylesTest`, `payloads.FriendBuilder` | "How many ways can you create a payload?" plus the Builder pattern. |
+| Hamcrest, GPath `findAll`/`find`/`sum`/`max`, soft asserts | `assertions.AssertionStylesTest` | Collection checks and filtering without loops. |
+| OAuth 2.0 client credentials | `auth.OAuth2ClientCredentialsTest`, `advanced.OAuthAndProfilesTest` | Token fetch, `auth().oauth2()`, negative auth cases. |
+| Environment profiles | `advanced.OAuthAndProfilesTest` + `environments/*.properties` | Keeps non-secret QA/local settings out of the test code. |
 | API versioning | `OAuthAndProfilesTest#validatesApiVersionContract` | Checks a versioned route and the `X-API-Version` header. |
-| JSON / CSV / Excel data providers | `DataDriven.DataDrivenTest`, `Advanced.ExternalDataApiTest` | Same test, many rows; parallel data providers; an Excel workbook built in memory. |
-| API mocking, faults, latency, retry | `Mocking.WireMockStubbingTest`, `Support.RetryAnalyzer` | Testing failure paths you cannot trigger on a real service. |
-| Real public APIs | `Live.PublicApiLiveTest` and every `*LiveTest` twin (`-Plive`, see `docs/LIVE-API-EXAMPLES.md`) | Token cookie auth, records, real-world quirks. |
+| JSON / CSV / Excel data providers | `datadriven.DataDrivenTest`, `advanced.ExternalDataApiTest` | Same test, many rows; parallel data providers; an Excel workbook built in memory. |
+| API mocking, faults, latency, retry | `mocking.WireMockStubbingTest`, `support.RetryAnalyzer` | Testing failure paths you cannot trigger on a real service. |
+| Real public APIs | `live.PublicApiLiveTest` and every `*LiveTest` twin (`-Plive`, see `docs/live-api-examples.md`) | Token cookie auth, records, real-world quirks. |
 | JSON body assertions | `validatesJsonPathQuerySpecificationsAndHeaders` | Demonstrates GPath and nested response checks. |
 | Path and query parameters | `validatesJsonPathQuerySpecificationsAndHeaders`, `validatesCookiesAndQueryParameters` | Avoids string-concatenated URLs. |
 | Request and response specifications | `AdvancedApiTest` setup + JSON test | Keeps shared base URI, headers and expectations reusable. |
@@ -89,13 +89,13 @@ Use schema validation for stable public contracts; use explicit field assertions
 
 ### Data-driven tests
 
-`DataDriven.DataDrivenTest` feeds the same TestNG test from JSON, CSV and Excel files in `src/test/resources/testdata`. For real suites:
+`datadriven.DataDrivenTest` feeds the same TestNG test from JSON, CSV and Excel files in `src/test/resources/testdata`. For real suites:
 
 - Use JSON or CSV for readable API payload matrices; CSV diffs cleanly in pull requests.
 - Use Excel only when a business team already owns the test data (`TestDataReaders.fromExcel` shows Apache POI with `DataFormatter`).
 - Keep data small, versioned, anonymized and independent between tests.
 
-`Advanced.ExternalDataApiTest` is a second way to do the same: readers next to each data provider, `org.json` for JSON, and an Excel workbook created in memory so no binary file is committed. [LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md) compares both, plus the environment-profile and API-versioning examples.
+`advanced.ExternalDataApiTest` is a second way to do the same: readers next to each data provider, `org.json` for JSON, and an Excel workbook created in memory so no binary file is committed. [laptop-files.md](laptop-files.md) compares both, plus the environment-profile and API-versioning examples.
 
 ## What is intentionally not simulated
 
@@ -118,7 +118,7 @@ They are valuable extensions, but they do not belong in a basic Rest Assured lea
 | JSON Schema validation | Catches breaking contract changes early | Fast-changing internal APIs | Over-strict `additionalProperties: false` blocks harmless additions |
 | Data-driven providers | Broad coverage with little code | When each row needs different setup | Shared mutable data breaks parallel runs |
 | Retries | Absorb genuinely transient infrastructure failures | To hide product bugs | Retries multiply run time; track flaky tests |
-| Ordered CRUD flow (`Trigger`) | Mirrors a real user journey | Large suites, parallel runs | One failure cascades; prefer independent tests |
+| Ordered CRUD flow (`CrudFlowTest`) | Mirrors a real user journey | Large suites, parallel runs | One failure cascades; prefer independent tests |
 | Secrets from environment variables | Keeps credentials out of Git and logs | Never hard-code instead | `log().all()` can print tokens; prefer `log().ifValidationFails()` and blacklist headers |
 
 Performance: every module runs against loopback HTTP, so the full suite finishes in seconds. Real suites stay fast by reusing specifications, fetching tokens once, and running independent classes in parallel.

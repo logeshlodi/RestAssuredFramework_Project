@@ -1,10 +1,10 @@
-package Org.Testing.TestSteps;
+package io.github.logeshlodi.apiframework.crudflow.http;
 
 import static io.restassured.RestAssured.given;
 
 import java.util.Properties;
 
-import Org.Testing.Payloads.PojoBodyData;
+import io.github.logeshlodi.apiframework.payloads.PojoBodyData;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.config.ObjectMapperConfig;
 import io.restassured.config.RestAssuredConfig;
@@ -16,7 +16,7 @@ import io.restassured.specification.RequestSpecification;
 /**
  * One method per HTTP verb, wrapping Rest Assured for the original CRUD flow.
  *
- * <p>The URI key (for example {@code QA_URI1}) is looked up in {@code Env.properties},
+ * <p>The URI key (for example {@code QA_URI1}) is looked up in {@code env.properties},
  * so tests never hard-code environment URLs.
  *
  * <p>The request specification is built once (DRY) and carries:
@@ -27,12 +27,12 @@ import io.restassured.specification.RequestSpecification;
  *       runs quiet and failing runs easy to debug.</li>
  * </ul>
  */
-public class HttpMethods {
+public class HttpMethodsClient {
 
     private final Properties properties;
     private final RequestSpecification baseSpec;
 
-    public HttpMethods(Properties properties) {
+    public HttpMethodsClient(Properties properties) {
         this.properties = properties;
         this.baseSpec = new RequestSpecBuilder()
                 .setConfig(RestAssuredConfig.config().objectMapperConfig(
@@ -76,7 +76,7 @@ public class HttpMethods {
     private String uri(String uriKey) {
         String uri = properties.getProperty(uriKey);
         if (uri == null) {
-            throw new IllegalArgumentException("No URI configured for key " + uriKey + " in Env.properties");
+            throw new IllegalArgumentException("No URI configured for key " + uriKey + " in env.properties");
         }
         return uri;
     }

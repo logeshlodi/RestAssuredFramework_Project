@@ -1,4 +1,4 @@
-package Org.Testing.Generated;
+package io.github.logeshlodi.apiframework.generated;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,7 +23,7 @@ import tools.jackson.dataformat.yaml.YAMLMapper;
  * <p>This is the deterministic half of AI-assisted test design: rules a machine can apply
  * every time, from the spec. An LLM is useful for the other half (business cases the
  * schema cannot express, such as "a card that fails the Luhn check"); see
- * {@code docs/QUALITY-AND-REPORTING.md}.
+ * {@code docs/quality-and-reporting.md}.
  */
 public final class NegativeCaseGenerator {
 
@@ -72,38 +72,38 @@ public final class NegativeCaseGenerator {
             String type = rules.path("type").asString();
 
             switch (type) {
-                case "string" -> cases.add(build(field + " is a number", "type: string", example, b -> b.put(field, 12345)));
-                case "integer", "number" -> cases.add(build(field + " is text", "type: " + type, example, b -> b.put(field, "abc")));
-                case "boolean" -> cases.add(build(field + " is text", "type: boolean", example, b -> b.put(field, "yes")));
+                case "string" -> cases.add(build(field + " is a number", "type: string", example, body -> body.put(field, 12345)));
+                case "integer", "number" -> cases.add(build(field + " is text", "type: " + type, example, body -> body.put(field, "abc")));
+                case "boolean" -> cases.add(build(field + " is text", "type: boolean", example, body -> body.put(field, "yes")));
                 default -> { /* objects and arrays: no type case in this small generator */ }
             }
             if (rules.has("minimum")) {
                 long below = rules.get("minimum").asLong() - 1;
-                cases.add(build(field + " = " + below + " (below minimum)", "minimum", example, b -> b.put(field, below)));
+                cases.add(build(field + " = " + below + " (below minimum)", "minimum", example, body -> body.put(field, below)));
             }
             if (rules.has("maximum")) {
                 long above = rules.get("maximum").asLong() + 1;
-                cases.add(build(field + " = " + above + " (above maximum)", "maximum", example, b -> b.put(field, above)));
+                cases.add(build(field + " = " + above + " (above maximum)", "maximum", example, body -> body.put(field, above)));
             }
             if (rules.has("minLength") && rules.get("minLength").asInt() > 0) {
                 String tooShort = "x".repeat(rules.get("minLength").asInt() - 1);
-                cases.add(build(field + " shorter than minLength", "minLength", example, b -> b.put(field, tooShort)));
+                cases.add(build(field + " shorter than minLength", "minLength", example, body -> body.put(field, tooShort)));
             }
             if (rules.has("maxLength")) {
                 String tooLong = "x".repeat(rules.get("maxLength").asInt() + 1);
-                cases.add(build(field + " longer than maxLength", "maxLength", example, b -> b.put(field, tooLong)));
+                cases.add(build(field + " longer than maxLength", "maxLength", example, body -> body.put(field, tooLong)));
             }
             if (rules.has("pattern")) {
                 cases.add(build(field + " breaks pattern " + rules.get("pattern").asString(), "pattern", example,
-                        b -> b.put(field, "#!")));
+                        body -> body.put(field, "#!")));
             }
             if (rules.has("enum")) {
-                cases.add(build(field + " not in enum", "enum", example, b -> b.put(field, "NOT_IN_ENUM")));
+                cases.add(build(field + " not in enum", "enum", example, body -> body.put(field, "NOT_IN_ENUM")));
             }
         }
 
         if (schema.path("additionalProperties").isBoolean() && !schema.get("additionalProperties").asBoolean()) {
-            cases.add(build("unknown field added", "additionalProperties: false", example, b -> b.put("unexpected", "x")));
+            cases.add(build("unknown field added", "additionalProperties: false", example, body -> body.put("unexpected", "x")));
         }
         return cases;
     }

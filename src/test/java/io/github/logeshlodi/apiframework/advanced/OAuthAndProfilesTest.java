@@ -1,4 +1,4 @@
-package Org.Testing.Advanced;
+package io.github.logeshlodi.apiframework.advanced;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -11,8 +11,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Support.EnvironmentConfig;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.EnvironmentConfig;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;

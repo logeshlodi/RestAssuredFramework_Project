@@ -5,17 +5,17 @@ still uncommitted on the laptop). The repository already had a modernized exampl
 each topic, so the laptop versions are kept **next to** them as a second approach.
 Read both: an interviewer often asks "how else could you do this?".
 
-All of them run offline against the in-process `Support.LearningApiFixture`, so
+All of them run offline against the in-process `support.LearningApiFixture`, so
 `./mvnw verify` and CI stay independent of the network.
 
 ## Topic map: both ways
 
 | Topic | Modernized example | Second approach (laptop) | What is different |
 | --- | --- | --- | --- |
-| OAuth 2.0 client credentials | `Auth.OAuth2ClientCredentialsTest` | `Advanced.OAuthAndProfilesTest#obtainsAndUsesClientCredentialsToken` | Modernized: token fetched once in `@BeforeClass`, secret from `LEARNING_CLIENT_SECRET`, negative cases. Laptop: fetch and use in one test method, so the whole flow reads top to bottom. |
-| Environment profiles | `Framework.config.ConfigManager` + `config/*.properties`, tested by `DesignPatterns.ConfigManagerTest` | `Support.EnvironmentConfig` + `environments/*.properties`, tested by `OAuthAndProfilesTest#loadsEnvironmentProfiles` | Modernized: Singleton, typed `Environment`, system property > environment variable > file. Laptop: one static helper, `-Denv=qa` picks the file and `-Dapi.base.url` overrides the URL. |
+| OAuth 2.0 client credentials | `auth.OAuth2ClientCredentialsTest` | `advanced.OAuthAndProfilesTest#obtainsAndUsesClientCredentialsToken` | Modernized: token fetched once in `@BeforeClass`, secret from `LEARNING_CLIENT_SECRET`, negative cases. Laptop: fetch and use in one test method, so the whole flow reads top to bottom. |
+| Environment profiles | `framework.config.ConfigManager` + `config/*.properties`, tested by `designpatterns.ConfigManagerTest` | `support.EnvironmentConfig` + `environments/*.properties`, tested by `OAuthAndProfilesTest#loadsEnvironmentProfiles` | Modernized: Singleton, typed `Environment`, system property > environment variable > file. Laptop: one static helper, `-Denv=qa` picks the file and `-Dapi.base.url` overrides the URL. |
 | API versioning | (only here) | `OAuthAndProfilesTest#validatesApiVersionContract` | Asserts a versioned route (`/versioned/v1/users/42`) and the `X-API-Version` response header. |
-| CSV / JSON / Excel data providers | `DataDriven.DataDrivenTest` + `TestDataReaders`, data in `testdata/` | `Advanced.ExternalDataApiTest`, data in `data/` | Modernized: one shared reader class, Jackson for JSON, a committed `users.xlsx`. Laptop: each reader sits next to its `@DataProvider`, JSON read with `org.json`, and the Excel workbook is created in memory, so no binary file is committed. |
+| CSV / JSON / Excel data providers | `datadriven.DataDrivenTest` + `TestDataReaders`, data in `testdata/` | `advanced.ExternalDataApiTest`, data in `data/` | Modernized: one shared reader class, Jackson for JSON, a committed `users.xlsx`. Laptop: each reader sits next to its `@DataProvider`, JSON read with `org.json`, and the Excel workbook is created in memory, so no binary file is committed. |
 
 ## Run them
 
@@ -23,7 +23,7 @@ All of them run offline against the in-process `Support.LearningApiFixture`, so
 ./mvnw verify -Dtest='OAuthAndProfilesTest,ExternalDataApiTest' -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
-Or right-click `TestNG.xml` in the IDE: both classes are listed under module 5.
+Or right-click `suites/all-modules.xml` in the IDE: both classes are listed under module 5.
 
 ## Environment profiles in practice
 

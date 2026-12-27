@@ -1,4 +1,4 @@
-package Org.Testing.Cucumber;
+package io.github.logeshlodi.apiframework.cucumber;
 
 import java.util.HashMap;
 import java.util.Map;

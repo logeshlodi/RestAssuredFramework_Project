@@ -1,4 +1,4 @@
-package Org.Testing.Parallel;
+package io.github.logeshlodi.apiframework.parallel;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -15,8 +15,8 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.context.TestContext;
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.framework.context.TestContext;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.http.ContentType;
 
 /**

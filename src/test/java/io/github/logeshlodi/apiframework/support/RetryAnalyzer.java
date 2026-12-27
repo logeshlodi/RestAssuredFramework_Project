@@ -1,4 +1,4 @@
-package Org.Testing.Support;
+package io.github.logeshlodi.apiframework.support;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

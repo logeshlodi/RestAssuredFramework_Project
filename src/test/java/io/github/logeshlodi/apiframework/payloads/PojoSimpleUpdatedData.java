@@ -1,6 +1,6 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
-/** Test data for the "update friend" request (TC4). */
+/** Test data for the "update friend" request (UpdateFriendTestCase, TC4). */
 public final class PojoSimpleUpdatedData {
 
     private PojoSimpleUpdatedData() {

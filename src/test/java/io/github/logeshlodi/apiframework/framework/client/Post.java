@@ -1,4 +1,4 @@
-package Org.Testing.Framework.client;
+package io.github.logeshlodi.apiframework.framework.client;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 

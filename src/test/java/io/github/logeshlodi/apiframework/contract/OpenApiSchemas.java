@@ -1,4 +1,4 @@
-package Org.Testing.Contract;
+package io.github.logeshlodi.apiframework.contract;
 
 import java.util.List;
 

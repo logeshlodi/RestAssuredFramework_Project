@@ -1,4 +1,4 @@
-package Org.Testing.DesignPatterns;
+package io.github.logeshlodi.apiframework.designpatterns;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -14,12 +14,12 @@ import java.time.ZoneOffset;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Framework.auth.AuthStrategy;
-import Org.Testing.Framework.auth.BasicAuth;
-import Org.Testing.Framework.auth.BearerTokenAuth;
-import Org.Testing.Framework.auth.NoAuth;
-import Org.Testing.Framework.auth.OAuth2ClientCredentialsAuth;
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategy;
+import io.github.logeshlodi.apiframework.framework.auth.BasicAuth;
+import io.github.logeshlodi.apiframework.framework.auth.BearerTokenAuth;
+import io.github.logeshlodi.apiframework.framework.auth.NoAuth;
+import io.github.logeshlodi.apiframework.framework.auth.OAuth2ClientCredentialsAuth;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 
 /**
  * Live twin of {@link AuthStrategyTest}: the same Strategy classes authenticate against real

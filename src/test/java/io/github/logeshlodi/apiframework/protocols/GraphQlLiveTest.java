@@ -1,4 +1,4 @@
-package Org.Testing.Protocols;
+package io.github.logeshlodi.apiframework.protocols;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -10,7 +10,7 @@ import java.util.Map;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.http.ContentType;
 
 /**

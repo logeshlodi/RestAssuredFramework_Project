@@ -1,4 +1,4 @@
-package Org.Testing.Service.contract;
+package io.github.logeshlodi.apiframework.service.contract;
 
 import java.time.Instant;
 
@@ -9,10 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
-import com.logesh.payments.PaymentsApplication;
-import com.logesh.payments.domain.Payment;
-import com.logesh.payments.domain.PaymentRepository;
-import com.logesh.payments.domain.PaymentStatus;
+import io.github.logeshlodi.apiframework.payments.PaymentsApplication;
+import io.github.logeshlodi.apiframework.payments.domain.Payment;
+import io.github.logeshlodi.apiframework.payments.domain.PaymentRepository;
+import io.github.logeshlodi.apiframework.payments.domain.PaymentStatus;
 
 import au.com.dius.pact.provider.junit5.HttpTestTarget;
 import au.com.dius.pact.provider.junit5.PactVerificationContext;

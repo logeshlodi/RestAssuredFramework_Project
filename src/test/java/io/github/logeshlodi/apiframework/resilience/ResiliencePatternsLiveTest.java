@@ -1,4 +1,4 @@
-package Org.Testing.Resilience;
+package io.github.logeshlodi.apiframework.resilience;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.emptyString;
@@ -10,7 +10,7 @@ import java.util.List;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 

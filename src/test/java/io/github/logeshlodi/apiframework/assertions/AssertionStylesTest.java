@@ -1,4 +1,4 @@
-package Org.Testing.Assertions;
+package io.github.logeshlodi.apiframework.assertions;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.everyItem;
@@ -22,7 +22,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import Org.Testing.Support.LearningApiFixture;
+import io.github.logeshlodi.apiframework.support.LearningApiFixture;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 

@@ -1,4 +1,4 @@
-package Org.Testing.Service;
+package io.github.logeshlodi.apiframework.service;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -16,7 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import com.logesh.payments.PaymentsApplication;
+import io.github.logeshlodi.apiframework.payments.PaymentsApplication;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 

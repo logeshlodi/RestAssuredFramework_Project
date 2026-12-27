@@ -20,7 +20,7 @@ The full flow needs a browser. For API tests use client credentials or a test-on
 
 ### 5. Request signing (HMAC, JWS) and encryption
 
-Many payment and banking APIs require a signature over the body and headers. Write a Rest Assured filter that computes the signature after the body is final and adds the header, so every request is signed consistently. The JWT test in `Security/` shows HMAC-SHA256 verification; the same `Mac` code signs requests. Test tampering: change one byte and expect 401.
+Many payment and banking APIs require a signature over the body and headers. Write a Rest Assured filter that computes the signature after the body is final and adds the header, so every request is signed consistently. The JWT test in `security/` shows HMAC-SHA256 verification; the same `Mac` code signs requests. Test tampering: change one byte and expect 401.
 
 ### 6. Asynchronous processing and eventual consistency
 
@@ -44,7 +44,7 @@ Rate limits, missing scenarios, slow responses. Record and replay (WireMock reco
 
 ### 11. Validating binary and document content (PDF, Excel, images)
 
-Check headers and checksums first (`Files/FileTransferTest`); then parse: Apache POI for Excel, PDFBox for PDF text, image libraries for dimensions. Compare to a stored, reviewed golden file when output is deterministic.
+Check headers and checksums first (`files/FileTransferTest`); then parse: Apache POI for Excel, PDFBox for PDF text, image libraries for dimensions. Compare to a stored, reviewed golden file when output is deterministic.
 
 ### 12. WebSockets, server-sent events and streaming
 
@@ -52,11 +52,11 @@ Rest Assured is for request/response. Use a WebSocket client (Java's `HttpClient
 
 ### 13. Message queues and Kafka
 
-Consumers in tests must not steal messages from real consumers: use a unique consumer group, filter by correlation id, and read from the right offset. Locally, use `@EmbeddedKafka` or Testcontainers (`Service/PaymentEventsKafkaIT`).
+Consumers in tests must not steal messages from real consumers: use a unique consumer group, filter by correlation id, and read from the right offset. Locally, use `@EmbeddedKafka` or Testcontainers (`service/PaymentEventsKafkaIT`).
 
 ### 14. Databases you cannot reset
 
-Read-only checks in shared environments; full control with Testcontainers in CI (`Service/PaymentsPostgresIT`); clean up by id, never with broad deletes.
+Read-only checks in shared environments; full control with Testcontainers in CI (`service/PaymentsPostgresIT`); clean up by id, never with broad deletes.
 
 ### 15. Rate-limited or quota-limited APIs in CI
 
@@ -64,11 +64,11 @@ Reduce parallelism for that suite, back off on 429 with `Retry-After`, cache rea
 
 ### 16. Flaky tests caused by parallel execution
 
-Static state, shared files, fixed ports. Fix with `ThreadLocal` (`Framework/context/TestContext`), random ports, temporary directories per test, and an ArchUnit rule that forbids reassignable static fields in the framework.
+Static state, shared files, fixed ports. Fix with `ThreadLocal` (`framework/context/TestContext`), random ports, temporary directories per test, and an ArchUnit rule that forbids reassignable static fields in the framework.
 
 ### 17. Contract drift between teams
 
-Your mocks say one thing, the real service another. Consumer-driven contracts (Pact) and provider verification in the provider's build, with a broker and `can-i-deploy`, close the gap (`Service/contract/`).
+Your mocks say one thing, the real service another. Consumer-driven contracts (Pact) and provider verification in the provider's build, with a broker and `can-i-deploy`, close the gap (`service/contract/`).
 
 ### 18. Legacy APIs without documentation
 

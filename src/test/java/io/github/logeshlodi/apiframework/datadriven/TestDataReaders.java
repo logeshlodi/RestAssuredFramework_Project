@@ -1,4 +1,4 @@
-package Org.Testing.DataDriven;
+package io.github.logeshlodi.apiframework.datadriven;
 
 import java.io.BufferedReader;
 import java.io.IOException;

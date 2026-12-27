@@ -1,4 +1,4 @@
-package Org.Testing.Framework.config;
+package io.github.logeshlodi.apiframework.framework.config;
 
 import java.util.Locale;
 

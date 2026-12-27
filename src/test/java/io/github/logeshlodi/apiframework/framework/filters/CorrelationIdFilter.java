@@ -1,4 +1,4 @@
-package Org.Testing.Framework.filters;
+package io.github.logeshlodi.apiframework.framework.filters;
 
 import java.util.UUID;
 

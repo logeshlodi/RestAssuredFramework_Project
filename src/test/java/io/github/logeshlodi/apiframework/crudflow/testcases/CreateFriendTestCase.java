@@ -1,4 +1,4 @@
-package Org.Testing.TestCases;
+package io.github.logeshlodi.apiframework.crudflow.testcases;
 
 import java.io.IOException;
 import java.util.Properties;
@@ -6,18 +6,18 @@ import java.util.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import Org.Testing.Payloads.PojoBodyData;
-import Org.Testing.Payloads.PojoSimpleBody;
-import Org.Testing.TestResponseValidation.ResponseValidations;
-import Org.Testing.TestSteps.HttpMethods;
-import Org.Testing.TestUtilities.JsonResParsing;
-import Org.Testing.TestUtilities.PropertiesFileLoad;
+import io.github.logeshlodi.apiframework.payloads.PojoBodyData;
+import io.github.logeshlodi.apiframework.payloads.PojoSimpleBody;
+import io.github.logeshlodi.apiframework.crudflow.validation.ResponseValidationUtils;
+import io.github.logeshlodi.apiframework.crudflow.http.HttpMethodsClient;
+import io.github.logeshlodi.apiframework.crudflow.utils.JsonResponseUtils;
+import io.github.logeshlodi.apiframework.crudflow.utils.PropertiesFileUtils;
 import io.restassured.response.Response;
 
-/** TC2: POST a new friend and remember its id for TC1, TC4 and TC3. */
-public class TC2 {
+/** TC2 in the original course: POST a new friend and remember its id for the read (TC1), update (TC4) and delete (TC3) test cases. */
+public class CreateFriendTestCase {
 
-    private static final Logger LOG = LoggerFactory.getLogger(TC2.class);
+    private static final Logger LOG = LoggerFactory.getLogger(CreateFriendTestCase.class);
 
     /**
      * Shared state between ordered tests: simple, and how many real suites start.
@@ -26,22 +26,22 @@ public class TC2 {
      */
     static String createdFriendId;
 
-    public void testcase2() throws IOException {
+    public void run() throws IOException {
         LOG.info("Executing Test Case 2 - POST");
-        // Step 1: load Env.properties.
-        Properties properties = PropertiesFileLoad.load();
+        // Step 1: load env.properties.
+        Properties properties = PropertiesFileUtils.load();
         // Step 2: create the HTTP helper.
-        HttpMethods http = new HttpMethods(properties);
+        HttpMethodsClient http = new HttpMethodsClient(properties);
         // Step 3: build the request body from a POJO.
         PojoBodyData body = PojoSimpleBody.getBodyData();
         // Step 4: POST it and collect the response.
         Response response = http.postRequest(body, "QA_URI1");
         // Step 5: 201 Created is the correct status for a successful POST.
-        ResponseValidations.validateStatusCode(201, response);
+        ResponseValidationUtils.validateStatusCode(201, response);
         // Step 6: store the generated id for the next tests.
-        createdFriendId = JsonResParsing.readValue(response, "id");
+        createdFriendId = JsonResponseUtils.readValue(response, "id");
         LOG.info("Created friend id: {}", createdFriendId);
         // Step 7: validate the id.
-        ResponseValidations.validateValue("999", createdFriendId);
+        ResponseValidationUtils.validateValue("999", createdFriendId);
     }
 }

@@ -1,4 +1,4 @@
-package Org.Testing.Mocking;
+package io.github.logeshlodi.apiframework.mocking;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
@@ -24,7 +24,7 @@ import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.http.Fault;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
 
-import Org.Testing.Support.RetryAnalyzer;
+import io.github.logeshlodi.apiframework.support.RetryAnalyzer;
 import io.restassured.http.ContentType;
 
 /**
@@ -33,7 +33,7 @@ import io.restassured.http.ContentType;
  * <p>Why mock: test your client against responses that are hard to get from a real
  * service (errors, slowness, dropped connections), and test before the real API exists.
  * When not to: a mock only proves your test against your assumptions, so keep some
- * contract or live tests against the real service (see {@code Org.Testing.Live}).
+ * contract or live tests against the real service (see {@code io.github.logeshlodi.apiframework.live}).
  */
 public class WireMockStubbingTest {
 

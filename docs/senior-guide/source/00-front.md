@@ -15,7 +15,7 @@ Book 1 (the Complete Learning Guide) teaches API automation from the ground up. 
 - "What would you check first in an API security review?"
 - "How are you using AI in testing today?"
 
-Every part follows the same shape: **the idea**, **a worked answer you can adapt**, and **the questions you will be asked**, with short model answers. Where the RestAssuredFramework_Project repository has the code, the section names the class (paths start at `src/test/java/Org/Testing/`).
+Every part follows the same shape: **the idea**, **a worked answer you can adapt**, and **the questions you will be asked**, with short model answers. Where the RestAssuredFramework_Project repository has the code, the section names the class (paths start at `src/test/java/io/github/logeshlodi/apiframework/`).
 
 **Map of the guide**
 

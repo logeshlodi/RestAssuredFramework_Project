@@ -24,11 +24,11 @@ Short answers you can say out loud. Expand with an example from the repo wheneve
 
 16. **What is Rest Assured?** A Java DSL for testing HTTP APIs with given/when/then syntax, JSON/XML path assertions and serialization built in.
 17. **Explain given/when/then.** Given builds the request, when sends it, then validates the response.
-18. **How do you send a JSON body?** String, Map, org.json, POJO, builder, record or file; Jackson serializes objects (`Payloads/PayloadStylesTest`).
+18. **How do you send a JSON body?** String, Map, org.json, POJO, builder, record or file; Jackson serializes objects (`payloads/PayloadStylesTest`).
 19. **How do you deserialize a response?** `response.as(Friend.class)`; for generics `as(new TypeRef<Page<UserSummary>>(){})`.
 20. **What is JsonPath / GPath?** A path syntax to read JSON; GPath adds Groovy expressions like `findAll`, `find`, `sum`, `max`.
 21. **How do you find all active users' names?** `jsonPath().getList("data.findAll { it.active }.name")`.
-22. **RequestSpecification vs ResponseSpecification?** Shared request defaults vs shared expectations (`Framework/spec/SpecFactory`).
+22. **RequestSpecification vs ResponseSpecification?** Shared request defaults vs shared expectations (`framework/spec/SpecFactory`).
 23. **What is a filter?** Code that wraps every request and response: logging, auth refresh, correlation ids, reporting.
 24. **How do you log only on failure?** `.log().ifValidationFails()`.
 25. **How do you hide a token in logs?** `LogConfig.logConfig().blacklistHeader("Authorization")`.

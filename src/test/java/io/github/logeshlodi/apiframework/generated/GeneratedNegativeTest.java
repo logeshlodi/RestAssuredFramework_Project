@@ -1,4 +1,4 @@
-package Org.Testing.Generated;
+package io.github.logeshlodi.apiframework.generated;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -16,9 +16,9 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import com.logesh.payments.PaymentsApplication;
+import io.github.logeshlodi.apiframework.payments.PaymentsApplication;
 
-import Org.Testing.Generated.NegativeCaseGenerator.NegativeCase;
+import io.github.logeshlodi.apiframework.generated.NegativeCaseGenerator.NegativeCase;
 import io.qameta.allure.Allure;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
@@ -48,7 +48,7 @@ public class GeneratedNegativeTest extends AbstractTestNGSpringContextTests {
 
     @DataProvider(name = "negativeCases")
     public Object[][] negativeCases() {
-        return CASES.stream().map(c -> new Object[] {c}).toArray(Object[][]::new);
+        return CASES.stream().map(negativeCase -> new Object[] {negativeCase}).toArray(Object[][]::new);
     }
 
     @Test(description = "The generator covers every rule in the schema")

@@ -23,11 +23,11 @@ java -version      # should say 25
 ./mvnw clean verify                        # compile + all default tests + reports
 ./mvnw test -Dtest=AssertionStylesTest     # one class
 ./mvnw test -Dtest=WireMockStubbingTest#stubAndVerify   # one method
-./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@negative"
+./mvnw test -Dtest=CucumberRunner -Dcucumber.filter.tags="@negative"
 ./mvnw verify -Plive                       # only tests that call real public APIs
 ```
 
-`TestNG.xml` is kept for running the original suite from the IDE ("Run as TestNG Suite"). Maven does not use it: since Surefire 3.6 the build runs TestNG through the JUnit Platform and picks classes by name (`*Test` plus `Trigger`).
+`suites/all-modules.xml` is kept for running the original suite from the IDE ("Run as TestNG Suite"). Maven does not use it: since Surefire 3.6 the build runs TestNG through the JUnit Platform and picks classes by name (`*Test` plus `CrudFlowTest`).
 
 ## 3. IDE configuration
 
@@ -35,7 +35,7 @@ java -version      # should say 25
 1. File > Open > select `pom.xml` > Open as Project.
 2. File > Project Structure > SDK: 25. Language level: 25.
 3. Install the *Cucumber for Java* plugin to run `.feature` files and jump to step definitions.
-4. Run a class with the gutter icon; right-click `TestNG.xml` to run the original suite.
+4. Run a class with the gutter icon; right-click `suites/all-modules.xml` to run the original suite.
 
 **Eclipse**
 1. Install the TestNG plugin from the Eclipse Marketplace.
@@ -62,7 +62,7 @@ On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official M
 | --- | --- | --- |
 | API test suite (`ci.yml`) | push to main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
 | OWASP dependency scan (`dependency-scan.yml`) | Mondays 04:00 UTC, manual | `./mvnw verify -Psecurity -DskipTests`; add an `NVD_API_KEY` secret to make it fast |
-| Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `src/test/` or `pom.xml` | `./mvnw verify -Plive`: every live twin against its public API (docs/LIVE-API-EXAMPLES.md) |
+| Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `src/test/` or `pom.xml` | `./mvnw verify -Plive`: every live twin against its public API (docs/live-api-examples.md) |
 | Dependency review | pull requests | Flags vulnerable or risky new dependencies |
 | Dependabot | weekly | Grouped Maven and GitHub Actions updates |
 
@@ -76,7 +76,7 @@ Jenkins or Azure DevOps: the same single command works: install JDK 25 on the ag
 | `release version 25 not supported` | IDE or Maven running on an older JDK | Point the IDE/Maven runner at JDK 25. |
 | `./mvnw: Permission denied` | Execute bit lost (e.g. ZIP download) | `chmod +x mvnw` or `sh mvnw verify`. |
 | `Tests run: 0` | Class name does not end in `Test` | Rename it, or add it to the Surefire `<includes>` in `pom.xml`. |
-| Cucumber "Undefined step" | No matching step definition | Check the glue package `Org.Testing.Cucumber` and the exact step text. |
+| Cucumber "Undefined step" | No matching step definition | Check the glue package `io.github.logeshlodi.apiframework.cucumber` and the exact step text. |
 | `Connection refused` to localhost:3000 | `-Dapi.base.url` set but json-server not running | Start json-server or drop the property to use the local fixture. |
 | Live tests fail / time out | Public API down, rate-limited or blocked by a proxy | Expected occasionally; the default build never depends on them. |
 | `PKIX path building failed` | Corporate TLS inspection | Import the corporate CA into the JDK truststore or set `-Djavax.net.ssl.trustStore`. |

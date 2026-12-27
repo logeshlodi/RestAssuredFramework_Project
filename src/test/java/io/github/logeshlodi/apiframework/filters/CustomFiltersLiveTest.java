@@ -1,4 +1,4 @@
-package Org.Testing.Filters;
+package io.github.logeshlodi.apiframework.filters;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.config.LogConfig;
 import io.restassured.config.RestAssuredConfig;
 

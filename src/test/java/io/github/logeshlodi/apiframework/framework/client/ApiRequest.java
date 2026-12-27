@@ -1,12 +1,12 @@
-package Org.Testing.Framework.client;
+package io.github.logeshlodi.apiframework.framework.client;
 
 import static io.restassured.RestAssured.given;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import Org.Testing.Framework.auth.AuthStrategy;
-import Org.Testing.Framework.auth.NoAuth;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategy;
+import io.github.logeshlodi.apiframework.framework.auth.NoAuth;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
@@ -15,7 +15,7 @@ import io.restassured.specification.RequestSpecification;
  * {@code this}, so a request reads like a sentence and optional parts are simply left out.
  *
  * <pre>{@code
- * Response r = ApiRequest.on(spec)
+ * Response response = ApiRequest.on(spec)
  *         .path("/users/{id}").pathParam("id", "42")
  *         .query("include", "roles")
  *         .expectStatus(200)

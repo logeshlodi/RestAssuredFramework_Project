@@ -1,4 +1,4 @@
-package Org.Testing.Files;
+package io.github.logeshlodi.apiframework.files;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aMultipart;
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
@@ -87,7 +87,7 @@ public class FileTransferTest {
 
         assertEquals(lines.length, 3);
         assertEquals(lines[0], "date,amount");
-        double total = java.util.Arrays.stream(lines).skip(1).mapToDouble(l -> Double.parseDouble(l.split(",")[1])).sum();
+        double total = java.util.Arrays.stream(lines).skip(1).mapToDouble(line -> Double.parseDouble(line.split(",")[1])).sum();
         assertEquals(total, 900.50, 0.001);
     }
 

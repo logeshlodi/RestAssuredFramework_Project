@@ -8,7 +8,7 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 **Beginner**
 - *What is the difference between PUT and PATCH?* PUT replaces the whole resource with the body you send; PATCH changes only the fields you send. (`HttpVerbsTest.patchIsAPartialUpdate`)
-- *Which status code should a successful POST return?* Usually 201 Created, often with a `Location` header or the new id in the body. (`TC2`)
+- *Which status code should a successful POST return?* Usually 201 Created, often with a `Location` header or the new id in the body. (`CreateFriendTestCase`)
 - *Path parameter vs query parameter?* Path identifies the resource (`/users/42`); query filters, sorts or pages it (`?status=active&page=2`).
 
 **Intermediate**
@@ -33,11 +33,11 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 **Intermediate**
 - *Why use RequestSpecification / ResponseSpecification?* To keep base URI, auth, headers and common expectations in one place (DRY). (`AdvancedApiTest` setup)
-- *How do you log only failing requests?* `.log().ifValidationFails()`; it keeps green runs quiet and avoids printing tokens. (`HttpMethods`)
+- *How do you log only failing requests?* `.log().ifValidationFails()`; it keeps green runs quiet and avoids printing tokens. (`HttpMethodsClient`)
 - *What is a filter?* A hook around every request/response, used for logging, auth or reporting (for example Allure's filter).
 
 **Advanced**
-- *How does Rest Assured choose a JSON mapper?* It picks the first supported library it finds on the classpath, Jackson before Gson; you can force one with `ObjectMapperConfig`. This project sets Gson per request in `HttpMethods` so it cannot leak into other classes.
+- *How does Rest Assured choose a JSON mapper?* It picks the first supported library it finds on the classpath, Jackson before Gson; you can force one with `ObjectMapperConfig`. This project sets Gson per request in `HttpMethodsClient` so it cannot leak into other classes.
 - *Static `RestAssured.baseURI` vs per-request spec?* Static config is global mutable state and breaks parallel runs; prefer specs.
 
 **Common mistakes:** setting `RestAssured.*` statics in one test class and relying on them in another; `log().all()` in CI printing secrets.
@@ -155,7 +155,7 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 ## 9. Framework design patterns
 
-Full Q&A with code references: [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md#interview-questions). Quick revision:
+Full Q&A with code references: [design-patterns.md](design-patterns.md#interview-questions). Quick revision:
 
 - *API equivalent of Page Object?* API client / Service Object (`FriendsApiClient`).
 - *Thread-safe lazy Singleton?* Holder idiom (`ConfigManager`), enum, or double-checked locking with `volatile`.
@@ -167,7 +167,7 @@ Full Q&A with code references: [DESIGN-PATTERNS.md](DESIGN-PATTERNS.md#interview
 
 ## 10. Rest Assured in depth
 
-Full notes: [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md). Quick revision:
+Full notes: [rest-assured-in-depth.md](rest-assured-in-depth.md). Quick revision:
 
 - *Token expiry mid-suite?* A filter that refreshes on 401 and replays once (`TokenRefreshFilter`).
 - *Mask secrets in logs?* `LogConfig.blacklistHeader(...)` plus `log().ifValidationFails()`.
@@ -238,7 +238,7 @@ Full notes: [REST-ASSURED-IN-DEPTH.md](REST-ASSURED-IN-DEPTH.md). Quick revision
 
 **Advanced**
 - *How do you run tests in parallel safely?* No static mutable state, each test creates its own data, local servers on random ports (`LearningApiFixture` uses port 0).
-- *How do you handle test order dependencies?* Avoid them; if a journey needs order, use `dependsOnMethods` so one failure skips dependants instead of cascading failures. (`Trigger`)
+- *How do you handle test order dependencies?* Avoid them; if a journey needs order, use `dependsOnMethods` so one failure skips dependants instead of cascading failures. (`CrudFlowTest`)
 - *How do you keep dependencies current without breaking the build?* Dependabot with grouped updates, gated by CI and dependency review.
 
 **Docs:** [Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/), [JUnit Platform](https://docs.junit.org/), [TestNG](https://testng.org/)

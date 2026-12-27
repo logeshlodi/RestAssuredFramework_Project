@@ -1,4 +1,4 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
 /**
  * A classic POJO (Plain Old Java Object) request body with getters and setters.
@@ -8,7 +8,7 @@ package Org.Testing.Payloads;
  * version used {@code FirstName}, which Gson serialised as "FirstName" and the API
  * did not recognise.
  *
- * <p>Modern alternatives: a Java {@code record} (see {@code Org.Testing.Models}) for
+ * <p>Modern alternatives: a Java {@code record} (see {@code io.github.logeshlodi.apiframework.models}) for
  * immutable data, or Lombok's {@code @Data}/{@code @Builder} to remove boilerplate.
  */
 public class PojoBodyData {

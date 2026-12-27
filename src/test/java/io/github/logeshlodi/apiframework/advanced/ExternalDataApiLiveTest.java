@@ -1,4 +1,4 @@
-package Org.Testing.Advanced;
+package io.github.logeshlodi.apiframework.advanced;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -22,7 +22,7 @@ import org.json.JSONObject;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 
 /**
  * Live twin of {@link ExternalDataApiTest}: CSV, JSON and an in-memory Excel workbook drive

@@ -1,4 +1,4 @@
-package Org.Testing.Support;
+package io.github.logeshlodi.apiframework.support;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,7 +22,7 @@ import com.sun.net.httpserver.HttpServer;
  * in CI. Real public APIs are still covered by the opt-in {@code live} group.
  *
  * <p>Enterprise note: teams usually use a mocking tool such as WireMock for this
- * (see {@code Org.Testing.Mocking.WireMockStubbingTest}); this hand-written
+ * (see {@code io.github.logeshlodi.apiframework.mocking.WireMockStubbingTest}); this hand-written
  * server is kept because it shows what a mock server does underneath.
  */
 public final class LearningApiFixture implements AutoCloseable {

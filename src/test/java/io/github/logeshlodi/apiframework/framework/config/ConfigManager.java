@@ -1,4 +1,4 @@
-package Org.Testing.Framework.config;
+package io.github.logeshlodi.apiframework.framework.config;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -70,7 +70,7 @@ public final class ConfigManager {
         if (value == null) {
             value = fileProperties.getProperty(key);
         }
-        return Optional.ofNullable(value).map(String::trim).filter(v -> !v.isEmpty());
+        return Optional.ofNullable(value).map(String::trim).filter(trimmed -> !trimmed.isEmpty());
     }
 
     public String get(String key) {

@@ -1,4 +1,4 @@
-package Org.Testing.Security;
+package io.github.logeshlodi.apiframework.security;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -13,7 +13,7 @@ import java.util.Base64;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Org.Testing.Live.PublicApis;
+import io.github.logeshlodi.apiframework.live.PublicApis;
 import io.restassured.path.json.JsonPath;
 
 /**

@@ -1,4 +1,4 @@
-package Org.Testing.Payloads;
+package io.github.logeshlodi.apiframework.payloads;
 
 /**
  * Builder pattern for test data: readable, sets sensible defaults, and lets each

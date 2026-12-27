@@ -1,4 +1,4 @@
-package Org.Testing.Resilience;
+package io.github.logeshlodi.apiframework.resilience;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.absent;

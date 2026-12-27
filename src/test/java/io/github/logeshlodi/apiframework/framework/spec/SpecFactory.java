@@ -1,7 +1,7 @@
-package Org.Testing.Framework.spec;
+package io.github.logeshlodi.apiframework.framework.spec;
 
-import Org.Testing.Framework.auth.AuthStrategy;
-import Org.Testing.Framework.filters.CorrelationIdFilter;
+import io.github.logeshlodi.apiframework.framework.auth.AuthStrategy;
+import io.github.logeshlodi.apiframework.framework.filters.CorrelationIdFilter;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
