@@ -27,6 +27,8 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
+      - name: Probe (temporary)
+        run: .github/live-probe.sh
       - name: Run the live group
         run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
       - name: Publish test reports
