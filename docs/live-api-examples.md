@@ -33,7 +33,7 @@ real suite reads credentials from CI secrets. All of them live in `live/PublicAp
 | [Countries GraphQL](https://countries.trevorblades.com) | GraphQL queries, variables, errors | none |
 | [W3Schools TempConvert](https://www.w3schools.com/xml/tempconvert.asmx) | SOAP 1.1 envelope, namespaces, faults | none |
 | [PokeAPI](https://pokeapi.co) | Versioned routes (`/api/v2`), pagination by `next` links | none |
-| [badssl.com](https://badssl.com) | Self-signed and expired certificates | none |
+| [badssl.com](https://badssl.com) | Self-signed, untrusted-root and expired certificates | none |
 
 ## Lesson by lesson
 
@@ -53,7 +53,7 @@ real suite reads credentials from CI secrets. All of them live in `live/PublicAp
 | `designpatterns.FluentRequestTest` | `designpatterns.FluentRequestLiveTest` | Postman Echo, httpbin | The echo shows the correlation id the filter added |
 | `filters.CustomFiltersTest` | `filters.CustomFiltersLiveTest` | Duende demo, Postman Echo | A bad token gets a real 401; the filter fetches a real token and replays once |
 | `resilience.ResiliencePatternsTest` | `resilience.ResiliencePatternsLiveTest` | PokeAPI, JSONPlaceholder | Pagination and ETag only (see "Local only" below) |
-| `httpconfig.TimeoutsAndHttpsTest` | `httpconfig.TimeoutsAndHttpsLiveTest` | Postman Echo `/delay`, badssl.com | Real slow endpoint and real broken certificates; `relaxedHTTPSValidation()` stays local (badssl.com drops lenient clients at random) |
+| `httpconfig.TimeoutsAndHttpsTest` | `httpconfig.TimeoutsAndHttpsLiveTest` | Postman Echo `/delay`, badssl.com | Real slow endpoint and real broken certificates; `relaxedHTTPSValidation()` stays local (badssl.com drops lenient clients at random). badssl.com also drops some strict handshakes before sending a certificate: those dropped connections are retried (self-signed, then untrusted-root), and the test passes only on a real PKIX/certificate rejection |
 | `security.JwtTokenTest` | `security.JwtTokenLiveTest` | Duende demo | RS256 signature checked with the server's JWKS public key (`Jwt.hasValidRs256Signature`) |
 | `files.FileTransferTest` | `files.FileTransferLiveTest` | httpbin, Postman Echo | PNG signature and checksum, text download, JSON + file multipart |
 | `protocols.GraphQlTest` | `protocols.GraphQlLiveTest` | Countries GraphQL | Errors still arrive with HTTP 200; an unknown id is `null`, not an error |
