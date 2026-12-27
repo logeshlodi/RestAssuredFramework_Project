@@ -38,6 +38,8 @@ public final class PublicApis {
     public static final String POKEAPI = "https://pokeapi.co";
     /** badssl.com: hosts with deliberately broken TLS certificates, for HTTPS tests. */
     public static final String SELF_SIGNED_TLS = "https://self-signed.badssl.com";
+    /** Signed by "BadSSL Untrusted Root Certificate Authority", which no JDK trusts. */
+    public static final String UNTRUSTED_ROOT_TLS = "https://untrusted-root.badssl.com";
     public static final String EXPIRED_TLS = "https://expired.badssl.com";
 
     /**
