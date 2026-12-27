@@ -31,7 +31,7 @@ real suite reads credentials from CI secrets. All of them live in `Live/PublicAp
 | [httpbin.org](https://httpbin.org) | Bearer check, XML sample, PNG and text downloads | none |
 | [Duende IdentityServer demo](https://demo.duendesoftware.com) | OAuth 2.0 client credentials, RS256 JWTs with a JWKS, token refresh | client `m2m` / `secret` (`DUENDE_CLIENT_SECRET`) |
 | [Countries GraphQL](https://countries.trevorblades.com) | GraphQL queries, variables, errors | none |
-| [dneonline calculator](http://www.dneonline.com/calculator.asmx) | SOAP 1.1 envelope, namespaces, faults (plain HTTP only) | none |
+| [W3Schools TempConvert](https://www.w3schools.com/xml/tempconvert.asmx) | SOAP 1.1 envelope, namespaces, faults | none |
 | [PokeAPI](https://pokeapi.co) | Versioned routes (`/api/v2`), pagination by `next` links | none |
 | [badssl.com](https://badssl.com) | Self-signed and expired certificates | none |
 
@@ -57,7 +57,7 @@ real suite reads credentials from CI secrets. All of them live in `Live/PublicAp
 | `Security.JwtTokenTest` | `Security.JwtTokenLiveTest` | Duende demo | RS256 signature checked with the server's JWKS public key (`Jwt.hasValidRs256Signature`) |
 | `Files.FileTransferTest` | `Files.FileTransferLiveTest` | httpbin, Postman Echo | PNG signature and checksum, text download, JSON + file multipart |
 | `Protocols.GraphQlTest` | `Protocols.GraphQlLiveTest` | Countries GraphQL | Errors still arrive with HTTP 200; an unknown id is `null`, not an error |
-| `Protocols.SoapAndXmlTest` | `Protocols.SoapAndXmlLiveTest` | dneonline calculator, httpbin `/xml` | Client pinned to HTTP/1.1 (the old server drops the JDK client's h2c upgrade); XSD `xsd/live/slideshow.xsd` |
+| `Protocols.SoapAndXmlTest` | `Protocols.SoapAndXmlLiveTest` | W3Schools TempConvert, httpbin `/xml` | dataaccess.com and dneonline.com were tried first and dropped (they refuse GitHub runners / the JDK client); XSD `xsd/live/slideshow.xsd` |
 | `Contract.OpenApiContractTest` | `Contract.OpenApiContractLiveTest` | JSONPlaceholder | Spec `openapi/jsonplaceholder.yaml`; drift shown by checking the real user against the learning API's schema |
 | `Reporting.AllureReportingTest` | `Reporting.AllureReportingLiveTest` | JSONPlaceholder | Same labels and steps |
 | `Parallel.ParallelSafetyTest` | `Parallel.ParallelSafetyLiveTest` | Postman Echo, JSONPlaceholder | Twelve small calls: a thread-safety check, never a load test |

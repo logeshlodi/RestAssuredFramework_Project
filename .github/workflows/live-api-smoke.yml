@@ -2,7 +2,7 @@ name: Live API smoke
 
 # Runs every live twin (TestNG group / Cucumber tag "live") against its real public
 # practice API: JSONPlaceholder, Restful-Booker, Postman Echo, httpbin.org, Duende's demo
-# identity server, the Countries GraphQL API, the dneonline SOAP calculator, PokeAPI and
+# identity server, the Countries GraphQL API, the W3Schools SOAP TempConvert service, PokeAPI and
 # badssl.com. See docs/LIVE-API-EXAMPLES.md. Kept out of the main CI so an outage on a
 # free public service never blocks a pull request; it still runs on pull requests that
 # touch tests, so a broken live example shows up before it is merged.
@@ -32,15 +32,6 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
-      - name: Probe SOAP (temporary)
-        continue-on-error: true
-        run: |
-          UA="Java-http-client/25"
-          echo "== w3schools"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "https://www.w3schools.com/xml/CelsiusToFahrenheit"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><CelsiusToFahrenheit xmlns="https://www.w3schools.com/xml/"><Celsius>100</Celsius></CelsiusToFahrenheit></soap:Body></soap:Envelope>' https://www.w3schools.com/xml/tempconvert.asmx | head -c 400; echo
-          echo "== w3schools bad"; curl -sS -m 20 -A "$UA" -o /dev/null -w '%{http_code}' -H 'Content-Type: text/xml; charset=utf-8' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Nope/></soap:Body></soap:Envelope>' https://www.w3schools.com/xml/tempconvert.asmx; echo
-          echo "== crcind"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "http://tempuri.org/SOAP.Demo.AddInteger"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><AddInteger xmlns="http://tempuri.org"><Arg1>2</Arg1><Arg2>3</Arg2></AddInteger></soap:Body></soap:Envelope>' https://www.crcind.com/csp/samples/SOAP.Demo.cls | head -c 400; echo
-          echo "== oorsprong"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><CapitalCity xmlns="http://www.oorsprong.org/websamples.countryinfo"><sCountryISOCode>IN</sCountryISOCode></CapitalCity></soap:Body></soap:Envelope>' http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso | head -c 400; echo
-          echo "== crcind bad"; curl -sS -m 20 -A "$UA" -w ' %{http_code}' -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "http://tempuri.org/SOAP.Demo.AddInteger"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><AddInteger xmlns="http://tempuri.org"><Arg1>abc</Arg1><Arg2>3</Arg2></AddInteger></soap:Body></soap:Envelope>' https://www.crcind.com/csp/samples/SOAP.Demo.cls | head -c 600; echo
       - name: Run the live group
         run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
       - name: Summarise the results

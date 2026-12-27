@@ -32,8 +32,8 @@ public final class PublicApis {
     public static final String DUENDE_DEMO = "https://demo.duendesoftware.com";
     /** A public GraphQL API of countries, continents and languages. */
     public static final String COUNTRIES_GRAPHQL = "https://countries.trevorblades.com";
-    /** A public SOAP 1.1 calculator (ASP.NET .asmx). It is served over plain HTTP only. */
-    public static final String SOAP_CALCULATOR = "http://www.dneonline.com";
+    /** W3Schools' public SOAP 1.1 temperature converter (an ASP.NET .asmx service). */
+    public static final String SOAP_TEMPCONVERT = "https://www.w3schools.com";
     /** The Pokemon API: versioned routes (/api/v2) and "next" links for pagination. */
     public static final String POKEAPI = "https://pokeapi.co";
     /** badssl.com: hosts with deliberately broken TLS certificates, for HTTPS tests. */
