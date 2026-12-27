@@ -1,7 +1,7 @@
 # Rest Assured API Testing: Learning Framework
 
-[![API test suite](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml)
-[![Live API smoke](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml)
+[![API test suite](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/ci.yml)
+[![Live API smoke](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/live-api-smoke.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -139,8 +139,8 @@ docs/                   Learning roadmap, guides, complete guide (Word and PDF),
 ## Quick start
 
 ```bash
-git clone https://github.com/logeshlodi/RestAssuredFramework_Project.git
-cd RestAssuredFramework_Project
+git clone https://github.com/logeshlodi/project-rest-assured-api-framework.git
+cd project-rest-assured-api-framework
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 

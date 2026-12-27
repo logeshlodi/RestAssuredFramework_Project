@@ -10,7 +10,7 @@
     <version>2.0.0-SNAPSHOT</version>
     <name>Rest Assured Framework</name>
     <description>A learning and interview-preparation project for REST API testing with Rest Assured, TestNG and Cucumber.</description>
-    <url>https://github.com/logeshlodi/RestAssuredFramework_Project</url>
+    <url>https://github.com/logeshlodi/project-rest-assured-api-framework</url>
 
     <licenses>
         <license>

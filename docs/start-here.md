@@ -76,8 +76,8 @@ And the unhappy paths: missing fields, wrong types, no login, duplicates, too ma
 3. Get the code and run everything:
 
 ```bash
-git clone https://github.com/logeshlodi/RestAssuredFramework_Project.git
-cd RestAssuredFramework_Project
+git clone https://github.com/logeshlodi/project-rest-assured-api-framework.git
+cd project-rest-assured-api-framework
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
