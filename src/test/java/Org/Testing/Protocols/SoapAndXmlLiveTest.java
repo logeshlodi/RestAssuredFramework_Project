@@ -7,9 +7,12 @@ import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.hasXPath;
 import static org.hamcrest.Matchers.not;
 
+import java.net.http.HttpClient;
+
 import org.testng.annotations.Test;
 
 import Org.Testing.Live.PublicApis;
+import io.restassured.config.HttpClientConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.XmlConfig;
 import io.restassured.path.xml.XmlPath;
@@ -20,12 +23,20 @@ import io.restassured.path.xml.XmlPath;
  *
  * <p>Added December 2026. The calculator is served over plain HTTP only; that is fine for a
  * public demo with no data, never for real traffic. Run with {@code ./mvnw verify -Plive}.
+ *
+ * <p>Real-world quirk: on plain HTTP the JDK client that Rest Assured 7 uses asks the server to
+ * upgrade to HTTP/2 ({@code Upgrade: h2c}). This older IIS server closes the connection instead
+ * of answering, so the SOAP calls pin the client to HTTP/1.1 with {@code customizeClient}.
  */
 @Test(groups = "live")
 public class SoapAndXmlLiveTest {
 
     private static final String CALC_NS = "http://tempuri.org/";
     private static final String ADD_ACTION = "\"http://tempuri.org/Add\"";
+
+    /** HTTP/1.1 only: see the class comment. */
+    private static final RestAssuredConfig HTTP_1_1 = RestAssuredConfig.config().httpClient(HttpClientConfig.httpClientConfig()
+            .customizeClient(HttpClient.Builder.class, builder -> builder.version(HttpClient.Version.HTTP_1_1)));
 
     private static String addRequest(String a, String b) {
         return """
@@ -38,7 +49,7 @@ public class SoapAndXmlLiveTest {
 
     @Test(groups = "live", description = "SOAP request; read the response with GPath (prefixes ignored)")
     public void soapCallWithGPath() {
-        XmlPath xml = given().baseUri(PublicApis.SOAP_CALCULATOR)
+        XmlPath xml = given().baseUri(PublicApis.SOAP_CALCULATOR).config(HTTP_1_1)
                 .contentType("text/xml; charset=UTF-8")
                 .header("SOAPAction", ADD_ACTION)
                 .body(addRequest("2", "3"))
@@ -54,7 +65,7 @@ public class SoapAndXmlLiveTest {
     @Test(groups = "live", description = "Namespace-exact XPath with declared namespaces")
     public void soapCallWithNamespacedXPath() {
         given().baseUri(PublicApis.SOAP_CALCULATOR)
-                .config(RestAssuredConfig.config().xmlConfig(XmlConfig.xmlConfig().namespaceAware(true)))
+                .config(HTTP_1_1.xmlConfig(XmlConfig.xmlConfig().namespaceAware(true)))
                 .contentType("text/xml; charset=UTF-8")
                 .header("SOAPAction", ADD_ACTION)
                 .body(addRequest("40", "2"))
@@ -69,7 +80,7 @@ public class SoapAndXmlLiveTest {
     @Test(groups = "live", description = "SOAP faults usually come with HTTP 500; assert on faultcode and faultstring")
     public void soapFault() {
         // "abc" is not an int, so the service cannot read the request and answers with a Client fault.
-        given().baseUri(PublicApis.SOAP_CALCULATOR)
+        given().baseUri(PublicApis.SOAP_CALCULATOR).config(HTTP_1_1)
                 .contentType("text/xml; charset=UTF-8")
                 .header("SOAPAction", ADD_ACTION)
                 .body(addRequest("abc", "3"))

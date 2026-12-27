@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWith;
 
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -96,7 +97,10 @@ public class PayloadStylesLiveTest {
 
     @Test(groups = "live", description = "Form parameters (application/x-www-form-urlencoded), as HTML forms send them")
     public void formParameters() {
+        // Real-world quirk: Rest Assured adds "charset=ISO-8859-1" to form posts unless told otherwise,
+        // and Postman Echo answers that with 500. Saying UTF-8 explicitly is what real clients do.
         given().baseUri(PublicApis.POSTMAN_ECHO)
+                .contentType(ContentType.URLENC.withCharset(StandardCharsets.UTF_8))
                 .formParam("username", "learner")
                 .formParam("password", "not-a-real-password")
         .when()
