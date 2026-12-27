@@ -35,12 +35,12 @@ jobs:
       - name: Probe SOAP (temporary)
         continue-on-error: true
         run: |
-          B='<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Add xmlns="http://tempuri.org/"><intA>2</intA><intB>3</intB></Add></soap:Body></soap:Envelope>'
-          for ua in "Java-http-client/25" "curl/8" "rest-assured-learning"; do
-            echo "== UA $ua"; curl -sS -m 20 --http1.1 -A "$ua" -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" http://www.dneonline.com/calculator.asmx | head -c 300; echo
-          done
-          echo "== https"; curl -sS -m 20 -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" https://www.dneonline.com/calculator.asmx | head -c 300; echo
-          echo "== upgrade h2c"; curl -sS -m 20 --http2 -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" http://www.dneonline.com/calculator.asmx | head -c 300; echo
+          UA="Java-http-client/25"
+          echo "== w3schools"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "https://www.w3schools.com/xml/CelsiusToFahrenheit"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><CelsiusToFahrenheit xmlns="https://www.w3schools.com/xml/"><Celsius>100</Celsius></CelsiusToFahrenheit></soap:Body></soap:Envelope>' https://www.w3schools.com/xml/tempconvert.asmx | head -c 400; echo
+          echo "== w3schools bad"; curl -sS -m 20 -A "$UA" -o /dev/null -w '%{http_code}' -H 'Content-Type: text/xml; charset=utf-8' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Nope/></soap:Body></soap:Envelope>' https://www.w3schools.com/xml/tempconvert.asmx; echo
+          echo "== crcind"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "http://tempuri.org/SOAP.Demo.AddInteger"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><AddInteger xmlns="http://tempuri.org"><Arg1>2</Arg1><Arg2>3</Arg2></AddInteger></soap:Body></soap:Envelope>' https://www.crcind.com/csp/samples/SOAP.Demo.cls | head -c 400; echo
+          echo "== oorsprong"; curl -sS -m 20 -A "$UA" -H 'Content-Type: text/xml; charset=utf-8' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><CapitalCity xmlns="http://www.oorsprong.org/websamples.countryinfo"><sCountryISOCode>IN</sCountryISOCode></CapitalCity></soap:Body></soap:Envelope>' http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso | head -c 400; echo
+          echo "== crcind bad"; curl -sS -m 20 -A "$UA" -w ' %{http_code}' -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "http://tempuri.org/SOAP.Demo.AddInteger"' -d '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><AddInteger xmlns="http://tempuri.org"><Arg1>abc</Arg1><Arg2>3</Arg2></AddInteger></soap:Body></soap:Envelope>' https://www.crcind.com/csp/samples/SOAP.Demo.cls | head -c 600; echo
       - name: Run the live group
         run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
       - name: Summarise the results
