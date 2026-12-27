@@ -62,7 +62,7 @@ On Windows PowerShell replace `"$PWD"` with `"${PWD}"`. This uses the official M
 | --- | --- | --- |
 | API test suite (`ci.yml`) | push to main/feature/**, pull requests, manual | `./mvnw verify` on Ubuntu and Windows, plus `./mvnw verify -Pcontainers` (PostgreSQL in Docker) on Ubuntu; uploads reports |
 | OWASP dependency scan (`dependency-scan.yml`) | Mondays 04:00 UTC, manual | `./mvnw verify -Psecurity -DskipTests`; add an `NVD_API_KEY` secret to make it fast |
-| Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `Live/` | `./mvnw verify -Plive` against public APIs |
+| Live API smoke (`live-api-smoke.yml`) | Mondays 03:30 UTC, manual, PRs touching `src/test/` or `pom.xml` | `./mvnw verify -Plive`: every live twin against its public API (docs/LIVE-API-EXAMPLES.md) |
 | Dependency review | pull requests | Flags vulnerable or risky new dependencies |
 | Dependabot | weekly | Grouped Maven and GitHub Actions updates |
 

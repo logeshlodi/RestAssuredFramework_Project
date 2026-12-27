@@ -52,8 +52,9 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Exercise: stub a `429 Too Many Requests` with a `Retry-After` header and assert on both.
 - **Done when:** you can explain why retries must not hide real bugs.
 
-### 8. Real public APIs (`Live/PublicApiLiveTest`, `./mvnw verify -Plive`)
+### 8. Real public APIs (`Live/PublicApiLiveTest` and every `*LiveTest` twin, `./mvnw verify -Plive`)
 - Learn: token-in-cookie auth (Restful-Booker), records round-trip, why live tests are kept out of the default build.
+- Every earlier module has a live twin next to it (for example `Basics/HttpVerbsLiveTest`); compare it with the local version and note what a real API does differently. The list is in [LIVE-API-EXAMPLES.md](LIVE-API-EXAMPLES.md).
 - Exercise: add a PATCH (partial update) call to the booking lifecycle.
 - **Done when:** you can describe how to keep a flaky external dependency from blocking a team's pipeline.
 

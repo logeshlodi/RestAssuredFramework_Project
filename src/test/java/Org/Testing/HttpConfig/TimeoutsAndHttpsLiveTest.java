@@ -17,7 +17,9 @@ import io.restassured.config.RestAssuredConfig;
  * {@code /delay/{seconds}} and certificate checks against badssl.com, whose hosts have
  * deliberately broken certificates.
  *
- * <p>Added December 2026. Run with {@code ./mvnw verify -Plive}.
+ * <p>Added December 2026. {@code relaxedHTTPSValidation()} stays in the local twin only:
+ * badssl.com often drops the connection of a client that skips the certificate check, which
+ * made that one live example flaky. Run with {@code ./mvnw verify -Plive}.
  */
 @Test(groups = "live")
 public class TimeoutsAndHttpsLiveTest {
@@ -59,18 +61,8 @@ public class TimeoutsAndHttpsLiveTest {
         org.testng.Assert.assertTrue(isCertificateError(error), error.toString());
     }
 
-    @Test(groups = "live", description = "relaxedHTTPSValidation() trusts any certificate: test environments only, never production")
-    public void relaxedValidationForTestEnvironments() {
-        given().baseUri(PublicApis.SELF_SIGNED_TLS)
-                .relaxedHTTPSValidation()
-        .when()
-                .get("/")
-        .then()
-                .statusCode(200);
-    }
-
     private static boolean isCertificateError(Exception error) {
         String text = error.toString();
-        return text.contains("SSL") || text.contains("PKIX") || text.contains("certificate");
+        return text.contains("PKIX") || text.contains("certificate");
     }
 }

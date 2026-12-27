@@ -32,6 +32,15 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
+      - name: Probe SOAP (temporary)
+        continue-on-error: true
+        run: |
+          B='<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><Add xmlns="http://tempuri.org/"><intA>2</intA><intB>3</intB></Add></soap:Body></soap:Envelope>'
+          for ua in "Java-http-client/25" "curl/8" "rest-assured-learning"; do
+            echo "== UA $ua"; curl -sS -m 20 --http1.1 -A "$ua" -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" http://www.dneonline.com/calculator.asmx | head -c 300; echo
+          done
+          echo "== https"; curl -sS -m 20 -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" https://www.dneonline.com/calculator.asmx | head -c 300; echo
+          echo "== upgrade h2c"; curl -sS -m 20 --http2 -H 'Content-Type: text/xml; charset=UTF-8' -H 'SOAPAction: "http://tempuri.org/Add"' -d "$B" http://www.dneonline.com/calculator.asmx | head -c 300; echo
       - name: Run the live group
         run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
       - name: Summarise the results

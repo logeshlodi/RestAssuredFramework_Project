@@ -36,10 +36,9 @@ public class LiveApiSteps {
 
     @When("I create a booking for {string} {string}")
     public void createBooking(String firstName, String lastName) {
-        String body = """
-                {"firstname":"%s","lastname":"%s","totalprice":111,"depositpaid":true,
-                 "bookingdates":{"checkin":"2027-03-01","checkout":"2027-03-02"},"additionalneeds":"Breakfast"}"""
-                .formatted(firstName, lastName);
+        String body = "{\"firstname\":\"" + firstName + "\",\"lastname\":\"" + lastName + "\",\"totalprice\":111,"
+                + "\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-01\",\"checkout\":\"2027-03-02\"},"
+                + "\"additionalneeds\":\"Breakfast\"}";
         context.response(context.request().contentType(ContentType.JSON).body(body).when().post("/booking"));
         Integer bookingId = context.response().path("bookingid");
         if (bookingId != null) {

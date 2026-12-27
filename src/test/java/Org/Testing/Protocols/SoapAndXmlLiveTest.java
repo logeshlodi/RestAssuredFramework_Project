@@ -42,9 +42,9 @@ public class SoapAndXmlLiveTest {
         return """
                 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
                   <soap:Body>
-                    <Add xmlns="http://tempuri.org/"><intA>%s</intA><intB>%s</intB></Add>
+                    <Add xmlns="http://tempuri.org/"><intA>{a}</intA><intB>{b}</intB></Add>
                   </soap:Body>
-                </soap:Envelope>""".formatted(a, b);
+                </soap:Envelope>""".replace("{a}", a).replace("{b}", b);
     }
 
     @Test(groups = "live", description = "SOAP request; read the response with GPath (prefixes ignored)")
