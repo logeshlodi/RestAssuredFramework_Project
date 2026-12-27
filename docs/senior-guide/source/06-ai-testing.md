@@ -16,7 +16,7 @@ Every senior interview in 2026 asks some version of "how do you use AI in testin
 
 **The golden rule:** the model drafts, the spec and the business rules decide what is correct, and a person approves. Generated tests are kept as normal code in the repository so they run on every build without needing the model.
 
-The repo shows the deterministic half of this: `Generated/NegativeCaseGenerator` builds negative cases from the OpenAPI schema by rule, and `docs/QUALITY-AND-REPORTING.md` gives a prompt for the cases a schema cannot express.
+The repo shows the deterministic half of this: `generated/NegativeCaseGenerator` builds negative cases from the OpenAPI schema by rule, and `docs/quality-and-reporting.md` gives a prompt for the cases a schema cannot express.
 
 ## Prompt patterns that work
 

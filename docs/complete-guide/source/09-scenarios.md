@@ -4,15 +4,15 @@ Interviewers love "what would you do if..." questions. Answer in three beats: **
 
 ### 1. The API returns 200, but the body says there was an error
 
-`{"status":"FAILED","error":"insufficient funds"}` with HTTP 200. Assert the business field, not only the status: `.body("status", equalTo("SUCCESS"))`, and add a schema for the error shape. Raise it with the team: errors should be 4xx. GraphQL does this by design (errors with 200), see `Protocols/GraphQlTest`.
+`{"status":"FAILED","error":"insufficient funds"}` with HTTP 200. Assert the business field, not only the status: `.body("status", equalTo("SUCCESS"))`, and add a schema for the error shape. Raise it with the team: errors should be 4xx. GraphQL does this by design (errors with 200), see `protocols/GraphQlTest`.
 
 ### 2. The token expires halfway through a long suite
 
-Cache the token with its expiry and refresh it shortly before (`OAuth2ClientCredentialsAuth` refreshes 30 seconds early). As a safety net, a filter that catches 401, fetches a new token and replays once (`Filters/TokenRefreshFilter`). Never refresh on every request; it hammers the identity server.
+Cache the token with its expiry and refresh it shortly before (`OAuth2ClientCredentialsAuth` refreshes 30 seconds early). As a safety net, a filter that catches 401, fetches a new token and replays once (`filters/TokenRefreshFilter`). Never refresh on every request; it hammers the identity server.
 
 ### 3. The id you need comes from a previous response (request chaining)
 
-Extract it: `String id = ...then().statusCode(201).extract().path("id");` and pass it on. Keep the chain inside one test or one scenario context (`Cucumber/ScenarioContext`). Avoid static fields shared between test classes (the 2022 `TC2.createdFriendId` style) because they break in parallel.
+Extract it: `String id = ...then().statusCode(201).extract().path("id");` and pass it on. Keep the chain inside one test or one scenario context (`cucumber/ScenarioContext`). Avoid static fields shared between test classes (the 2022 `TC2.createdFriendId` style) because they break in parallel.
 
 ### 4. Tests pass locally and fail in CI
 
@@ -24,11 +24,11 @@ Remove test-order dependencies, make data independent, then run classes in paral
 
 ### 6. A test fails one time in ten
 
-Treat it as a bug. Look for shared data, fixed sleeps, async work checked too early, time-of-day logic and parallel state. Fix with unique data, Awaitility, an injected `Clock`, `ThreadLocal`. Retry only known infrastructure blips (`Support/RetryAnalyzer`), and report every retry.
+Treat it as a bug. Look for shared data, fixed sleeps, async work checked too early, time-of-day logic and parallel state. Fix with unique data, Awaitility, an injected `Clock`, `ThreadLocal`. Retry only known infrastructure blips (`support/RetryAnalyzer`), and report every retry.
 
 ### 7. The endpoint is asynchronous (202 Accepted)
 
-Follow the `Location` header and poll with Awaitility: `await().atMost(5s).pollInterval(100ms).until(() -> status(), "DONE"::equals)` (`Resilience/ResiliencePatternsTest.pollsAsyncJobUntilDone`). Always set an upper bound and fail with a clear message.
+Follow the `Location` header and poll with Awaitility: `await().atMost(5s).pollInterval(100ms).until(() -> status(), "DONE"::equals)` (`resilience/ResiliencePatternsTest.pollsAsyncJobUntilDone`). Always set an upper bound and fail with a clear message.
 
 ### 8. The list is paginated
 
@@ -36,11 +36,11 @@ Follow `next` (or increase `page`) until it is null, collecting items, with a pa
 
 ### 9. A payment retry must not charge twice
 
-Send the same `Idempotency-Key` twice: expect the same payment id, `Idempotent-Replayed: true`, and exactly one database row (`Service/PaymentsApiIT`, `Resilience/ResiliencePatternsTest`). Also test the same key with a different body: the API should reject it (409 or 422).
+Send the same `Idempotency-Key` twice: expect the same payment id, `Idempotent-Replayed: true`, and exactly one database row (`service/PaymentsApiIT`, `resilience/ResiliencePatternsTest`). Also test the same key with a different body: the API should reject it (409 or 422).
 
 ### 10. The API rate-limits you (429)
 
-Read `Retry-After`, wait (capped), retry a limited number of times (`Resilience/RetryAfterHandler`). In CI, reduce concurrency for that suite or use a dedicated test account. Test that the API itself returns 429 with `Retry-After` when limits are exceeded.
+Read `Retry-After`, wait (capped), retry a limited number of times (`resilience/RetryAfterHandler`). In CI, reduce concurrency for that suite or use a dedicated test account. Test that the API itself returns 429 with `Retry-After` when limits are exceeded.
 
 ### 11. A downstream service is down every morning
 
@@ -48,11 +48,11 @@ Mock it with WireMock for functional tests; keep a small scheduled live suite fo
 
 ### 12. You must validate a response against the database
 
-Call the API, then query: `jdbc.queryForMap(...)` (`Service/PaymentsApiIT`). Check stored values, masked data, timestamps, and that nothing extra was written. Use a read-only database user for test environments.
+Call the API, then query: `jdbc.queryForMap(...)` (`service/PaymentsApiIT`). Check stored values, masked data, timestamps, and that nothing extra was written. Use a read-only database user for test environments.
 
 ### 13. You must check that an event was published (Kafka, queue)
 
-Subscribe before triggering, trigger through the API, then read with a timeout and assert key, headers and payload (`Service/PaymentEventsKafkaIT`). For shared topics, filter by a correlation id you sent.
+Subscribe before triggering, trigger through the API, then read with a timeout and assert key, headers and payload (`service/PaymentEventsKafkaIT`). For shared topics, filter by a correlation id you sent.
 
 ### 14. The response field order or array order changes
 
@@ -72,7 +72,7 @@ Separate shape checks (schema/contract tests) from behaviour checks. Use toleran
 
 ### 18. The same suite must run against dev, QA and stage
 
-Config per environment (`config/*.properties`), selected with `-Denv=qa`, with overrides from system properties and environment variables (`Framework/config/ConfigManager`). Data and accounts per environment; never hard-code ids that only exist in one place.
+Config per environment (`config/*.properties`), selected with `-Denv=qa`, with overrides from system properties and environment variables (`framework/config/ConfigManager`). Data and accounts per environment; never hard-code ids that only exist in one place.
 
 ### 19. Secrets must not appear in the repo or the logs
 
@@ -88,11 +88,11 @@ Assert it is absent or masked: `.body("$", not(hasKey("cardNumber")))`, `.body("
 
 ### 22. A file upload or download must be verified
 
-Upload with `multiPart`; for downloads check `Content-Type`, the file name in `Content-Disposition`, size, and a SHA-256 checksum against the original (`Files/FileTransferTest`). For CSV or Excel, parse and check rows.
+Upload with `multiPart`; for downloads check `Content-Type`, the file name in `Content-Disposition`, size, and a SHA-256 checksum against the original (`files/FileTransferTest`). For CSV or Excel, parse and check rows.
 
 ### 23. SOAP service in a REST world
 
-POST the XML envelope with `Content-Type: text/xml` and `SOAPAction`; read with GPath or namespace-aware XPath; validate with XSD; handle SOAP faults that come with HTTP 500 (`Protocols/SoapAndXmlTest`).
+POST the XML envelope with `Content-Type: text/xml` and `SOAPAction`; read with GPath or namespace-aware XPath; validate with XSD; handle SOAP faults that come with HTTP 500 (`protocols/SoapAndXmlTest`).
 
 ### 24. Multiple services in one business flow (end-to-end)
 

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  For running the TestNG modules from an IDE ("Run as TestNG Suite").
+  Maven does not read this file: Surefire 3.6+ runs TestNG on the JUnit Platform
+  and selects classes by name (see pom.xml). Cucumber runs via CucumberRunner.
+  parallel="classes" runs classes side by side; each class starts its own local
+  API on a random port, so they do not interfere.
+-->
+<suite name="RestAssuredFramework Suite" parallel="classes" thread-count="4">
+  <test name="Learning modules">
+    <groups>
+      <run>
+        <!-- Real internet calls are opt-in: mvn verify -Plive -->
+        <exclude name="live"/>
+        <!-- Needs Docker: mvn verify -Pcontainers -->
+        <exclude name="containers"/>
+      </run>
+    </groups>
+    <classes>
+      <!-- Module 1: the original ordered CRUD flow -->
+      <class name="io.github.logeshlodi.apiframework.crudflow.CrudFlowTest"/>
+      <class name="io.github.logeshlodi.apiframework.basics.HttpVerbsTest"/>
+      <class name="io.github.logeshlodi.apiframework.payloads.PayloadStylesTest"/>
+      <class name="io.github.logeshlodi.apiframework.assertions.AssertionStylesTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.AdvancedApiTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.OAuthAndProfilesTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiTest"/>
+      <class name="io.github.logeshlodi.apiframework.auth.OAuth2ClientCredentialsTest"/>
+      <class name="io.github.logeshlodi.apiframework.datadriven.DataDrivenTest"/>
+      <class name="io.github.logeshlodi.apiframework.mocking.WireMockStubbingTest"/>
+      <!-- Module 10: framework design patterns -->
+      <class name="io.github.logeshlodi.apiframework.designpatterns.ConfigManagerTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.AuthStrategyTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.ApiClientPatternTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.FluentRequestTest"/>
+      <!-- Module 11: Rest Assured in depth -->
+      <class name="io.github.logeshlodi.apiframework.filters.CustomFiltersTest"/>
+      <class name="io.github.logeshlodi.apiframework.resilience.ResiliencePatternsTest"/>
+      <class name="io.github.logeshlodi.apiframework.httpconfig.TimeoutsAndHttpsTest"/>
+      <class name="io.github.logeshlodi.apiframework.security.JwtTokenTest"/>
+      <class name="io.github.logeshlodi.apiframework.files.FileTransferTest"/>
+      <class name="io.github.logeshlodi.apiframework.protocols.GraphQlTest"/>
+      <class name="io.github.logeshlodi.apiframework.protocols.SoapAndXmlTest"/>
+      <class name="io.github.logeshlodi.apiframework.contract.OpenApiContractTest"/>
+      <!-- Module 12: testing a real Spring Boot service (Pact tests are JUnit 5, run by Maven) -->
+      <class name="io.github.logeshlodi.apiframework.service.PaymentsMockMvcTest"/>
+      <class name="io.github.logeshlodi.apiframework.service.PaymentsApiIT"/>
+      <class name="io.github.logeshlodi.apiframework.service.PaymentEventsKafkaIT"/>
+      <class name="io.github.logeshlodi.apiframework.service.PaymentsPostgresIT"/>
+      <!-- Module 13: reporting, parallel safety, quality rules, generated tests -->
+      <class name="io.github.logeshlodi.apiframework.reporting.AllureReportingTest"/>
+      <class name="io.github.logeshlodi.apiframework.parallel.ParallelSafetyTest"/>
+      <class name="io.github.logeshlodi.apiframework.quality.ArchitectureRulesTest"/>
+      <class name="io.github.logeshlodi.apiframework.generated.GeneratedNegativeTest"/>
+    </classes>
+  </test>
+  <!--
+    Live twins: the same lessons against real public practice APIs (needs the internet).
+    Maven runs them with: ./mvnw verify -Plive   (see docs/live-api-examples.md)
+  -->
+  <test name="Live public APIs">
+    <groups>
+      <run>
+        <include name="live"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.apiframework.live.PublicApiLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.crudflow.CrudFlowLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.basics.HttpVerbsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.payloads.PayloadStylesLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.assertions.AssertionStylesLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.AdvancedApiLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.OAuthAndProfilesLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.auth.OAuth2ClientCredentialsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.datadriven.DataDrivenLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.AuthStrategyLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.ApiClientPatternLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.designpatterns.FluentRequestLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.filters.CustomFiltersLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.resilience.ResiliencePatternsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.httpconfig.TimeoutsAndHttpsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.security.JwtTokenLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.files.FileTransferLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.protocols.GraphQlLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.protocols.SoapAndXmlLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.contract.OpenApiContractLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.reporting.AllureReportingLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.parallel.ParallelSafetyLiveTest"/>
+    </classes>
+  </test>
+</suite>

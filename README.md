@@ -1,7 +1,7 @@
 # Rest Assured API Testing: Learning Framework
 
-[![API test suite](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/ci.yml)
-[![Live API smoke](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredFramework_Project/actions/workflows/live-api-smoke.yml)
+[![API test suite](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/ci.yml)
+[![Live API smoke](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/live-api-smoke.yml/badge.svg)](https://github.com/logeshlodi/project-rest-assured-api-framework/actions/workflows/live-api-smoke.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,13 +14,13 @@ Every example runs offline against an in-process API or WireMock, so `./mvnw ver
 
 | If you want to | Open |
 | --- | --- |
-| Learn API testing from zero: HTTP, JSON, your first test line by line, a 4-week plan | [docs/START-HERE.md](docs/START-HERE.md) |
-| Look up syntax fast (requests, assertions, GPath, TestNG, Cucumber, Maven commands) | [docs/CHEATSHEET.md](docs/CHEATSHEET.md) |
-| See the whole subject as a mind map, plus flow diagrams of a request, test design, the test pyramid and CI | [docs/MIND-MAP.md](docs/MIND-MAP.md) |
+| Learn API testing from zero: HTTP, JSON, your first test line by line, a 4-week plan | [docs/start-here.md](docs/start-here.md) |
+| Look up syntax fast (requests, assertions, GPath, TestNG, Cucumber, Maven commands) | [docs/cheatsheet.md](docs/cheatsheet.md) |
+| See the whole subject as a mind map, plus flow diagrams of a request, test design, the test pyramid and CI | [docs/mind-map.md](docs/mind-map.md) |
 | Study everything in one book (Word or PDF): OOP, Rest Assured, strategy, 30 scenarios, 18 hard problems, 120 interview answers | [docs/complete-guide](docs/complete-guide/README.md) |
 | Prepare for senior and lead interviews: strategy, design rounds, STAR stories, performance, security, AI testing, coding round | [docs/senior-guide](docs/senior-guide/README.md) |
 
-Then follow [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) module by module.
+Then follow [docs/learning-roadmap.md](docs/learning-roadmap.md) module by module.
 
 ## Learning objectives
 
@@ -66,8 +66,8 @@ By working through the modules you will be able to:
 ```mermaid
 flowchart LR
     subgraph Tests
-        T[TestNG classes<br/>*Test + Trigger]
-        C[Cucumber features<br/>RunCucumberTest]
+        T[TestNG classes<br/>*Test]
+        C[Cucumber features<br/>CucumberRunner]
     end
     T -->|Rest Assured| F[LearningApiFixture<br/>in-process HTTP API]
     C -->|Rest Assured| F
@@ -83,36 +83,36 @@ flowchart LR
 ## Folder structure
 
 ```text
-src/main/java/com/logesh/payments/
+src/main/java/io/github/logeshlodi/apiframework/payments/
                         Module 12 The service under test: API, domain, service rules, Kafka events
-src/test/java/Org/Testing/
-  TestTrigger/          Module 1  Original ordered CRUD flow (TC2 -> TC1 -> TC4 -> TC3)
-  TestCases/            Module 1  TC1-TC4 step-by-step test cases
-  TestSteps/            Module 1  HttpMethods: one method per HTTP verb
-  TestResponseValidation/, TestUtilities/   Assertions, JSON parsing, Env.properties loading
-  Basics/               Module 2  GET, PATCH, HEAD, OPTIONS, extracting a Response
-  Payloads/             Module 3  POJOs, Builder, seven payload styles, form params
-  Assertions/           Module 4  Hamcrest, GPath queries, JsonPath on files, SoftAssert
-  Advanced/             Module 5  Specs, filters, XML, auth, cookies, upload, schema, records;
+src/test/java/io/github/logeshlodi/apiframework/
+  crudflow/             Module 1  Original ordered CRUD flow: CrudFlowTest (TC2 -> TC1 -> TC4 -> TC3)
+  crudflow/testcases/   Module 1  Create/Read/Update/DeleteFriendTestCase (TC2, TC1, TC4, TC3 in the course)
+  crudflow/http/        Module 1  HttpMethodsClient: one method per HTTP verb
+  crudflow/validation/, crudflow/utils/   Assertions, JSON parsing, env.properties loading
+  basics/               Module 2  GET, PATCH, HEAD, OPTIONS, extracting a Response
+  payloads/             Module 3  POJOs, Builder, seven payload styles, form params
+  assertions/           Module 4  Hamcrest, GPath queries, JsonPath on files, SoftAssert
+  advanced/             Module 5  Specs, filters, XML, auth, cookies, upload, schema, records;
                                   OAuthAndProfilesTest, ExternalDataApiTest (second approaches)
-  Auth/                 Module 5  OAuth 2.0 client credentials
-  DataDriven/           Module 6  JSON / CSV / Excel data providers
-  Mocking/              Module 7  WireMock stubs, faults, latency, retry
-  Live/                 Module 8  Real public APIs (group "live") and PublicApis, the list of live targets
-  **/*LiveTest.java     Live twin of each lesson, next to it, against a public practice API (docs/LIVE-API-EXAMPLES.md)
-  Cucumber/             Module 9  Steps sharing a ScenarioContext (dependency injection) + JUnit Platform suite
-  Framework/            Module 10 Config Singleton, auth Strategy/Factory, API clients, fluent builder, base test, listener
-  DesignPatterns/       Module 10 Runnable tests for each pattern
-  Filters/, Resilience/, HttpConfig/, Security/, Files/, Protocols/, Contract/
-                        Module 11 Rest Assured in depth (see docs/REST-ASSURED-IN-DEPTH.md)
-  Service/              Module 12 MockMvc, real server + DB, Kafka, Testcontainers Postgres
-  Service/contract/     Module 12 Pact consumer and provider contracts
-  Reporting/            Module 13 Allure labels, steps and attachments
-  Parallel/             Module 13 ThreadLocal state, parallel invocations and data rows
-  Quality/              Module 13 ArchUnit architecture rules
-  Generated/            Module 13 Negative tests generated from the OpenAPI spec
-  Models/               Java records used across modules
-  Support/              LearningApiFixture, RetryAnalyzer, EnvironmentConfig
+  auth/                 Module 5  OAuth 2.0 client credentials
+  datadriven/           Module 6  JSON / CSV / Excel data providers
+  mocking/              Module 7  WireMock stubs, faults, latency, retry
+  live/                 Module 8  Real public APIs (group "live") and PublicApis, the list of live targets
+  **/*LiveTest.java     Live twin of each lesson, next to it, against a public practice API (docs/live-api-examples.md)
+  cucumber/             Module 9  Steps sharing a ScenarioContext (dependency injection) + CucumberRunner (JUnit Platform suite)
+  framework/            Module 10 Config Singleton, auth Strategy/Factory, API clients, fluent builder, base test, listener
+  designpatterns/       Module 10 Runnable tests for each pattern
+  filters/, resilience/, httpconfig/, security/, files/, protocols/, contract/
+                        Module 11 Rest Assured in depth (see docs/rest-assured-in-depth.md)
+  service/              Module 12 MockMvc, real server + DB, Kafka, Testcontainers Postgres
+  service/contract/     Module 12 Pact consumer and provider contracts
+  reporting/            Module 13 Allure labels, steps and attachments
+  parallel/             Module 13 ThreadLocal state, parallel invocations and data rows
+  quality/              Module 13 ArchUnit architecture rules
+  generated/            Module 13 Negative tests generated from the OpenAPI spec
+  models/               Java records used across modules
+  support/              LearningApiFixture, RetryAnalyzer, EnvironmentConfig
 src/test/resources/
   config/               local, dev, qa, stage settings (no secrets)
   environments/         local, qa profiles for EnvironmentConfig (no secrets)
@@ -124,7 +124,8 @@ src/test/resources/
   data/                 users.csv, users.json for ExternalDataApiTest
   payloads/             External JSON request body
 config/                 Checkstyle, SpotBugs and Dependency-Check settings
-Reference/              Original course data files (json-server databases)
+suites/                 all-modules.xml, the TestNG suite for running every module from the IDE
+reference/              Original course data files (json-server databases)
 docs/                   Learning roadmap, guides, complete guide (Word and PDF), interview prep, setup, modernization report
 ```
 
@@ -138,8 +139,8 @@ docs/                   Learning roadmap, guides, complete guide (Word and PDF),
 ## Quick start
 
 ```bash
-git clone https://github.com/logeshlodi/RestAssuredFramework_Project.git
-cd RestAssuredFramework_Project
+git clone https://github.com/logeshlodi/project-rest-assured-api-framework.git
+cd project-rest-assured-api-framework
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
@@ -152,34 +153,34 @@ Expected result: `Tests run: 178, Failures: 0, Errors: 0, Skipped: 1` (the skip 
 | Everything except live tests | `./mvnw verify` |
 | One class | `./mvnw test -Dtest=DataDrivenTest` |
 | One method | `./mvnw test -Dtest=HttpVerbsTest#patchIsAPartialUpdate` |
-| The original CRUD flow | `./mvnw test -Dtest=Trigger` |
-| Cucumber only | `./mvnw test -Dtest=RunCucumberTest` |
-| Cucumber by tag | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@smoke"` |
+| The original CRUD flow | `./mvnw test -Dtest=CrudFlowTest` |
+| Cucumber only | `./mvnw test -Dtest=CucumberRunner` |
+| Cucumber by tag | `./mvnw test -Dtest=CucumberRunner -Dcucumber.filter.tags="@smoke"` |
 | Live public APIs only (every `*LiveTest` twin and `@live` feature) | `./mvnw verify -Plive` |
-| Payments service tests | `./mvnw test -Dtest='Org/Testing/Service/**/*'` |
+| Payments service tests | `./mvnw test -Dtest='io/github/logeshlodi/apiframework/service/**/*'` |
 | PostgreSQL in Docker (Testcontainers) | `./mvnw verify -Pcontainers` |
 | Whole suite in parallel (4 threads) | `./mvnw verify -Pparallel` |
 | Allure HTML report | `./mvnw verify allure:report` (or `allure:serve`) |
 | OWASP dependency scan | `./mvnw verify -Psecurity -DskipTests` (set `NVD_API_KEY`) |
-| Framework tests against another environment | `./mvnw test -Dtest='Org/Testing/DesignPatterns/*' -Denv=qa` (needs real URLs and secrets) |
-| From the IDE | Run any `*Test` class or `TestNG.xml` directly |
+| Framework tests against another environment | `./mvnw test -Dtest='io/github/logeshlodi/apiframework/designpatterns/*' -Denv=qa` (needs real URLs and secrets) |
+| From the IDE | Run any `*Test` class or `suites/all-modules.xml` directly |
 
 ### Run the CRUD flow against json-server
 
-The original course ran TC1-TC4 against [json-server](https://github.com/typicode/json-server) on port 3000. That still works:
+The original course ran TC1-TC4 (now `crudflow/testcases/*FriendTestCase`) against [json-server](https://github.com/typicode/json-server) on port 3000. That still works:
 
 ```bash
-cp Reference/data_Base.json db.json
+cp reference/data-base.json db.json
 npx json-server@0.17.4 --port 3000 db.json
 # in a second terminal
-./mvnw test -Dtest=Trigger -Dapi.base.url=http://localhost:3000
+./mvnw test -Dtest=CrudFlowTest -Dapi.base.url=http://localhost:3000
 ```
 
 The flow creates friend 999, reads, updates and deletes it, so `db.json` ends as it started.
 
 ## Configuration
 
-The base URL for the CRUD flow is resolved in this order: `-Dapi.base.url`, then the `API_BASE_URL` environment variable, then `Env.properties`. Without either override the tests start their own local API. Secrets are never read from files in Git: the OAuth and Restful-Booker examples read `LEARNING_CLIENT_SECRET`, `RESTFUL_BOOKER_USERNAME` and `RESTFUL_BOOKER_PASSWORD` from the environment and fall back to the public demo values.
+The base URL for the CRUD flow is resolved in this order: `-Dapi.base.url`, then the `API_BASE_URL` environment variable, then `env.properties`. Without either override the tests start their own local API. Secrets are never read from files in Git: the OAuth and Restful-Booker examples read `LEARNING_CLIENT_SECRET`, `RESTFUL_BOOKER_USERNAME` and `RESTFUL_BOOKER_PASSWORD` from the environment and fall back to the public demo values.
 
 ## Reports
 
@@ -197,22 +198,22 @@ CI uploads them as artifacts on every run, for both Linux and Windows.
 
 | # | Module | Start here |
 | --- | --- | --- |
-| 1 | CRUD flow, POJOs, properties | `TestTrigger/Trigger.java` |
-| 2 | HTTP methods and responses | `Basics/HttpVerbsTest.java` |
-| 3 | Request bodies | `Payloads/PayloadStylesTest.java` |
-| 4 | Assertions and JSON path | `Assertions/AssertionStylesTest.java` |
-| 5 | Specs, auth, cookies, upload, XML, schema, profiles, API versioning | `Advanced/AdvancedApiTest.java`, `Auth/`, `Advanced/OAuthAndProfilesTest.java` |
-| 6 | Data-driven testing | `DataDriven/DataDrivenTest.java`, `Advanced/ExternalDataApiTest.java` |
-| 7 | Mocking and retries | `Mocking/WireMockStubbingTest.java` |
-| 8 | Real public APIs | `Live/PublicApiLiveTest.java`, then any `*LiveTest` twin, [docs/LIVE-API-EXAMPLES.md](docs/LIVE-API-EXAMPLES.md) |
+| 1 | CRUD flow, POJOs, properties | `crudflow/CrudFlowTest.java` |
+| 2 | HTTP methods and responses | `basics/HttpVerbsTest.java` |
+| 3 | Request bodies | `payloads/PayloadStylesTest.java` |
+| 4 | Assertions and JSON path | `assertions/AssertionStylesTest.java` |
+| 5 | Specs, auth, cookies, upload, XML, schema, profiles, API versioning | `advanced/AdvancedApiTest.java`, `auth/`, `advanced/OAuthAndProfilesTest.java` |
+| 6 | Data-driven testing | `datadriven/DataDrivenTest.java`, `advanced/ExternalDataApiTest.java` |
+| 7 | Mocking and retries | `mocking/WireMockStubbingTest.java` |
+| 8 | Real public APIs | `live/PublicApiLiveTest.java`, then any `*LiveTest` twin, [docs/live-api-examples.md](docs/live-api-examples.md) |
 | 9 | BDD with Cucumber | `src/test/resources/features/` |
-| 10 | Framework design patterns | `DesignPatterns/ApiClientPatternTest.java`, [docs/DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) |
-| 11 | Rest Assured in depth | [docs/REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) |
-| 12 | Testing a real service | `Service/PaymentsMockMvcTest.java`, [docs/TESTING-A-REAL-SERVICE.md](docs/TESTING-A-REAL-SERVICE.md) |
-| 13 | Quality, reporting and parallel runs | `Generated/GeneratedNegativeTest.java`, [docs/QUALITY-AND-REPORTING.md](docs/QUALITY-AND-REPORTING.md) |
+| 10 | Framework design patterns | `designpatterns/ApiClientPatternTest.java`, [docs/design-patterns.md](docs/design-patterns.md) |
+| 11 | Rest Assured in depth | [docs/rest-assured-in-depth.md](docs/rest-assured-in-depth.md) |
+| 12 | Testing a real service | `service/PaymentsMockMvcTest.java`, [docs/testing-a-real-service.md](docs/testing-a-real-service.md) |
+| 13 | Quality, reporting and parallel runs | `generated/GeneratedNegativeTest.java`, [docs/quality-and-reporting.md](docs/quality-and-reporting.md) |
 | 14 | CI/CD and reporting | `.github/workflows/` |
 
-Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md). Explanations and code patterns are in [docs/REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md).
+Exercises and "done when" checks for each module are in [docs/learning-roadmap.md](docs/learning-roadmap.md). Explanations and code patterns are in [docs/rest-assured-learning-guide.md](docs/rest-assured-learning-guide.md).
 
 ## Documentation map
 
@@ -220,23 +221,23 @@ Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.m
 | --- | --- |
 | [Complete guide (Word and PDF)](docs/complete-guide/README.md) | Every topic in one 57-page book, with scenarios, hard problems, interview answers and exercises |
 | [Senior SDET interview guide (Word and PDF)](docs/senior-guide/README.md) | Book 2: lead rounds, design questions, stories, performance, security, AI testing, coding round |
-| [START-HERE.md](docs/START-HERE.md) | Absolute beginner: concepts, setup, first test, learning plan, glossary |
-| [CHEATSHEET.md](docs/CHEATSHEET.md) | All the syntax on one page |
-| [MIND-MAP.md](docs/MIND-MAP.md) | Mind map and flow diagrams |
-| [LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | 15 modules, each with an exercise and a "done when" check |
-| [REST-ASSURED-LEARNING-GUIDE.md](docs/REST-ASSURED-LEARNING-GUIDE.md) | Modules 1 to 8 explained |
-| [DESIGN-PATTERNS.md](docs/DESIGN-PATTERNS.md) | Module 10: framework design patterns |
-| [REST-ASSURED-IN-DEPTH.md](docs/REST-ASSURED-IN-DEPTH.md) | Module 11: filters, async, idempotency, JWT, GraphQL, SOAP, OpenAPI |
-| [TESTING-A-REAL-SERVICE.md](docs/TESTING-A-REAL-SERVICE.md) | Module 12: Spring Boot service, database, Kafka, Testcontainers, Pact |
-| [QUALITY-AND-REPORTING.md](docs/QUALITY-AND-REPORTING.md) | Module 13: Allure, parallel runs, quality gates, OWASP, generated tests, AI |
-| [INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) | Questions and answers for every module |
-| [SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | IDE set-up, CI, fixes for common errors |
-| [MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) | What changed from the 2022 original and why |
-| [LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md) | More ways: OAuth, environment profiles, API versioning and data-driven tests written a second way |
+| [start-here.md](docs/start-here.md) | Absolute beginner: concepts, setup, first test, learning plan, glossary |
+| [cheatsheet.md](docs/cheatsheet.md) | All the syntax on one page |
+| [mind-map.md](docs/mind-map.md) | Mind map and flow diagrams |
+| [learning-roadmap.md](docs/learning-roadmap.md) | 15 modules, each with an exercise and a "done when" check |
+| [rest-assured-learning-guide.md](docs/rest-assured-learning-guide.md) | Modules 1 to 8 explained |
+| [design-patterns.md](docs/design-patterns.md) | Module 10: framework design patterns |
+| [rest-assured-in-depth.md](docs/rest-assured-in-depth.md) | Module 11: filters, async, idempotency, JWT, GraphQL, SOAP, OpenAPI |
+| [testing-a-real-service.md](docs/testing-a-real-service.md) | Module 12: Spring Boot service, database, Kafka, Testcontainers, Pact |
+| [quality-and-reporting.md](docs/quality-and-reporting.md) | Module 13: Allure, parallel runs, quality gates, OWASP, generated tests, AI |
+| [interview-prep.md](docs/interview-prep.md) | Questions and answers for every module |
+| [setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md) | IDE set-up, CI, fixes for common errors |
+| [modernization-report.md](docs/modernization-report.md) | What changed from the 2022 original and why |
+| [laptop-files.md](docs/laptop-files.md) | More ways: OAuth, environment profiles, API versioning and data-driven tests written a second way |
 
 ## Interview preparation
 
-[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions with short answers for every module, plus enterprise scenarios, common mistakes and links to official documentation.
+[docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions with short answers for every module, plus enterprise scenarios, common mistakes and links to official documentation.
 
 ## Troubleshooting
 
@@ -247,7 +248,7 @@ Exercises and "done when" checks for each module are in [docs/LEARNING-ROADMAP.m
 | Live tests fail | Public demo APIs can be down or rate-limited; the default build never depends on them. |
 | Corporate proxy blocks Maven Central | Configure `~/.m2/settings.xml` with your proxy or internal mirror. |
 
-More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ## Best practices this project follows
 
@@ -259,7 +260,7 @@ More, including IntelliJ, Eclipse, VS Code and Docker setup, in [docs/SETUP-AND-
 
 ## Future enhancements
 
-See "Future improvements" in [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): publishing the Allure report to GitHub Pages, a Pact Broker with `can-i-deploy`, performance tests with Gatling, and mutation testing with PIT.
+See "Future improvements" in [docs/modernization-report.md](docs/modernization-report.md): publishing the Allure report to GitHub Pages, a Pact Broker with `can-i-deploy`, performance tests with Gatling, and mutation testing with PIT.
 
 ## Contributing, security and licence
 

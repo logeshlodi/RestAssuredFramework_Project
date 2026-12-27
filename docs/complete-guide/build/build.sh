@@ -17,6 +17,6 @@ pandoc "$work/all.md" -o "$work/guide.docx" \
 
 # LibreOffice fills in the contents page and exports both files.
 python3 "$here/updtoc.py" "$work/guide.docx" \
-  "$out/RestAssured-Complete-Learning-Guide.docx" \
-  "$out/RestAssured-Complete-Learning-Guide.pdf"
-echo "Built $out/RestAssured-Complete-Learning-Guide.docx and .pdf"
+  "$out/rest-assured-complete-learning-guide.docx" \
+  "$out/rest-assured-complete-learning-guide.pdf"
+echo "Built $out/rest-assured-complete-learning-guide.docx and .pdf"

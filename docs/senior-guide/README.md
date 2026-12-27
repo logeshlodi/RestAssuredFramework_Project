@@ -5,8 +5,8 @@ Book 1, the [complete learning guide](../complete-guide/README.md), teaches the 
 
 | Format | File |
 | --- | --- |
-| Word | [Senior-SDET-Interview-Guide.docx](Senior-SDET-Interview-Guide.docx) |
-| PDF (37 pages) | [Senior-SDET-Interview-Guide.pdf](Senior-SDET-Interview-Guide.pdf) |
+| Word | [senior-sdet-interview-guide.docx](senior-sdet-interview-guide.docx) |
+| PDF (37 pages) | [senior-sdet-interview-guide.pdf](senior-sdet-interview-guide.pdf) |
 
 ## What is inside
 

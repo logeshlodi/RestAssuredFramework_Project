@@ -36,7 +36,7 @@ Some companies run a "system design" round for SDETs. You get 30 to 45 minutes a
   +-------------------+
 ```
 
-**Deep dive:** the shared library holds what every team needs (the repo's `Framework` package: `ConfigManager`, `AuthStrategy`, `SpecFactory`, `BaseApiClient`, `CorrelationIdFilter`, `TestContext`). Each team writes its own API clients and tests in its own repository. The library has semantic versions, a changelog and its own tests, so a change cannot silently break 40 suites.
+**Deep dive:** the shared library holds what every team needs (the repo's `framework` package: `ConfigManager`, `AuthStrategy`, `SpecFactory`, `BaseApiClient`, `CorrelationIdFilter`, `TestContext`). Each team writes its own API clients and tests in its own repository. The library has semantic versions, a changelog and its own tests, so a change cannot silently break 40 suites.
 
 **Trade-offs:** a shared library needs an owner (a small platform team or a rotating role). Without one it rots. Teams that pin old versions miss fixes, so check versions on the dashboard.
 
@@ -59,7 +59,7 @@ Some companies run a "system design" round for SDETs. You get 30 to 45 minutes a
 
 **Design**
 
-- Consumers write Pact tests that record what they expect (the repo's `Service/contract/CheckoutPaymentsConsumerPactTest`).
+- Consumers write Pact tests that record what they expect (the repo's `service/contract/CheckoutPaymentsConsumerPactTest`).
 - Pacts are published to a Pact Broker with the consumer's version and branch.
 - Providers verify all pacts from consumers in their pipeline (`PaymentsProviderPactTest`).
 - Before deploying, each service asks the broker "can I deploy this version to production?" (`can-i-deploy`). The answer blocks or allows the deploy.
@@ -83,7 +83,7 @@ Some companies run a "system design" round for SDETs. You get 30 to 45 minutes a
 
 **Design**
 
-- Pull request level: Testcontainers spin up the database and message broker per build (the repo's `Service/PaymentsPostgresIT`, `PaymentEventsKafkaIT`); neighbours are WireMock stubs.
+- Pull request level: Testcontainers spin up the database and message broker per build (the repo's `service/PaymentsPostgresIT`, `PaymentEventsKafkaIT`); neighbours are WireMock stubs.
 - Merge level: an ephemeral environment per branch (a Kubernetes namespace) for integration tests, destroyed after.
 - Staging: one long-lived, production-like environment for end-to-end and performance tests.
 - Production: smoke tests after deploy, synthetic monitors.

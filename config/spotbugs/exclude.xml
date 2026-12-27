@@ -7,18 +7,18 @@
     <!-- Spring injects shared, thread-safe beans (KafkaTemplate, JsonMapper) through the
          constructor; keeping a reference to them is the point of dependency injection. -->
     <Match>
-        <Package name="~com\.logesh\.payments(\..*)?"/>
+        <Package name="~io\.github\.logeshlodi\.apiframework\.payments(\..*)?"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
-    <!-- Module 1 keeps the original 2022 course flow on purpose: TC2 stores the created id in
-         a static field for TC1, TC3 and TC4, and HttpMethods holds the loaded properties.
+    <!-- Module 1 keeps the original 2022 course flow on purpose: CreateFriendTestCase (TC2) stores the created id in
+         a static field for the read, update and delete test cases (TC1, TC4, TC3), and HttpMethodsClient holds the loaded properties.
          The newer modules show the safer ways (ScenarioContext, ThreadLocal TestContext). -->
     <Match>
-        <Class name="Org.Testing.TestCases.TC2"/>
+        <Class name="io.github.logeshlodi.apiframework.crudflow.testcases.CreateFriendTestCase"/>
         <Bug pattern="ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"/>
     </Match>
     <Match>
-        <Class name="Org.Testing.TestSteps.HttpMethods"/>
+        <Class name="io.github.logeshlodi.apiframework.crudflow.http.HttpMethodsClient"/>
         <Bug pattern="EI_EXPOSE_REP2"/>
     </Match>
 </FindBugsFilter>

@@ -25,7 +25,7 @@ Also try sequential ids (`id + 1`) and ids from another tenant. Prefer 404 so at
 
 Weak login, tokens that never expire, tokens accepted after logout, no lockout.
 
-**Tests:** request without a token (expect 401), with a garbage token, with an expired token, with a token signed by a different key, with a tampered payload. The repo checks several of these: `Auth/OAuth2ClientCredentialsTest.rejectsMissingToken` and `rejectsWrongClientSecret`, and `Security/JwtTokenTest.tamperedTokenIsDetected`.
+**Tests:** request without a token (expect 401), with a garbage token, with an expired token, with a token signed by a different key, with a tampered payload. The repo checks several of these: `auth/OAuth2ClientCredentialsTest.rejectsMissingToken` and `rejectsWrongClientSecret`, and `security/JwtTokenTest.tamperedTokenIsDetected`.
 
 ### API3: Broken object property level authorisation
 
@@ -40,7 +40,7 @@ The API returns fields the user should not see (excessive data exposure), or acc
 
 No limits on request size, page size, rate or expensive operations.
 
-**Tests:** `?size=100000` should be capped; a 50 MB body should get 413; many fast requests should get 429 with `Retry-After` (the repo's `Resilience/RetryAfterHandler` shows the client side); deeply nested GraphQL queries should be limited.
+**Tests:** `?size=100000` should be capped; a 50 MB body should get 413; many fast requests should get 429 with `Retry-After` (the repo's `resilience/RetryAfterHandler` shows the client side); deeply nested GraphQL queries should be limited.
 
 ### API5: Broken function level authorisation
 
@@ -94,14 +94,14 @@ Old API versions or undocumented endpoints still running without the newer prote
 
 Your service trusts data from third-party APIs too much.
 
-**Tests:** stub the third party with WireMock to return malformed JSON, huge payloads, slow responses, redirects and injection strings, and check your service validates, times out and fails safely (`Mocking/WireMockStubbingTest` shows the stubbing technique).
+**Tests:** stub the third party with WireMock to return malformed JSON, huge payloads, slow responses, redirects and injection strings, and check your service validates, times out and fails safely (`mocking/WireMockStubbingTest` shows the stubbing technique).
 
 ## More checks for every API
 
 - **Input validation:** SQL and NoSQL injection strings (`' OR 1=1 --`, `{"$ne": null}`), script tags, very long strings, unicode, nulls. Expect 400, never 500 and never a changed result.
 - **Transport:** HTTPS only; HTTP redirects or is refused; old TLS versions refused.
-- **Tokens:** short expiry; refresh works; logout or revoke invalidates; tokens never appear in URLs or logs. `Filters/CustomFiltersTest` shows how to mask the `Authorization` header in Rest Assured logs with `blacklistHeader`.
-- **JWT specifics:** reject `alg: none`; reject a token signed with a different key; check `exp`, `iss` and `aud` (`Security/JwtTokenTest` decodes and checks claims).
+- **Tokens:** short expiry; refresh works; logout or revoke invalidates; tokens never appear in URLs or logs. `filters/CustomFiltersTest` shows how to mask the `Authorization` header in Rest Assured logs with `blacklistHeader`.
+- **JWT specifics:** reject `alg: none`; reject a token signed with a different key; check `exp`, `iss` and `aud` (`security/JwtTokenTest` decodes and checks claims).
 - **Rate limits:** 429 with `Retry-After` after the agreed number of requests.
 - **Error messages:** the same message for "user not found" and "wrong password", so attackers cannot discover accounts.
 - **Logs:** no passwords, tokens or full personal data in application or test logs.

@@ -1,6 +1,6 @@
 # Part 7. Testing a real service
 
-The repo contains a small Spring Boot 4 card payments service (`src/main/java/com/logesh/payments`) and tests it six ways, from fastest to most realistic.
+The repo contains a small Spring Boot 4 card payments service (`src/main/java/io/github/logeshlodi/apiframework/payments`) and tests it six ways, from fastest to most realistic.
 
 ## The service
 
@@ -18,12 +18,12 @@ Layers: `api` (controller, request and response records, exception handler) call
 
 | Test | Starts | Proves |
 | --- | --- | --- |
-| `Service/PaymentsMockMvcTest` | Spring context, no HTTP server (RestAssuredMockMvc) | Controller rules: validation, headers, status codes, problem documents |
-| `Service/PaymentsApiIT` | Real server on a random port, H2 | The full HTTP stack, and that the database row is right (`JdbcTemplate`) |
-| `Service/PaymentEventsKafkaIT` | Server plus in-JVM Kafka (`@EmbeddedKafka`) | The event is published, keyed by payment id, with the right payload |
-| `Service/PaymentsPostgresIT` | Server plus PostgreSQL 17 in Docker (Testcontainers) | It works on the real database engine; the unique constraint is enforced by Postgres |
-| `Service/contract/CheckoutPaymentsConsumerPactTest` | Pact mock provider | What the checkout app needs |
-| `Service/contract/PaymentsProviderPactTest` | Real server | The service still gives the checkout app what it needs |
+| `service/PaymentsMockMvcTest` | Spring context, no HTTP server (RestAssuredMockMvc) | Controller rules: validation, headers, status codes, problem documents |
+| `service/PaymentsApiIT` | Real server on a random port, H2 | The full HTTP stack, and that the database row is right (`JdbcTemplate`) |
+| `service/PaymentEventsKafkaIT` | Server plus in-JVM Kafka (`@EmbeddedKafka`) | The event is published, keyed by payment id, with the right payload |
+| `service/PaymentsPostgresIT` | Server plus PostgreSQL 17 in Docker (Testcontainers) | It works on the real database engine; the unique constraint is enforced by Postgres |
+| `service/contract/CheckoutPaymentsConsumerPactTest` | Pact mock provider | What the checkout app needs |
+| `service/contract/PaymentsProviderPactTest` | Real server | The service still gives the checkout app what it needs |
 
 ### RestAssuredMockMvc
 
@@ -71,7 +71,7 @@ The consumer test describes the request and the fields it reads with matchers (`
 
 ## Generated negative tests
 
-`Generated/NegativeCaseGenerator` reads `CreatePayment` from `openapi/payments-api.yaml`, starts from the schema's valid `example`, and breaks one rule per case: each required field missing and null, wrong JSON type for each field, below `minimum`, shorter than `minLength`, each `pattern` broken, an unknown field when `additionalProperties: false`. That is 17 cases, each expected to get 400.
+`generated/NegativeCaseGenerator` reads `CreatePayment` from `openapi/payments-api.yaml`, starts from the schema's valid `example`, and breaks one rule per case: each required field missing and null, wrong JSON type for each field, below `minimum`, shorter than `minLength`, each `pattern` broken, an unknown field when `additionalProperties: false`. That is 17 cases, each expected to get 400.
 
 The first run found real bugs:
 

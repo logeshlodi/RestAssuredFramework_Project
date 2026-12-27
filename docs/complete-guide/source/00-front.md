@@ -11,7 +11,7 @@ This guide teaches API test automation in Java from the first idea to enterprise
 
 1. **The idea** in plain words.
 2. **Why it matters** on a real project.
-3. **The example from the repository**, with the file to open (paths start at `src/test/java/Org/Testing/` unless shown otherwise).
+3. **The example from the repository**, with the file to open (paths start at `src/test/java/io/github/logeshlodi/apiframework/` unless shown otherwise).
 4. **Interview angle**: what you will be asked and how to answer.
 
 Run the repository while you read. Clone it, run `./mvnw verify` (Windows: `mvnw.cmd verify`) and expect about `Tests run: 169, Failures: 0`. Open the class named in each section, run it on its own (`./mvnw test -Dtest=ClassName`), then break one assertion on purpose and read the failure. That habit teaches more than any page.
