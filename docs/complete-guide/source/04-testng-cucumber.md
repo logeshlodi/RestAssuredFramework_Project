@@ -2,7 +2,7 @@
 
 ## How tests run in this repo
 
-Maven Surefire 3.7 runs everything on the **JUnit Platform**: TestNG through `testng-engine`, Cucumber through `cucumber-junit-platform-engine`, and JUnit 5 (Pact tests) natively. One command, one report folder. `TestNG.xml` is kept for running suites from the IDE.
+Maven Surefire 3.7 runs everything on the **JUnit Platform**: TestNG through `testng-engine`, Cucumber through `cucumber-junit-platform-engine`, and JUnit 5 (Pact tests) natively. One command, one report folder. `suites/all-modules.xml` is kept for running suites from the IDE.
 
 ## TestNG annotations and their order
 
@@ -16,7 +16,7 @@ Maven Surefire 3.7 runs everything on the **JUnit Platform**: TestNG through `te
 | `@BeforeClass` / `@AfterClass(alwaysRun = true)` | Start and stop `LearningApiFixture` or WireMock once per class |
 | `@BeforeMethod` / `@AfterMethod(alwaysRun = true)` | Per-test clean-up, `TestContext.clear()` in `ParallelSafetyTest` |
 | `@Test(description = "...")` | Every test; the description reads like a requirement |
-| `@Test(dependsOnMethods = ...)` | The original CRUD order in `TestTrigger/Trigger` |
+| `@Test(dependsOnMethods = ...)` | The original CRUD order in `crudflow/CrudFlowTest` |
 | `@Test(groups = "live")` | Opt-in internet tests, excluded by default |
 | `@Test(retryAnalyzer = RetryAnalyzer.class)` | One known-flaky call in `WireMockStubbingTest` |
 | `@Test(threadPoolSize = 4, invocationCount = 12)` | Concurrency check in `ParallelSafetyTest` |
@@ -24,7 +24,7 @@ Maven Surefire 3.7 runs everything on the **JUnit Platform**: TestNG through `te
 
 `alwaysRun = true` on teardown matters: without it, a failed set-up skips the teardown and leaves servers or data behind.
 
-## Data-driven testing (`DataDriven/DataDrivenTest.java`)
+## Data-driven testing (`datadriven/DataDrivenTest.java`)
 
 ```java
 @DataProvider(name = "usersFromCsv", parallel = true)
@@ -48,11 +48,11 @@ The same test runs from JSON, CSV and Excel (Apache POI). Each row appears as it
 
 ## Listeners
 
-`ITestListener` (`Framework/listeners/ApiTestListener`) is the **Observer** pattern: TestNG notifies it of every test event. Use listeners for logging, screenshots in UI suites, pushing results to a dashboard, or tagging failures. Other hooks: `ISuiteListener`, `IInvokedMethodListener`, `IRetryAnalyzer`, `IAnnotationTransformer` (e.g. apply a retry analyzer to every test).
+`ITestListener` (`framework/listeners/ApiTestListener`) is the **Observer** pattern: TestNG notifies it of every test event. Use listeners for logging, screenshots in UI suites, pushing results to a dashboard, or tagging failures. Other hooks: `ISuiteListener`, `IInvokedMethodListener`, `IRetryAnalyzer`, `IAnnotationTransformer` (e.g. apply a retry analyzer to every test).
 
 ## Retry: when and when not
 
-`Support/RetryAnalyzer` retries a test at most twice and logs why. The first failed attempt shows as **skipped**. Rules:
+`support/RetryAnalyzer` retries a test at most twice and logs why. The first failed attempt shows as **skipped**. Rules:
 
 - Retry only failures you understand to be transient (a 503 from a shared environment).
 - Never retry assertion failures on business logic; that hides real bugs.
@@ -93,11 +93,11 @@ Feature: Users API
 | Concept | In the repo |
 | ------ | ------------ |
 | Feature files | `src/test/resources/features/friends.feature`, `users.feature` |
-| Step definitions split by domain | `Cucumber/FriendsSteps`, `UsersSteps`, `CommonSteps` |
-| Shared state between step classes | `Cucumber/ScenarioContext`, injected by PicoContainer (dependency injection; a new instance per scenario) |
-| Hooks | `Cucumber/LocalApiHooks` (`@BeforeAll` / `@AfterAll` start and stop the local API once for all scenarios) |
-| Runner | `Cucumber/RunCucumberTest` (`@Suite`, `@SelectPackages("features")`) |
-| Tags | `./mvnw test -Dtest=RunCucumberTest -Dcucumber.filter.tags="@negative"` |
+| Step definitions split by domain | `cucumber/FriendsSteps`, `UsersSteps`, `CommonSteps` |
+| Shared state between step classes | `cucumber/ScenarioContext`, injected by PicoContainer (dependency injection; a new instance per scenario) |
+| Hooks | `cucumber/LocalApiHooks` (`@BeforeAll` / `@AfterAll` start and stop the local API once for all scenarios) |
+| Runner | `cucumber/CucumberRunner` (`@Suite`, `@SelectPackages("features")`) |
+| Tags | `./mvnw test -Dtest=CucumberRunner -Dcucumber.filter.tags="@negative"` |
 | Reports | `target/cucumber-report.html`, `.json`, and Allure |
 
 **When BDD helps:** business people read or write the scenarios, and the feature files become living documentation. **When it is overhead:** only engineers read them; then plain TestNG tests are simpler and faster to change.

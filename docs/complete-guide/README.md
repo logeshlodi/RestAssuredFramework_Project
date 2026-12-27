@@ -5,8 +5,8 @@ Every example comes from this repository. For senior and lead interviews, contin
 
 | Format | File |
 | --- | --- |
-| Word | [RestAssured-Complete-Learning-Guide.docx](RestAssured-Complete-Learning-Guide.docx) |
-| PDF (57 pages) | [RestAssured-Complete-Learning-Guide.pdf](RestAssured-Complete-Learning-Guide.pdf) |
+| Word | [rest-assured-complete-learning-guide.docx](rest-assured-complete-learning-guide.docx) |
+| PDF (57 pages) | [rest-assured-complete-learning-guide.pdf](rest-assured-complete-learning-guide.pdf) |
 
 ## What is inside
 

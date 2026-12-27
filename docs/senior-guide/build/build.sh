@@ -16,6 +16,6 @@ pandoc "$work/all.md" -o "$work/guide.docx" \
   --toc --toc-depth=2 --highlight-style=tango -M toc-title="Contents"
 
 python3 "$shared/updtoc.py" "$work/guide.docx" \
-  "$out/Senior-SDET-Interview-Guide.docx" \
-  "$out/Senior-SDET-Interview-Guide.pdf"
-echo "Built $out/Senior-SDET-Interview-Guide.docx and .pdf"
+  "$out/senior-sdet-interview-guide.docx" \
+  "$out/senior-sdet-interview-guide.pdf"
+echo "Built $out/senior-sdet-interview-guide.docx and .pdf"

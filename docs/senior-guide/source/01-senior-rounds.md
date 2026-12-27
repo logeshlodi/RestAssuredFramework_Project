@@ -25,7 +25,7 @@ A simple frame for any open question is **Context, Options, Decision, Measure (C
 *Days 31 to 60: build the foundation.*
 
 - Agree a test pyramid per service type: unit tests owned by developers, component tests with mocks (WireMock) per service, consumer-driven contract tests (Pact) between services, a thin end-to-end layer for journeys.
-- One shared framework, as a library (like the repo's `Framework` package): config, auth strategies, specs, reporting, test data builders. Teams add their own API clients on top.
+- One shared framework, as a library (like the repo's `framework` package): config, auth strategies, specs, reporting, test data builders. Teams add their own API clients on top.
 - Put tests in the pipeline with clear gates: unit and component on every pull request, contracts before deploy, smoke after deploy, full regression nightly.
 
 *Days 61 to 90: scale and measure.*
@@ -36,7 +36,7 @@ A simple frame for any open question is **Context, Options, Decision, Measure (C
 
 **Measure:** escaped defects per release, change failure rate, mean time to detect, pipeline duration.
 
-**Trade-off to name:** contract tests need developer buy-in and a Pact broker; if that is not possible yet, start with schema validation against the OpenAPI spec (`Contract/OpenApiContractTest`) and move to Pact later.
+**Trade-off to name:** contract tests need developer buy-in and a Pact broker; if that is not possible yet, start with schema validation against the OpenAPI spec (`contract/OpenApiContractTest`) and move to Pact later.
 
 ## What goes in a test strategy document
 
@@ -60,7 +60,7 @@ Interviewers ask "why did you design it that way?" more than "what did you build
 | --- | --- | --- | --- |
 | Language | Java with Rest Assured | Same language as the services; strong typing; large talent pool | More code than a JavaScript tool |
 | Structure | Layers: config, auth, client, spec, test | Tests read like business steps; a URL change touches one class | More classes to learn at first |
-| Auth | Strategy pattern (`Framework/auth`) | New auth types without touching tests | Small indirection |
+| Auth | Strategy pattern (`framework/auth`) | New auth types without touching tests | Small indirection |
 | Data | Builders and Object Mother (`FriendMother`) | Readable, unique data per test | Builders need upkeep when models change |
 | Config | `ConfigManager` with environment files and overrides | One suite, many environments | Must keep secrets out of files |
 | Parallel safety | `ThreadLocal` `TestContext`, ArchUnit rule against static state | Fast runs without random failures | Discipline needed in reviews |
@@ -111,7 +111,7 @@ Also say what you would *not* test and why. That is the part managers remember.
 
 **Mentoring.** Pair on real work, not slides. Review pull requests with questions ("what happens if this runs in parallel?") instead of orders. Give juniors a small part of the framework to own.
 
-**Code review standards for tests.** One clear reason to fail per test; no fixed sleeps; unique data; no shared static state; assertion messages that explain the failure; no secrets; readable names (`rejectsMissingToken`, from `Auth/OAuth2ClientCredentialsTest`).
+**Code review standards for tests.** One clear reason to fail per test; no fixed sleeps; unique data; no shared static state; assertion messages that explain the failure; no secrets; readable names (`rejectsMissingToken`, from `auth/OAuth2ClientCredentialsTest`).
 
 **Disagreement with a developer.** Bring evidence (logs, a failing test, the requirement), agree on the expected behaviour first, then on the fix. If you still disagree, take it to the product owner as a question about behaviour, not about who is right.
 
@@ -134,12 +134,12 @@ Also say what you would *not* test and why. That is the part managers remember.
 11. **How do you measure the value of automation?** Fewer escaped defects, faster releases, shorter feedback time, less manual regression. Not the number of scripts.
 12. **What is a quality gate and which do you use?** An automatic rule that blocks progress: tests pass, no critical vulnerabilities, static analysis clean, contract verified. The repo runs Checkstyle, SpotBugs, ArchUnit and OWASP in `verify`.
 13. **How do you test a feature with unclear requirements?** Write examples with the product owner (given, when, then), test the agreed examples, and explore the edges. Unclear requirements are a risk to raise early.
-14. **How do you onboard a new tester?** A start-here page, a first small task in week one, a buddy, and a review of their first pull requests. The repo's `docs/START-HERE.md` is an example.
+14. **How do you onboard a new tester?** A start-here page, a first small task in week one, a buddy, and a review of their first pull requests. The repo's `docs/start-here.md` is an example.
 15. **How do you deal with a deadline you cannot meet?** Say so early, offer options with risks (reduce scope, add people, move the date), and put it in writing.
 16. **What do you do when production breaks and tests were green?** Join the incident, then add the missing test, find why the gap existed (missing level, missing data, environment difference) and fix the process, without blame.
 17. **How do you balance manual and automated testing?** Automation for regression and checks; people for exploration, usability and new features. A good ratio changes over the life of a feature.
 18. **How do you review a framework someone else built?** Run it, read a failing report, check how a new test is added, look for shared state, hard-coded values and duplication, then propose changes in small steps.
-19. **How do you migrate an old framework?** Strangler approach: new tests in the new structure, move old tests when you touch them, keep both running in CI until the old one is empty. The repo did this with `TestCases/TC1` to `TC4` kept as the original style beside the new framework.
+19. **How do you migrate an old framework?** Strangler approach: new tests in the new structure, move old tests when you touch them, keep both running in CI until the old one is empty. The repo did this with the `crudflow/testcases` classes (TC1-TC4 in the course) kept as the original style beside the new framework.
 20. **How do you report quality to senior management?** One page: a status (green, amber, red), three numbers with trends, top risks and what you are doing about them.
 21. **What is the role of a QA lead in Agile?** Coach and enabler: makes quality the team's job, owns the strategy, removes blockers, keeps the pipeline healthy, and speaks up about risk.
 22. **How do you handle a developer who ignores failing tests?** Make failures impossible to ignore (block the merge), make them easy to read (good reports), and fix flaky tests so a red build means something.

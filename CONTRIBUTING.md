@@ -11,9 +11,9 @@ This is a personal learning repository, but issues and pull requests are welcome
 ## Adding a learning example
 
 - Put it in the package for its module (see the folder structure in the README), in a class ending with `Test`.
-- Use `LearningApiFixture` or WireMock so it runs offline. If it must call a real public API, put it in `Live/` with `groups = "live"`.
+- Use `LearningApiFixture` or WireMock so it runs offline. If it must call a real public API, put it in `live/` with `groups = "live"`.
 - Add a one-line `description` to each `@Test` and a short Javadoc explaining *why* the technique is used.
-- Mention the new topic in `docs/REST-ASSURED-LEARNING-GUIDE.md` and, if useful, add questions to `docs/INTERVIEW-PREP.md`.
+- Mention the new topic in `docs/rest-assured-learning-guide.md` and, if useful, add questions to `docs/interview-prep.md`.
 
 ## Style
 

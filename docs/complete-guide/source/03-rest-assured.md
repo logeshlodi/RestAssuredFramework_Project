@@ -23,7 +23,7 @@ given().baseUri(api.baseUrl()).accept(ContentType.JSON)   // GIVEN: build the re
         .body("firstName", equalTo("Arshbir"));
 ```
 
-This reads like a BDD scenario. Every method before `when()` returns a `RequestSpecification`; after `then()` you have a `ValidatableResponse`. **Repo:** `Basics/HttpVerbsTest.getWithGivenWhenThen`.
+This reads like a BDD scenario. Every method before `when()` returns a `RequestSpecification`; after `then()` you have a `ValidatableResponse`. **Repo:** `basics/HttpVerbsTest.getWithGivenWhenThen`.
 
 **Extract instead of assert** when you need values for later steps:
 
@@ -47,11 +47,11 @@ long ms = response.getTime();
 | Form fields | `.formParam("username", "learner")` |
 | Multipart | `.multiPart("file", file, "text/csv")` |
 
-**Repo:** `Advanced/AdvancedApiTest.validatesCookiesAndQueryParameters` reads a cookie from one call and sends it in the next; that is **request chaining**.
+**Repo:** `advanced/AdvancedApiTest.validatesCookiesAndQueryParameters` reads a cookie from one call and sends it in the next; that is **request chaining**.
 
 ## Request bodies: seven ways
 
-`Payloads/PayloadStylesTest.java` posts the same kind of body seven ways:
+`payloads/PayloadStylesTest.java` posts the same kind of body seven ways:
 
 | # | Style | When to use |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Plus form parameters for `application/x-www-form-urlencoded`.
 
 Hamcrest matchers you should know: `equalTo`, `not`, `nullValue`, `notNullValue`, `hasItem(s)`, `hasSize`, `hasKey`, `containsString`, `startsWith`, `greaterThan`, `lessThan`, `closeTo`, `everyItem`, `anyOf`, `allOf`, `containsInAnyOrder`.
 
-### Three assertion styles (`Assertions/AssertionStylesTest.java`)
+### Three assertion styles (`assertions/AssertionStylesTest.java`)
 
 1. **Hamcrest inside `then()`**: fluent, stops at the first failure.
 2. **Extract, then TestNG `Assert`**: when you need logic between steps.
@@ -118,7 +118,7 @@ public static RequestSpecification requestSpec(String baseUrl, AuthStrategy auth
 }
 ```
 
-A `ResponseSpecification` does the same for expectations (`SpecFactory.jsonOk()`). **Repo:** `Framework/spec/SpecFactory.java`.
+A `ResponseSpecification` does the same for expectations (`SpecFactory.jsonOk()`). **Repo:** `framework/spec/SpecFactory.java`.
 
 ## Filters
 
@@ -126,9 +126,9 @@ A filter wraps every request: it can change the request, call `ctx.next(...)` to
 
 | Filter in the repo | What it does |
 | ------ | ------------ |
-| `Framework/filters/CorrelationIdFilter` | Adds `X-Correlation-Id` so one failing call can be traced through every service's logs |
-| `Filters/TokenRefreshFilter` | On a 401, fetches a new token and replays the request once |
-| `AllureRestAssured` (via `Framework/reporting/AllureRestAssuredSetup`) | Attaches each request and response to the Allure report |
+| `framework/filters/CorrelationIdFilter` | Adds `X-Correlation-Id` so one failing call can be traced through every service's logs |
+| `filters/TokenRefreshFilter` | On a 401, fetches a new token and replays the request once |
+| `AllureRestAssured` (via `framework/reporting/AllureRestAssuredSetup`) | Attaches each request and response to the Allure report |
 | `RequestLoggingFilter`, `ResponseLoggingFilter` | Built-in logging |
 
 The token refresh filter shows a subtle point: `ctx.next` can be called only once per chain, so the replay uses `ctx.send(request)` and a `replaying` flag stops an endless loop.
@@ -137,18 +137,18 @@ The token refresh filter shows a subtle point: `ctx.next` can be called only onc
 
 - `.log().ifValidationFails()` prints only when a test fails, so green runs do not leak tokens.
 - `.log().all()` for debugging only.
-- Mask secrets: `LogConfig.logConfig().blacklistHeader("Authorization")` replaces the value with `[ BLACKLISTED ]` (`Filters/CustomFiltersTest`).
+- Mask secrets: `LogConfig.logConfig().blacklistHeader("Authorization")` replaces the value with `[ BLACKLISTED ]` (`filters/CustomFiltersTest`).
 
 ## Authentication
 
 | Scheme | Rest Assured | Repo |
 | --- | --- | --- |
-| Basic | `.auth().preemptive().basic(user, pass)` | `Advanced/`, `Framework/auth/BasicAuth` |
-| Bearer token | `.auth().oauth2(token)` or `Authorization: Bearer ...` header | `Framework/auth/BearerTokenAuth` |
-| API key | `.header("X-API-Key", key)` | `Framework/auth/ApiKeyAuth` |
-| OAuth 2.0 client credentials | POST to the token URL with `grant_type=client_credentials`, cache the token until shortly before `expires_in` | `Auth/OAuth2ClientCredentialsTest`, `Framework/auth/OAuth2ClientCredentialsAuth` |
-| JWT | Decode header and claims (Base64URL), verify the HMAC signature, check `exp` | `Security/Jwt`, `Security/JwtTokenTest` |
-| Session cookie | Read `Set-Cookie`, send `.cookie(...)` | `Advanced/` |
+| Basic | `.auth().preemptive().basic(user, pass)` | `advanced/`, `framework/auth/BasicAuth` |
+| Bearer token | `.auth().oauth2(token)` or `Authorization: Bearer ...` header | `framework/auth/BearerTokenAuth` |
+| API key | `.header("X-API-Key", key)` | `framework/auth/ApiKeyAuth` |
+| OAuth 2.0 client credentials | POST to the token URL with `grant_type=client_credentials`, cache the token until shortly before `expires_in` | `auth/OAuth2ClientCredentialsTest`, `framework/auth/OAuth2ClientCredentialsAuth` |
+| JWT | Decode header and claims (Base64URL), verify the HMAC signature, check `exp` | `security/Jwt`, `security/JwtTokenTest` |
+| Session cookie | Read `Set-Cookie`, send `.cookie(...)` | `advanced/` |
 
 **Preemptive** Basic sends credentials on the first request; non-preemptive waits for a 401 challenge, which costs an extra round trip.
 
@@ -158,19 +158,19 @@ The token refresh filter shows a subtle point: `ctx.next` can be called only onc
 .body(matchesJsonSchemaInClasspath("schemas/user.json"));
 ```
 
-- `Advanced/AdvancedApiTest` validates a JSON Schema.
-- `Protocols/SoapAndXmlTest` validates XML against `xsd/user.xsd`.
-- `Contract/OpenApiContractTest` validates bodies against schemas inside `openapi/learning-api.yaml`, so the API documentation and the tests share one source of truth.
+- `advanced/AdvancedApiTest` validates a JSON Schema.
+- `protocols/SoapAndXmlTest` validates XML against `xsd/user.xsd`.
+- `contract/OpenApiContractTest` validates bodies against schemas inside `openapi/learning-api.yaml`, so the API documentation and the tests share one source of truth.
 
 ## Files
 
-- **Upload:** `.multiPart("file", file)`; a JSON part and a file part together in `Files/FileTransferTest`.
+- **Upload:** `.multiPart("file", file)`; a JSON part and a file part together in `files/FileTransferTest`.
 - **Download:** `extract().asByteArray()`, then check `Content-Type`, the file name in `Content-Disposition`, and a SHA-256 checksum, so you prove the bytes are right, not just that something came back.
 
 ## XML, SOAP and GraphQL
 
 - **SOAP:** POST an XML envelope with `Content-Type: text/xml` and a `SOAPAction` header; read the response with GPath, or with XPath plus declared namespaces when prefixes matter. Faults usually come with HTTP 500 and a `faultcode`/`faultstring`.
-- **GraphQL:** one endpoint, POST `{"query": "...", "variables": {...}}`. Errors often arrive with **HTTP 200** and an `errors` array, so always assert `errors` is absent. **Repo:** `Protocols/GraphQlTest`.
+- **GraphQL:** one endpoint, POST `{"query": "...", "variables": {...}}`. Errors often arrive with **HTTP 200** and an `errors` array, so always assert `errors` is absent. **Repo:** `protocols/GraphQlTest`.
 
 ## Configuration: timeouts and HTTPS
 
@@ -181,10 +181,10 @@ RestAssuredConfig config = RestAssuredConfig.config()
         .readTimeout(Duration.ofMillis(300)));
 ```
 
-- A read timeout shorter than the server delay fails fast instead of hanging the suite (`HttpConfig/TimeoutsAndHttpsTest`).
+- A read timeout shorter than the server delay fails fast instead of hanging the suite (`httpconfig/TimeoutsAndHttpsTest`).
 - HTTPS with a self-signed certificate is rejected by default. `relaxedHTTPSValidation()` trusts any certificate: test environments only, never production. Better: import the corporate CA into a truststore.
 
-## Async, pagination, caching and rate limits (`Resilience/ResiliencePatternsTest`)
+## Async, pagination, caching and rate limits (`resilience/ResiliencePatternsTest`)
 
 | Pattern | How the repo tests it |
 | ------ | ------------ |
@@ -194,7 +194,7 @@ RestAssuredConfig config = RestAssuredConfig.config()
 | Idempotency key | Same `Idempotency-Key` twice: same payment id, `Idempotent-Replayed: true`, no duplicate |
 | 429 rate limit | Read `Retry-After`, wait (capped), retry a limited number of times (`RetryAfterHandler`) |
 
-## Mocking with WireMock (`Mocking/WireMockStubbingTest`)
+## Mocking with WireMock (`mocking/WireMockStubbingTest`)
 
 ```java
 wireMock.stubFor(WireMock.get(urlEqualTo("/accounts/123"))
@@ -208,6 +208,6 @@ wireMock.verify(1, getRequestedFor(urlPathEqualTo("/accounts/123")));
 
 Use mocks to test your client and framework against behaviour that is hard to trigger for real: errors, latency, dropped connections, flaky first calls. Mocks can drift from reality, so pair them with contract tests (Part 7) and a small live suite.
 
-## Live public APIs (`Live/PublicApiLiveTest`)
+## Live public APIs (`live/PublicApiLiveTest`)
 
 Group `live`, run with `./mvnw verify -Plive` and on a weekly schedule. They call JSONPlaceholder and Restful-Booker. Kept out of pull-request CI because a free public service going down must not block a merge.
