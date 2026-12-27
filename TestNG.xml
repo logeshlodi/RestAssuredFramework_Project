@@ -29,7 +29,6 @@
       <class name="Org.Testing.Auth.OAuth2ClientCredentialsTest"/>
       <class name="Org.Testing.DataDriven.DataDrivenTest"/>
       <class name="Org.Testing.Mocking.WireMockStubbingTest"/>
-      <class name="Org.Testing.Live.PublicApiLiveTest"/>
       <!-- Module 10: framework design patterns -->
       <class name="Org.Testing.DesignPatterns.ConfigManagerTest"/>
       <class name="Org.Testing.DesignPatterns.AuthStrategyTest"/>
@@ -54,6 +53,42 @@
       <class name="Org.Testing.Parallel.ParallelSafetyTest"/>
       <class name="Org.Testing.Quality.ArchitectureRulesTest"/>
       <class name="Org.Testing.Generated.GeneratedNegativeTest"/>
+    </classes>
+  </test>
+  <!--
+    Live twins: the same lessons against real public practice APIs (needs the internet).
+    Maven runs them with: ./mvnw verify -Plive   (see docs/LIVE-API-EXAMPLES.md)
+  -->
+  <test name="Live public APIs">
+    <groups>
+      <run>
+        <include name="live"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="Org.Testing.Live.PublicApiLiveTest"/>
+      <class name="Org.Testing.TestTrigger.TriggerLiveTest"/>
+      <class name="Org.Testing.Basics.HttpVerbsLiveTest"/>
+      <class name="Org.Testing.Payloads.PayloadStylesLiveTest"/>
+      <class name="Org.Testing.Assertions.AssertionStylesLiveTest"/>
+      <class name="Org.Testing.Advanced.AdvancedApiLiveTest"/>
+      <class name="Org.Testing.Advanced.OAuthAndProfilesLiveTest"/>
+      <class name="Org.Testing.Advanced.ExternalDataApiLiveTest"/>
+      <class name="Org.Testing.Auth.OAuth2ClientCredentialsLiveTest"/>
+      <class name="Org.Testing.DataDriven.DataDrivenLiveTest"/>
+      <class name="Org.Testing.DesignPatterns.AuthStrategyLiveTest"/>
+      <class name="Org.Testing.DesignPatterns.ApiClientPatternLiveTest"/>
+      <class name="Org.Testing.DesignPatterns.FluentRequestLiveTest"/>
+      <class name="Org.Testing.Filters.CustomFiltersLiveTest"/>
+      <class name="Org.Testing.Resilience.ResiliencePatternsLiveTest"/>
+      <class name="Org.Testing.HttpConfig.TimeoutsAndHttpsLiveTest"/>
+      <class name="Org.Testing.Security.JwtTokenLiveTest"/>
+      <class name="Org.Testing.Files.FileTransferLiveTest"/>
+      <class name="Org.Testing.Protocols.GraphQlLiveTest"/>
+      <class name="Org.Testing.Protocols.SoapAndXmlLiveTest"/>
+      <class name="Org.Testing.Contract.OpenApiContractLiveTest"/>
+      <class name="Org.Testing.Reporting.AllureReportingLiveTest"/>
+      <class name="Org.Testing.Parallel.ParallelSafetyLiveTest"/>
     </classes>
   </test>
 </suite>
