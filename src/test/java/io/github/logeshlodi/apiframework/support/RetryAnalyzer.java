@@ -24,8 +24,9 @@ public class RetryAnalyzer implements IRetryAnalyzer {
     public boolean retry(ITestResult result) {
         if (attempts < MAX_RETRIES) {
             attempts++;
+            Throwable cause = result.getThrowable();
             LOG.warn("Retrying {} (attempt {} of {}) after: {}", result.getName(), attempts, MAX_RETRIES,
-                    result.getThrowable() == null ? "failure" : result.getThrowable().getMessage());
+                    cause == null ? "failure" : cause.getMessage());
             return true;
         }
         return false;

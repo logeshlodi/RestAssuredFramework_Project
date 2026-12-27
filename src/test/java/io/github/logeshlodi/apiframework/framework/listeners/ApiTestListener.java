@@ -29,8 +29,8 @@ public class ApiTestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        LOG.error("FAIL  {}: {}", describe(result),
-                result.getThrowable() == null ? "unknown" : result.getThrowable().getMessage());
+        Throwable cause = result.getThrowable();
+        LOG.error("FAIL  {}: {}", describe(result), cause == null ? "unknown" : cause.getMessage());
     }
 
     @Override
