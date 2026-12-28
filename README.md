@@ -29,10 +29,10 @@ By working through the modules you will be able to:
 - Send every HTTP method and validate status, headers, cookies and JSON/XML bodies.
 - Build request bodies seven different ways and choose the right one.
 - Query JSON with GPath (`findAll`, `find`, `sum`, `max`) and Hamcrest matchers.
-- Test Basic, Bearer, API-key and OAuth 2.0 client-credentials authentication.
+- Test Basic, Digest, Bearer, API-key and OAuth 2.0 client-credentials authentication.
 - Drive one test from JSON, CSV and Excel data, and from generated data that repeats exactly with a fixed seed.
 - Mock APIs with WireMock, including errors, latency, dropped connections and retries.
-- Handle real-world API behaviour: token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
+- Handle real-world API behaviour: redirects, gzip, token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
 - Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
 - Test a real Spring Boot payments service: RestAssuredMockMvc, a running server with database checks, Kafka events, PostgreSQL in Testcontainers and Pact consumer-driven contracts.
 - Run a suite like a team: Allure reports, safe parallel runs, Checkstyle, SpotBugs and ArchUnit gates, OWASP dependency scanning, and negative tests generated from OpenAPI.
@@ -146,7 +146,7 @@ cd project-rest-assured-api-framework
 ./mvnw verify          # Windows: mvnw.cmd verify
 ```
 
-Expected result: `Tests run: 178, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
+Expected result: `Tests run: 213, Failures: 0, Errors: 0, Skipped: 1` (the skip is the first, deliberately failing attempt of the retry example).
 
 ## Running tests
 

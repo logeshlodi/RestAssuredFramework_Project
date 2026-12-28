@@ -27,6 +27,7 @@
       <class name="io.github.logeshlodi.apiframework.advanced.OAuthAndProfilesTest"/>
       <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiTest"/>
       <class name="io.github.logeshlodi.apiframework.auth.OAuth2ClientCredentialsTest"/>
+      <class name="io.github.logeshlodi.apiframework.auth.DigestAuthTest"/>
       <class name="io.github.logeshlodi.apiframework.datadriven.DataDrivenTest"/>
       <class name="io.github.logeshlodi.apiframework.datadriven.GeneratedTestDataTest"/>
       <class name="io.github.logeshlodi.apiframework.mocking.WireMockStubbingTest"/>
@@ -39,6 +40,7 @@
       <class name="io.github.logeshlodi.apiframework.filters.CustomFiltersTest"/>
       <class name="io.github.logeshlodi.apiframework.resilience.ResiliencePatternsTest"/>
       <class name="io.github.logeshlodi.apiframework.httpconfig.TimeoutsAndHttpsTest"/>
+      <class name="io.github.logeshlodi.apiframework.httpconfig.RedirectsAndCompressionTest"/>
       <class name="io.github.logeshlodi.apiframework.security.JwtTokenTest"/>
       <class name="io.github.logeshlodi.apiframework.files.FileTransferTest"/>
       <class name="io.github.logeshlodi.apiframework.protocols.GraphQlTest"/>
@@ -76,6 +78,7 @@
       <class name="io.github.logeshlodi.apiframework.advanced.OAuthAndProfilesLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.auth.OAuth2ClientCredentialsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.auth.DigestAuthLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.datadriven.DataDrivenLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.designpatterns.AuthStrategyLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.designpatterns.ApiClientPatternLiveTest"/>
@@ -83,6 +86,7 @@
       <class name="io.github.logeshlodi.apiframework.filters.CustomFiltersLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.resilience.ResiliencePatternsLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.httpconfig.TimeoutsAndHttpsLiveTest"/>
+      <class name="io.github.logeshlodi.apiframework.httpconfig.RedirectsAndCompressionLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.security.JwtTokenLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.files.FileTransferLiveTest"/>
       <class name="io.github.logeshlodi.apiframework.protocols.GraphQlLiveTest"/>

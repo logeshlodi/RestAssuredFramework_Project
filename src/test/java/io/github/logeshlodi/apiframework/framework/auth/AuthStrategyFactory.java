@@ -21,6 +21,7 @@ public final class AuthStrategyFactory {
         return switch (type) {
             case "none" -> new NoAuth();
             case "basic" -> new BasicAuth(config.get("auth.basic.username"), config.get("auth.basic.password"));
+            case "digest" -> new DigestAuth(config.get("auth.digest.username"), config.get("auth.digest.password"));
             case "bearer" -> new BearerTokenAuth(config.get("auth.bearer.token"));
             case "api-key" -> new ApiKeyAuth(config.get("auth.api-key.header", "X-API-Key"), config.get("auth.api-key"));
             case "oauth2" -> new OAuth2ClientCredentialsAuth(
@@ -28,7 +29,7 @@ public final class AuthStrategyFactory {
                     config.get("auth.oauth.client-id"),
                     config.get("auth.oauth.client-secret"));
             default -> throw new IllegalArgumentException(
-                    "Unsupported auth.type '" + type + "'. Use none, basic, bearer, api-key or oauth2.");
+                    "Unsupported auth.type '" + type + "'. Use none, basic, digest, bearer, api-key or oauth2.");
         };
     }
 }

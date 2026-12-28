@@ -28,7 +28,7 @@ real suite reads credentials from CI secrets. All of them live in `live/PublicAp
 | [JSONPlaceholder](https://jsonplaceholder.typicode.com) | CRUD verbs, payload echo, users and todos, schema and OpenAPI checks, ETags | none (writes are simulated) |
 | [Restful-Booker](https://restful-booker.herokuapp.com) | Token login, real create/read/update/delete of bookings | `admin` / `password123` (`RESTFUL_BOOKER_USERNAME`, `RESTFUL_BOOKER_PASSWORD`) |
 | [Postman Echo](https://postman-echo.com) | Basic auth, headers, cookies, query and form echo, multipart, status codes, delays | `postman` / `password` for `/basic-auth` |
-| [httpbin.org](https://httpbin.org) | Bearer check, XML sample, PNG and text downloads | none |
+| [httpbin.org](https://httpbin.org) | Bearer check, Digest login, redirects, gzip, query echo, XML sample, PNG and text downloads | none (Digest's demo user is part of the address) |
 | [Duende IdentityServer demo](https://demo.duendesoftware.com) | OAuth 2.0 client credentials, RS256 JWTs with a JWKS, token refresh | client `m2m` / `secret` (`DUENDE_CLIENT_SECRET`) |
 | [Countries GraphQL](https://countries.trevorblades.com) | GraphQL queries, variables, errors | none |
 | [W3Schools TempConvert](https://www.w3schools.com/xml/tempconvert.asmx) | SOAP 1.1 envelope, namespaces, faults | none |
@@ -46,6 +46,8 @@ real suite reads credentials from CI secrets. All of them live in `live/PublicAp
 | `advanced.AdvancedApiTest` | `advanced.AdvancedApiLiveTest` | JSONPlaceholder, httpbin, Postman Echo | Cookie set by a 302 (redirects off), API key shown by echo, generous response-time limit, schema `schemas/live/jsonplaceholder-user.json` |
 | `advanced.OAuthAndProfilesTest` | `advanced.OAuthAndProfilesLiveTest` | Duende demo, PokeAPI | New `environments/live.properties` profile; versioning shown by PokeAPI's `/api/v2` links |
 | `advanced.ExternalDataApiTest` | `advanced.ExternalDataApiLiveTest` | JSONPlaceholder | Data in `data/live-users.*` |
+| `auth.DigestAuthTest` | `auth.DigestAuthLiveTest` | httpbin `/digest-auth` | httpbin takes its demo user and password from the address |
+| `httpconfig.RedirectsAndCompressionTest` | `httpconfig.RedirectsAndCompressionLiveTest` | httpbin `/redirect`, `/redirect-to`, `/gzip`, `/get` | httpbin's `/redirect/n` ends at `/get`; its gzip echo says `gzipped: true` |
 | `auth.OAuth2ClientCredentialsTest` | `auth.OAuth2ClientCredentialsLiveTest` | Duende demo | A wrong secret is `400 invalid_client` (RFC 6749 allows 400 or 401) |
 | `datadriven.DataDrivenTest` | `datadriven.DataDrivenLiveTest` | JSONPlaceholder | Data in `testdata/live-users.json`, `.csv`, `.xlsx` |
 | `designpatterns.AuthStrategyTest` | `designpatterns.AuthStrategyLiveTest` | Postman Echo, httpbin, Duende demo | The same strategy classes, real servers; token caching checked against real tokens |

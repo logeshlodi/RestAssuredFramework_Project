@@ -39,6 +39,7 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Learn: `RequestSpecBuilder`/`ResponseSpecBuilder`, logging filters, XML, Basic/Bearer/API-key/OAuth 2.0, cookies, multipart upload, records, JSON Schema.
 - Exercise: add a `"minLength": 1` rule for `name` in `schemas/user.json` and see it pass; then break it.
 - **Done when:** you can explain how a token is obtained, reused and kept out of logs.
+- Digest: `auth/DigestAuthTest` adds the fifth strategy, `framework.auth.DigestAuth` (`auth.type=digest`): a 401 with a nonce, then a hash instead of the password. Live twin on httpbin.org.
 - More ways: `advanced/OAuthAndProfilesTest` does the OAuth flow inside one test, loads `environments/*.properties` with `support/EnvironmentConfig`, and checks API versioning ([laptop-files.md](laptop-files.md)).
 
 ### 6. Data-driven testing (`datadriven/DataDrivenTest`)
