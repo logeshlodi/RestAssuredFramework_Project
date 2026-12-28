@@ -124,7 +124,8 @@ src/test/resources/
   data/                 users.csv, users.json for ExternalDataApiTest
   payloads/             External JSON request body
 config/                 Checkstyle, SpotBugs and Dependency-Check settings
-suites/                 all-modules.xml, the TestNG suite for running every module from the IDE
+suites/                 TestNG suites: all-modules.xml (every module), crud-flow.xml (the original
+                        TestNG.xml: CRUD flow only), crud-and-advanced.xml (the laptop TestNG.xml)
 reference/              Original course data files (json-server databases)
 docs/                   Learning roadmap, guides, complete guide (Word and PDF), interview prep, setup, modernization report
 ```
@@ -163,7 +164,26 @@ Expected result: `Tests run: 178, Failures: 0, Errors: 0, Skipped: 1` (the skip 
 | Allure HTML report | `./mvnw verify allure:report` (or `allure:serve`) |
 | OWASP dependency scan | `./mvnw verify -Psecurity -DskipTests` (set `NVD_API_KEY`) |
 | Framework tests against another environment | `./mvnw test -Dtest='io/github/logeshlodi/apiframework/designpatterns/*' -Denv=qa` (needs real URLs and secrets) |
-| From the IDE | Run any `*Test` class or `suites/all-modules.xml` directly |
+| From the IDE | Run any `*Test` class or any file in `suites/` directly |
+| The original TestNG.xml run (TestNG command line, CRUD flow only) | `./mvnw verify -Ptestng-xml` |
+| Another suite XML with the TestNG command line | `./mvnw verify -Ptestng-xml -Dtestng.suite=suites/crud-and-advanced.xml` |
+| Cucumber command line (`io.cucumber.core.cli.Main`, as the original pom did) | `./mvnw verify -Pcucumber-cli` (pick scenarios with `-Dcucumber.cli.tags="@smoke"`) |
+
+### Other ways to start the tests (restored from the old version)
+
+The original project started its tests two other ways, and both still work:
+
+- **A TestNG suite XML.** The original pom ran `TestNG.xml`, a suite with only the ordered CRUD
+  flow. That file is `suites/crud-flow.xml` now; `suites/crud-and-advanced.xml` is the laptop
+  version that also runs the three `advanced` classes. Surefire 3.6+ no longer reads suite XMLs,
+  so `-Ptestng-xml` starts TestNG's own command line (`org.testng.TestNG`) with the file instead.
+  Reports go to `target/testng-xml-output/`.
+- **The Cucumber command line.** The original pom ran the features with `io.cucumber.core.cli.Main`
+  through the exec plugin. `-Pcucumber-cli` does the same (reports in
+  `target/cucumber-cli-report.html` and `.json`); `CucumberRunner` is the JUnit Platform way.
+
+Both profiles skip the normal Surefire run, so they show only what that way of starting runs.
+CI runs all three in the "Suite XML and Cucumber CLI runs" job.
 
 ### Run the CRUD flow against json-server
 

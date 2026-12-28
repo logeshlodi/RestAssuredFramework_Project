@@ -4,6 +4,13 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
 ## [2.4.0] - unreleased
 
+### Restored from the old version
+- `suites/crud-flow.xml`: the original `TestNG.xml` (only the ordered CRUD flow, `parallel="tests"`, `thread-count="5"`, `preserve-order="true"`). It had been folded into `suites/all-modules.xml`.
+- `suites/crud-and-advanced.xml`: the laptop `TestNG.xml` (CRUD flow plus `AdvancedApiTest`, `OAuthAndProfilesTest`, `ExternalDataApiTest`).
+- `-Ptestng-xml`: runs a suite XML with TestNG's command line, the way the original pom ran `TestNG.xml` (`-Dtestng.suite=...` picks the file).
+- `-Pcucumber-cli`: runs the features with Cucumber's command line (`io.cucumber.core.cli.Main`), as the original pom's `run-cucumber-features` exec execution did.
+- CI job "Suite XML and Cucumber CLI runs" runs all three on every push and pull request.
+
 ### Changed
 - Shared naming convention (the same rules as the other learning repos): one base package `io.github.logeshlodi.apiframework` with lowercase subpackages. `Org.Testing.*` became `advanced`, `assertions`, `auth`, `basics`, `contract`, `cucumber`, `datadriven`, `designpatterns`, `files`, `filters`, `framework.*`, `generated`, `httpconfig`, `live`, `mocking`, `models`, `parallel`, `payloads`, `protocols`, `quality`, `reporting`, `resilience`, `security`, `service`, `support`; the payments service moved from `com.logesh.payments` to `io.github.logeshlodi.apiframework.payments`.
 - The original CRUD flow is one `crudflow` package: `TestTrigger.Trigger` → `crudflow.CrudFlowTest`, `TriggerLiveTest` → `CrudFlowLiveTest`, `TestCases.TC1`-`TC4` → `crudflow.testcases.ReadFriendTestCase`, `CreateFriendTestCase`, `DeleteFriendTestCase`, `UpdateFriendTestCase` (method `run()`), `TestSteps.HttpMethods` → `crudflow.http.HttpMethodsClient`, `TestResponseValidation.ResponseValidations` → `crudflow.validation.ResponseValidationUtils`, `TestUtilities.JsonResParsing` → `crudflow.utils.JsonResponseUtils`, `PropertiesFileLoad` → `PropertiesFileUtils`.
