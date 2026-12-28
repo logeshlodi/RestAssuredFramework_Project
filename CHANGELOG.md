@@ -4,6 +4,11 @@ All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
 ## [2.4.0] - unreleased
 
+### Added (coverage round)
+- `framework.auth.DigestAuth`, a fifth `AuthStrategy` (`auth.type=digest`, settings `auth.digest.username` and `auth.digest.password` in `config/local.properties`), and a Digest endpoint in `LearningApiFixture` that issues a nonce and checks the hash. `auth.DigestAuthTest` (5 tests) and its live twin `auth.DigestAuthLiveTest` (3, httpbin.org).
+- `httpconfig.RedirectsAndCompressionTest` (7 tests): redirects followed, stopped and limited, gzip on and off, repeated and encoded query parameters, on new fixture routes; live twin `httpconfig.RedirectsAndCompressionLiveTest` (5, httpbin.org).
+- `suites/all-modules.xml` lists the four classes. The default build is now 213 tests (1 skipped on purpose) and the live run 133.
+
 ### Restored from the old version
 - `suites/crud-flow.xml`: the original `TestNG.xml` (only the ordered CRUD flow, `parallel="tests"`, `thread-count="5"`, `preserve-order="true"`). It had been folded into `suites/all-modules.xml`.
 - `suites/crud-and-advanced.xml`: the laptop `TestNG.xml` (CRUD flow plus `AdvancedApiTest`, `OAuthAndProfilesTest`, `ExternalDataApiTest`).

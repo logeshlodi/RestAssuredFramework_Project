@@ -3,7 +3,7 @@
 Module 11 of the [learning roadmap](learning-roadmap.md): the behaviour real APIs have that simple CRUD examples skip. Every example is deterministic (local fixture or WireMock) and runs in the default build.
 
 ```bash
-./mvnw test -Dtest='CustomFiltersTest,ResiliencePatternsTest,TimeoutsAndHttpsTest,JwtTokenTest,FileTransferTest,GraphQlTest,SoapAndXmlTest,OpenApiContractTest'
+./mvnw test -Dtest='CustomFiltersTest,ResiliencePatternsTest,TimeoutsAndHttpsTest,RedirectsAndCompressionTest,JwtTokenTest,FileTransferTest,GraphQlTest,SoapAndXmlTest,OpenApiContractTest'
 ```
 
 | # | Topic | Class | Key API |
@@ -11,6 +11,7 @@ Module 11 of the [learning roadmap](learning-roadmap.md): the behaviour real API
 | 11a | Custom filters, log masking | `filters/CustomFiltersTest`, `filters/TokenRefreshFilter` | `Filter`, `ctx.next`, `ctx.send`, `LogConfig.blacklistHeader` |
 | 11b | Pagination, async jobs, ETag, idempotency, 429 | `resilience/ResiliencePatternsTest`, `resilience/RetryAfterHandler` | `next` links, Awaitility `await().until`, `If-None-Match`, `Idempotency-Key`, `Retry-After` |
 | 11c | Timeouts and HTTPS | `httpconfig/TimeoutsAndHttpsTest` | `HttpClientConfig.connectTimeout/readTimeout`, `relaxedHTTPSValidation()` |
+| 11c | Redirects, compression, query encoding | `httpconfig/RedirectsAndCompressionTest` | `redirects().follow(false)`, `redirects().max(n)`, `Location`, gzip and `DecoderConfig.noContentDecoders()`, repeated `queryParam`, `%20` |
 | 11d | JWT access tokens | `security/JwtTokenTest`, `security/Jwt` | claims, `exp`, HS256 signature, tampering |
 | 11e | Downloads and multipart uploads | `files/FileTransferTest` | `asByteArray()`, SHA-256, `multiPart(name, file, bytes, mime)` |
 | 11f | GraphQL | `protocols/GraphQlTest` | `{query, variables}`, errors with HTTP 200 |
@@ -37,6 +38,13 @@ Module 11 of the [learning roadmap](learning-roadmap.md): the behaviour real API
 - Rest Assured 7 uses the JDK HTTP client by default (`HttpClientType.JDK`; Apache 5 is optional). Timeouts are `Duration`s: `HttpClientConfig.httpClientConfig().connectTimeout(...).readTimeout(...)`.
 - A self-signed certificate is rejected (`PKIX path building failed`) unless you trust it. `relaxedHTTPSValidation()` trusts everything: acceptable for a throw-away test environment, never for production or for tests that must prove TLS works. The proper fix is a trust store with the environment's CA (`SSLConfig.trustStore(...)`), and for mutual TLS a key store with the client certificate (`SSLConfig.keyStore(...)`).
 - **Interview:** *Connect timeout vs read timeout?* Connect: establishing the TCP/TLS connection. Read: waiting for response data after connecting.
+
+### Redirects and compression (added December 2026)
+
+- Rest Assured follows redirects by default, so a test that only checks the final 200 cannot see a wrong `Location` or a redirect loop. `redirects().follow(false)` stops at the 3xx; `redirects().max(n)` fails a chain that is too long.
+- Compressed answers (`Content-Encoding: gzip`) are unpacked before any body check. `DecoderConfig.noContentDecoders()` stops offering gzip, which is how a test proves the server also answers uncompressed.
+- A repeated query parameter (`queryParam("tag", "sale", "new")`) becomes `tag=sale&tag=new`; a space is sent as `%20`.
+- Live twin: `httpconfig/RedirectsAndCompressionLiveTest` on httpbin.org.
 
 ## 11d. JWT
 
