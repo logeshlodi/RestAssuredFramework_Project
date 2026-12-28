@@ -28,6 +28,7 @@
       <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiTest"/>
       <class name="io.github.logeshlodi.apiframework.auth.OAuth2ClientCredentialsTest"/>
       <class name="io.github.logeshlodi.apiframework.datadriven.DataDrivenTest"/>
+      <class name="io.github.logeshlodi.apiframework.datadriven.GeneratedTestDataTest"/>
       <class name="io.github.logeshlodi.apiframework.mocking.WireMockStubbingTest"/>
       <!-- Module 10: framework design patterns -->
       <class name="io.github.logeshlodi.apiframework.designpatterns.ConfigManagerTest"/>

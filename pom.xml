@@ -36,6 +36,7 @@
         <gson.version>2.15.0</gson.version>
         <json.version>20261213</json.version>
         <poi.version>6.0.1</poi.version>
+        <datafaker.version>3.0.0</datafaker.version>
         <awaitility.version>4.4.1</awaitility.version>
         <spring-boot.version>4.2.1</spring-boot.version>
         <pact.version>4.7.7</pact.version>
@@ -310,6 +311,13 @@
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
             <version>${poi.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Module 6: generated test data (names, prices, dates) from a fixed seed. Apache-2.0. -->
+            <groupId>net.datafaker</groupId>
+            <artifactId>datafaker</artifactId>
+            <version>${datafaker.version}</version>
             <scope>test</scope>
         </dependency>
         <!-- Phase D: Allure reporting. allure-jupiter brings the JUnit Platform listener, which
