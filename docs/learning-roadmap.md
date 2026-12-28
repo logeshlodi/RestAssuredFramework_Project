@@ -46,6 +46,7 @@ A good habit for every module: run it, then break one expectation on purpose and
 - Exercise: add a fourth user to all three files; the fixture returns "Interview User" for unknown ids.
 - **Done when:** you can say when Excel is the right format and when it is not.
 - More ways: `advanced/ExternalDataApiTest` reads `data/users.csv` and `data/users.json` next to each provider and builds an Excel workbook in memory ([laptop-files.md](laptop-files.md)).
+- Generated data: `datadriven/GeneratedTestDataTest` and `TestDataFactory` make bookings with Datafaker from a fixed seed (`-Dtestdata.seed=...` to try others): the same data every run, 20 rows through one rule set, and negative cases that change one field. Run `./mvnw test -Dtest=GeneratedTestDataTest`.
 
 ### 7. Mocking and resilience (`mocking/WireMockStubbingTest`, `support/RetryAnalyzer`)
 - Learn: stubs, request matching, `verify`, latency, connection faults, stateful scenarios, TestNG retries.

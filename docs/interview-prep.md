@@ -112,6 +112,8 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 **Advanced**
 - *How do you make data-driven tests parallel-safe?* Rows must not share mutable state; each row creates its own data or only reads. Then `@DataProvider(parallel = true)`.
+- *Files or generated data?* Files when the exact values matter (a known customer, a boundary value); generated data (Datafaker) when only the shape matters and you want many values for free. Seed the generator and log the seed, so a failure can be replayed exactly. (`GeneratedTestDataTest`)
+- *How do you write negative tests without a second data set?* Start from a valid object (an Object Mother) and change one field per test, so each test fails for one reason.
 
 **Common mistakes:** one data file shared and edited by many suites; huge matrices that test the same equivalence class.
 

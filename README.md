@@ -30,7 +30,7 @@ By working through the modules you will be able to:
 - Build request bodies seven different ways and choose the right one.
 - Query JSON with GPath (`findAll`, `find`, `sum`, `max`) and Hamcrest matchers.
 - Test Basic, Bearer, API-key and OAuth 2.0 client-credentials authentication.
-- Drive one test from JSON, CSV and Excel data.
+- Drive one test from JSON, CSV and Excel data, and from generated data that repeats exactly with a fixed seed.
 - Mock APIs with WireMock, including errors, latency, dropped connections and retries.
 - Handle real-world API behaviour: token refresh, pagination, async jobs, ETags, idempotency, rate limits, timeouts, HTTPS, JWT, files, GraphQL, SOAP and OpenAPI contracts.
 - Build a framework layer with Singleton, Strategy, Factory, Builder, Template Method, Object Mother, Observer, Chain of Responsibility and dependency injection.
@@ -53,6 +53,7 @@ By working through the modules you will be able to:
 | Async polling | Awaitility | 4.4.1 |
 | JSON | Jackson, Gson, org.json | 2.23.1 / 2.15.0 / 20261213 |
 | Excel | Apache POI | 6.0.1 |
+| Generated test data | Datafaker (fixed seed) | 3.0.0 |
 | Service under test | Spring Boot (Web MVC, Data JPA, Validation, Kafka), H2, PostgreSQL | 4.2.1 |
 | Service testing | RestAssuredMockMvc, Spring Kafka test, Testcontainers, Pact JVM | 7.0.1 / 2.0.5 / 4.7.7 |
 | Reporting | Allure Java / Allure report | 3.2.0 / 2.46.2 |
