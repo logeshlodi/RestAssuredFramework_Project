@@ -74,6 +74,47 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  other-ways-to-start:
+    # Restored from the old version: the original TestNG.xml run and the Cucumber command line.
+    # The test job above starts everything through Surefire; this job proves the older ways
+    # to start the same tests still work (see "Other ways to start the tests" in the README).
+    name: Suite XML and Cucumber CLI runs (Java 25, ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Temurin Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # Checkstyle and SpotBugs already run in the test job.
+      - name: TestNG command line with suites/crud-flow.xml (the original TestNG.xml)
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Ptestng-xml -Dcheckstyle.skip=true -Dspotbugs.skip=true
+
+      - name: TestNG command line with suites/crud-and-advanced.xml (the laptop TestNG.xml)
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Ptestng-xml -Dtestng.suite=suites/crud-and-advanced.xml -Dcheckstyle.skip=true -Dspotbugs.skip=true
+
+      - name: Cucumber command line (io.cucumber.core.cli.Main)
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Pcucumber-cli -Dcheckstyle.skip=true -Dspotbugs.skip=true
+
+      - name: Publish the command-line reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: other-ways-to-start-reports
+          path: |
+            target/testng-xml-output/
+            target/cucumber-cli-report.html
+            target/cucumber-cli-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
   containers:
     # Testcontainers needs Docker, which GitHub's Linux runners have and Windows runners don't.
     name: Postgres in Testcontainers (Java 25, ubuntu-latest)

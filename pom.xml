@@ -53,6 +53,8 @@
         <checkstyle.version>14.5.0</checkstyle.version>
         <spotbugs.maven.plugin.version>4.10.5.0</spotbugs.maven.plugin.version>
         <dependency.check.plugin.version>13.1.0</dependency.check.plugin.version>
+        <!-- Runs the TestNG and Cucumber command lines in the testng-xml and cucumber-cli profiles. -->
+        <exec.maven.plugin.version>3.8.0</exec.maven.plugin.version>
 
         <!-- TestNG groups and Cucumber tags left out of the default run (see the "live" profile). -->
         <excluded.groups>live,containers</excluded.groups>
@@ -527,6 +529,110 @@
                                 <id>dependency-check</id>
                                 <phase>verify</phase>
                                 <goals><goal>check</goal></goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!--
+          Restored from the old version: other ways to START the tests (they skip the normal Surefire run).
+
+          mvn verify -Ptestng-xml : runs a TestNG suite XML with TestNG's own command line
+            (org.testng.TestNG), the way the original pom ran TestNG.xml. Default suite:
+            suites/crud-flow.xml (the original CRUD-only suite). Pick another one with
+            -Dtestng.suite=suites/crud-and-advanced.xml or -Dtestng.suite=suites/all-modules.xml.
+        -->
+        <profile>
+            <id>testng-xml</id>
+            <properties>
+                <testng.suite>suites/crud-flow.xml</testng.suite>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <skipTests>true</skipTests>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>run-testng-suite-xml</id>
+                                <phase>integration-test</phase>
+                                <goals><goal>exec</goal></goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/java</executable>
+                                    <classpathScope>test</classpathScope>
+                                    <arguments>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <argument>org.testng.TestNG</argument>
+                                        <argument>-d</argument>
+                                        <argument>${project.build.directory}/testng-xml-output</argument>
+                                        <argument>${project.basedir}/${testng.suite}</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!--
+          mvn verify -Pcucumber-cli : runs the feature files with Cucumber's own command line
+            (io.cucumber.core.cli.Main), the way the original pom ran them before CucumberRunner.
+            Same features, glue and reports; live and Docker scenarios are left out by tag.
+            Choose scenarios with -Dcucumber.cli.tags="@smoke".
+        -->
+        <profile>
+            <id>cucumber-cli</id>
+            <properties>
+                <cucumber.cli.tags>not @live and not @containers</cucumber.cli.tags>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <skipTests>true</skipTests>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>${exec.maven.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>run-cucumber-features</id>
+                                <phase>integration-test</phase>
+                                <goals><goal>exec</goal></goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/java</executable>
+                                    <classpathScope>test</classpathScope>
+                                    <arguments>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <argument>io.cucumber.core.cli.Main</argument>
+                                        <argument>--glue</argument>
+                                        <argument>io.github.logeshlodi.apiframework.cucumber</argument>
+                                        <argument>--plugin</argument>
+                                        <argument>pretty</argument>
+                                        <argument>--plugin</argument>
+                                        <argument>html:${project.build.directory}/cucumber-cli-report.html</argument>
+                                        <argument>--plugin</argument>
+                                        <argument>json:${project.build.directory}/cucumber-cli-report.json</argument>
+                                        <argument>--tags</argument>
+                                        <argument>${cucumber.cli.tags}</argument>
+                                        <argument>${project.basedir}/src/test/resources/features</argument>
+                                    </arguments>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>

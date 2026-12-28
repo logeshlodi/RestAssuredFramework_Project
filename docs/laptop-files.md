@@ -48,3 +48,14 @@ the local fixture accepts them.
 - `data/users.csv` now expects the fixture's names for users 1 and 99 (Ada Lovelace, Grace Hopper).
 - `EnvironmentConfig.baseUrl` gained an overload that takes the overrides as `Properties`, so
   the test no longer changes JVM-wide system properties while other classes run in parallel.
+
+## Restored from the old version (December 28, 2026)
+
+A check of the old version and of this branch found two ways to start the tests that the
+modernization had folded away. Both are back and run in CI:
+
+| Old file or setting | Now |
+| --- | --- |
+| `TestNG.xml` on master (CRUD flow only) | `suites/crud-flow.xml`, run with `./mvnw verify -Ptestng-xml` |
+| `TestNG.xml` on `laptop-files` (CRUD flow + three advanced classes) | `suites/crud-and-advanced.xml`, run with `./mvnw verify -Ptestng-xml -Dtestng.suite=suites/crud-and-advanced.xml` |
+| pom `run-cucumber-features` (exec plugin, `io.cucumber.core.cli.Main`) | `./mvnw verify -Pcucumber-cli` |

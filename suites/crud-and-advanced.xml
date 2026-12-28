@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Restored from the laptop-files branch: the TestNG.xml from the laptop, which ran the
+  original CRUD flow first and then the three "advanced" laptop example classes.
+  Smaller than suites/all-modules.xml, so it is a quick way to run just these lessons.
+
+    IDE:    right-click this file -> Run As -> TestNG Suite
+    Maven:  ./mvnw verify -Ptestng-xml -Dtestng.suite=suites/crud-and-advanced.xml
+-->
+<suite name="RestAssuredFramework Suite" parallel="tests" thread-count="5">
+  <test name="All Tests" preserve-order="true">
+    <classes>
+      <!-- Keep the original ordered TestNG CRUD flow. -->
+      <class name="io.github.logeshlodi.apiframework.crudflow.CrudFlowTest"/>
+      <!-- Runnable Rest Assured learning and interview examples. -->
+      <class name="io.github.logeshlodi.apiframework.advanced.AdvancedApiTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.OAuthAndProfilesTest"/>
+      <class name="io.github.logeshlodi.apiframework.advanced.ExternalDataApiTest"/>
+    </classes>
+  </test>
+</suite>
