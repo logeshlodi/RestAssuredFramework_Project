@@ -6,9 +6,20 @@ import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPOutputStream;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -37,6 +48,15 @@ public final class LearningApiFixture implements AutoCloseable {
             "42", "Interview User",
             "99", "Grace Hopper");
 
+    /** Digest login for {@code /secure/digest}; the same fake values as config/local.properties. */
+    public static final String DIGEST_USER = "learner";
+    public static final String DIGEST_PASSWORD = "digest-password";
+    public static final String DIGEST_REALM = "learning-fixture";
+
+    private static final Pattern DIGEST_PART = Pattern.compile("(\\w+)=(?:\"([^\"]*)\"|([^,\\s]+))");
+    private static final Pattern HOPS = Pattern.compile("/redirects/hops/(\\d+)");
+
+    private final Set<String> digestNonces = ConcurrentHashMap.newKeySet();
     private HttpServer server;
 
     public synchronized void start() throws IOException {
@@ -172,6 +192,33 @@ public final class LearningApiFixture implements AutoCloseable {
             return;
         }
 
+        if ("GET".equals(method) && "/secure/digest".equals(path)) {
+            digest(exchange);
+            return;
+        }
+
+        // ---- Redirects and compression (Module 11c) -----------------------------------------
+        if ("GET".equals(method) && "/redirects/old-users".equals(path)) {
+            exchange.getResponseHeaders().set("Location", "/users");
+            exchange.sendResponseHeaders(301, -1);
+            return;
+        }
+        Matcher hops = HOPS.matcher(path);
+        if ("GET".equals(method) && hops.matches()) {
+            int left = Integer.parseInt(hops.group(1));
+            if (left == 0) {
+                writeJson(exchange, 200, "{\"arrived\":true}");
+            } else {
+                exchange.getResponseHeaders().set("Location", "/redirects/hops/" + (left - 1));
+                exchange.sendResponseHeaders(302, -1);
+            }
+            return;
+        }
+        if ("GET".equals(method) && "/compressed/users".equals(path)) {
+            compressed(exchange);
+            return;
+        }
+
         if ("GET".equals(method) && "/debug/headers".equals(path)) {
             // Lets tests check which headers a client really sent (used by the filter example).
             String correlationId = exchange.getRequestHeaders().getFirst("X-Correlation-Id");
@@ -217,6 +264,68 @@ public final class LearningApiFixture implements AutoCloseable {
         }
 
         writeJson(exchange, 404, "{\"error\":\"ROUTE_NOT_FOUND\"}");
+    }
+
+    /** Digest (RFC 7616, MD5, qop=auth): a fresh nonce on each 401, checked on the retry. */
+    private void digest(HttpExchange exchange) throws IOException {
+        String header = exchange.getRequestHeaders().getFirst("Authorization");
+        if (header != null && header.startsWith("Digest ") && digestMatches(header.substring(7), exchange.getRequestMethod())) {
+            writeJson(exchange, 200, "{\"authenticated\":true,\"scheme\":\"digest\"}");
+            return;
+        }
+        String nonce = UUID.randomUUID().toString().replace("-", "");
+        digestNonces.add(nonce);
+        exchange.getResponseHeaders().set("WWW-Authenticate",
+                "Digest realm=\"" + DIGEST_REALM + "\", qop=\"auth\", algorithm=MD5, nonce=\"" + nonce + "\"");
+        writeJson(exchange, 401, "{\"error\":\"UNAUTHORIZED\"}");
+    }
+
+    private boolean digestMatches(String header, String method) {
+        Map<String, String> parts = new LinkedHashMap<>();
+        Matcher part = DIGEST_PART.matcher(header);
+        while (part.find()) {
+            parts.put(part.group(1), part.group(2) != null ? part.group(2) : part.group(3));
+        }
+        if (!DIGEST_USER.equals(parts.get("username")) || !digestNonces.contains(parts.get("nonce"))) {
+            return false;
+        }
+        String ha1 = md5(DIGEST_USER + ":" + DIGEST_REALM + ":" + DIGEST_PASSWORD);
+        String ha2 = md5(method + ":" + parts.get("uri"));
+        String expected = parts.containsKey("qop")
+                ? md5(ha1 + ":" + parts.get("nonce") + ":" + parts.get("nc") + ":" + parts.get("cnonce") + ":" + parts.get("qop") + ":" + ha2)
+                : md5(ha1 + ":" + parts.get("nonce") + ":" + ha2);
+        return expected.equals(parts.get("response"));
+    }
+
+    private static String md5(String text) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("MD5").digest(text.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** The users list, gzip-compressed when the client accepts gzip. */
+    private static void compressed(HttpExchange exchange) throws IOException {
+        byte[] json = "{\"compressed\":true,\"total\":3,\"names\":[\"Ada Lovelace\",\"Interview User\",\"Grace Hopper\"]}"
+                .getBytes(StandardCharsets.UTF_8);
+        String accepts = String.valueOf(exchange.getRequestHeaders().getFirst("Accept-Encoding"));
+        exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+        exchange.getResponseHeaders().set("Vary", "Accept-Encoding");
+        byte[] body = json;
+        if (accepts.contains("gzip")) {
+            ByteArrayOutputStream zipped = new ByteArrayOutputStream();
+            try (GZIPOutputStream gzip = new GZIPOutputStream(zipped)) {
+                gzip.write(json);
+            }
+            body = zipped.toByteArray();
+            exchange.getResponseHeaders().set("Content-Encoding", "gzip");
+            exchange.getResponseHeaders().set("X-Uncompressed-Length", String.valueOf(json.length));
+        }
+        exchange.sendResponseHeaders(200, body.length);
+        try (OutputStream responseBody = exchange.getResponseBody()) {
+            responseBody.write(body);
+        }
     }
 
     private static void authorize(HttpExchange exchange, String expectedAuthorization) throws IOException {
