@@ -4,6 +4,46 @@ Questions are grouped by module and by level. Answers are short on purpose: say 
 
 ---
 
+## How to explain this repo in an interview
+
+Use this when the interviewer says "walk me through your framework". Open the files as you talk.
+
+**Two-minute answer**
+
+"This is my REST API test framework in Java. It started in 2022 as a course project, and in December 2026 I modernized it step by step. It is a learning and portfolio repo, not a company project. The stack is Java 25, Maven 3.10.3 through the wrapper, Rest Assured 7.0.1, TestNG 7.12.0 and Cucumber 8.1.0, all on the JUnit Platform with Surefire 3.7.0. Config is `framework/config/ConfigManager`, which reads a system property, then an environment variable, then `config/<env>.properties`. The client layer is `framework/client`, one service object per resource, built on `SpecFactory` and an `AuthStrategy`. Tests sit in module packages such as `basics`, `payloads`, `mocking` and `service`. Reporting is Allure 3 plus the Surefire and Cucumber reports. Every default test runs offline against `LearningApiFixture`, an in-process HTTP server, or WireMock, so `./mvnw verify` gives 213 tests on any machine. CI runs that on Linux and Windows, plus the suite XML and Cucumber CLI runs, Postgres in Testcontainers, and a separate live job against public practice APIs. It shows I design for deterministic runs and upgrade without breaking the original flow."
+
+**Design choices and why**
+
+- `support/LearningApiFixture` serves the lesson API in-process. Trade-off: the build never depends on the internet, but it is a long route list, so WireMock is shown as the team-scale option.
+- `framework/auth/AuthStrategy` with `AuthStrategyFactory` picks Basic, Digest, Bearer, API key or OAuth from `auth.type`. A new scheme is one new class.
+- `SpecFactory` builds request and response specs per test instead of setting `RestAssured.*` statics. Parallel runs stay safe, but specs must be passed around.
+- `framework/context/TestContext` uses `ThreadLocal` for per-thread state, so the `-Pparallel` profile can run classes on four threads.
+- Live tests are opt-in: each lesson has a `*LiveTest` twin in the `live` group, run with `-Plive` and the weekly "Live API smoke" workflow. A flaky public site never turns the main build red.
+- Checkstyle, SpotBugs and ArchUnit run in every `verify`. Builds are slower, but the rules are enforced.
+
+**One problem I solved**
+
+- **Situation:** the build had Surefire pinned to 3.5.6, because Surefire 3.6 stopped reading `suiteXmlFiles`, and Cucumber ran outside Surefire through the exec plugin.
+- **Task:** remove the pin without losing any tests or the original way of running them.
+- **Action:** I moved to Surefire 3.7.0 on the JUnit Platform with `testng-engine` and `cucumber-junit-platform-engine`, and later restored the original suite XML and Cucumber CLI runs as the `-Ptestng-xml` and `-Pcucumber-cli` profiles.
+- **Result:** one runner and one report, no pinned plugin, and a CI job that proves all three ways to start the tests still work ([modernization-report.md](modernization-report.md), CHANGELOG 2.4.0).
+
+**Follow-up questions to expect**
+
+- *How do you switch environments?* `-Denv=qa` selects `config/qa.properties`, and a system property or environment variable overrides any key. Secrets come only from the environment (`ConfigManager`).
+- *How do you stop tokens leaking into logs?* Requests log only with `log().ifValidationFails()` (`HttpMethodsClient`), and blacklisted headers are masked (`filters/CustomFiltersTest`).
+- *How do you handle a flaky call?* Fix the cause first; the retry example in `support/RetryAnalyzer` is shown, and its first attempt is reported as skipped on purpose.
+- *How do you test the contract, not just values?* JSON Schema in `schemas/` for shape, Pact in `service/contract/` for consumer-driven contracts.
+- *Why TestNG and Cucumber in one repo?* TestNG for engineer-facing tests, Cucumber for readable scenarios. Both run through Surefire on the JUnit Platform.
+
+**If they ask what you would improve**
+
+- Publish the Allure report to GitHub Pages.
+- Add a Pact Broker with `can-i-deploy`.
+- Add performance tests with Gatling and mutation testing with PIT (README "Future enhancements").
+
+---
+
 ## 1. HTTP and REST fundamentals
 
 **Beginner**

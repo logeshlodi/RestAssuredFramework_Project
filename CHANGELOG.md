@@ -2,6 +2,11 @@
 
 All notable changes to this learning project. Dates are in YYYY-MM-DD.
 
+## Unreleased
+
+### Interview notes (December 29, 2026)
+- `docs/interview-prep.md`: new section "How to explain this repo in an interview" (two-minute answer walking through the config, client, test, reporting and CI layers; design choices; one problem solved; follow-up questions; improvements), linked from the README.
+
 ## [2.4.0] - unreleased
 
 ### Added (coverage round)

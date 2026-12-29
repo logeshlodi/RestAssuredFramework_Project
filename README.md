@@ -260,6 +260,8 @@ Exercises and "done when" checks for each module are in [docs/learning-roadmap.m
 
 [docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions with short answers for every module, plus enterprise scenarios, common mistakes and links to official documentation.
 
+To present the framework itself, start with [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved and the follow-up questions to expect.
+
 ## Troubleshooting
 
 | Symptom | Fix |
